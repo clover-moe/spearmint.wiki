@@ -25,8 +25,8 @@ See [Roadmap](Roadmap) for more.
 Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
 
 ## Tutorials
-- NewGame -- Information about changing the engine game, data paths, etc.
-- NewSounds -- Information about sounds new games might want to add.
+- [New Game](New Game) -- Information about changing the engine game, data paths, etc.
+- [New Sounds](New Sounds) -- Information about sounds new games might want to add.
 - [http://www.mecwerks.com/tutorials](http://www.mecwerks.com/tutorials) -- Various programming tutorials for Spearmint by mecenefeaa.
 
 ## Links
