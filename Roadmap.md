@@ -1,5 +1,3 @@
-# Plan for the future.
-
 # Spearmint 1.0 Roadmap
 
 Spearmint 1.0 is intended to support Quake 3 (including !OpenArena and ioquake3-compatible derivative games), Tremulous, World of Padman, and Turtle Arena engine features. Games/mods will have to be ported to Spearmint to be playable. Some features will be implemented differently in Spearmint than the games previously mentioned.
@@ -28,10 +26,10 @@ Currently ioq3-games have to rebuild the engine just to change these.
 - Add support for games to set window icon.
 - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons.
 - Add support for games to set com_gamename
-----
+
 - Add support for games to set config dir within .spearmint dir (e.g. .spearmint/game-dir/mod-dir)?
 - (Currently can't have multiple mods with the same name, so not sure reason to do this?)
-----
+
 - Need a way to tell what game (and mod) a mods is based on, so com_basegame and fs_basegame can be set correctly when a mod is loaded. And so it's possible list mods only for a specific game?
 
 ## Extend Base Game (Q3A)

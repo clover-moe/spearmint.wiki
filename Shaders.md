@@ -22,7 +22,7 @@ Added from WolfET.
 
 distancecull is used for foliage. Added from WolfET.
 
-Usage: distancecull <opaque distance> <transparent distance> <alpha threshold>
+Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
 NOTE: Foliage is currently not supported by Rend2.
 
@@ -33,14 +33,11 @@ NOTE: Foliage is currently not supported by Rend2.
 
 NOTE: Currently not supported by Rend2. Added from WolfET.
 
-Usage: lightmap < string >
+Usage: `lightmap <string>`
 
-- Example: lightmap path/to/image
-- Custom lightmap.
-- Example: lightmap $dlight
-- Uses image for dynamic lights.
-- Example: lightmap $lightmap
-- Uses lightmap set in map BSP.
+- Custom lightmap: `lightmap path/to/image`
+- Use lightmap set in map BSP: `lightmap $lightmap`
+- Use image for dynamic lights: `lightmap $dlight`
 
 
 ## Waveform Types

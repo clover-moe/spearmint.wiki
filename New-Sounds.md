@@ -1,17 +1,15 @@
-# Sounds you may want to add
-
 There are various sound files played when a CTF flag is picked up, captured, returned, or a base is attacked in Team Arena's Overload game mode. These sounds are for either "your team" or "enemy team". These do not work well in splitscreen, and in the case of CTF flags being taken no sound is played if there are local players on the red and blue teams.
 
 You should add new sounds to fix the issues, it's up to you to decide what sounds you want / when you want them.
 
 In code/cgame/cg_event.c search for "EV_GLOBAL_TEAM_SOUND", you should find the following:
-<code language="c">
+```c
 	case EV_GLOBAL_TEAM_SOUND:	// play from the player's head so it never diminishes
-</code>
+```
 
 First there is a loop that check what teams the local players on on. Then there is a note about the sound issue this is a guide to solve. Feel free to look over the following `"case GTS_*"` code and ZTM: NOTE: comments about sound issues.
 
-## Minor
+# Minor
 
 Currently "your team" sound effects for red/blue flag capture and red/blue flag return are always played if splitscreen with players on both red and blue teams.
 
@@ -21,11 +19,11 @@ Flag captures also have GTS_REDTEAM_SCORED, GTS_TEAMS_TIED, or GTS_REDTEAM_LEADS
 
 The flag return sound effects are played under the announcer saying "red flag returns" or "blue flag returns", so it's pretty minor.
 
-## Major
+# Major
 
 These aren't "might be confusing". The announcer is non-specific/lies or silent. However they cannot be fixed without adding new sounds. How they are fixed is up to you.
 
-### CTF / 1FCTF
+## CTF / 1FCTF
 
 No sound is played when a CTF flag is taken by a network player in splitscreen with local players on both the red and blue teams.
 
@@ -34,7 +32,7 @@ If a local splitscreen player picked up the flag, then "You have the flag!" is p
 I would suggest adding "Red team has the blue flag!" and "Blue team has the red flag!" sounds for CTF and "Red team has the flag!" and "Blue team has the flag!" sounds for 1 Flag CTF. You could get by with just the 1 flag CTF sounds if you want.
 
 In code/cgame/cg_local.h search for enemyTookYourFlagSound and add the following lines that are marked as new:
-<code language="c">
+```c
 	sfxHandle_t	enemyTookYourFlagSound;
 	sfxHandle_t yourTeamTookEnemyFlagSound;
 	sfxHandle_t	redTeamTookBlueFlagSound; // new
@@ -47,28 +45,28 @@ In code/cgame/cg_local.h search for enemyTookYourFlagSound and add the following
 	sfxHandle_t	blueTeamTookTheFlagSound; // new
 	sfxHandle_t yourBaseIsUnderAttackSound;
 #endif
-</code>
+```
 
 In code/cgame/cg_main.c again search for enemyTookYourFlagSound and add the last two lines below:
-<code language="c">
+```c
 			cgs.media.enemyTookYourFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_enemy_flag.wav", qtrue );
 			cgs.media.yourTeamTookEnemyFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_team_flag.wav", qtrue );
 			cgs.media.redTeamTookBlueFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_red_flag.wav", qtrue );
 			cgs.media.blueTeamTookRedFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_blue_flag.wav", qtrue );
-</code>
+```
 
 In code/cgame/cg_main.c, down a few lines, add the last two lines below:
-<code language="c">
+```c
 			cgs.media.yourTeamTookTheFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_team_1flag.wav", qtrue );
 			cgs.media.enemyTookTheFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_enemy_1flag.wav", qtrue );
 			cgs.media.redTeamTookTheFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_red_1flag.wav", qtrue );
 			cgs.media.blueTeamTookTheFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_blue_1flag.wav", qtrue );
-</code>
+```
 
 In code/cgame/cg_event.c search for GTS_RED_TAKEN: **This is the current code:**
-<code>
+```c
 				case GTS_RED_TAKEN: // CTF: red team took blue flag, 1FCTF: blue team took the neutral flag
-					/** if this player picked up the flag then a sound is played in CG_CheckLocalSounds **/
+					/* if this player picked up the flag then a sound is played in CG_CheckLocalSounds */
 					if (localHasBlue || localHasNeutral) {
 					}
 					else if (!(redTeam && blueTeam)) {
@@ -91,12 +89,12 @@ In code/cgame/cg_event.c search for GTS_RED_TAKEN: **This is the current code:**
 					} else {
 						// ZTM: NOTE: There are local players on both teams, so have no correct sound to play. New games should fix this.
 					}
-</code>
+```
 
 If you want to continue to use the "your team" and "enemy team" sounds, I recommend the following (new code not indented so you can see the changes): 
-<code>
+```c
 				case GTS_RED_TAKEN: // CTF: red team took blue flag, 1FCTF: blue team took the neutral flag
-					/** if this player picked up the flag then a sound is played in CG_CheckLocalSounds **/
+					/* if this player picked up the flag then a sound is played in CG_CheckLocalSounds */
 					if (localHasBlue || localHasNeutral) {
 					}
 					else if (!(redTeam && blueTeam)) {
@@ -124,10 +122,10 @@ else
 #endif
 CG_AddBufferedSound( cgs.media.redTeamTookBlueFlagSound );
 					}
-</code>
+```
 
 If you don't care to continue to use the "your team" and "enemy team" sounds (which might seem inconsistent with per-team sounds):  ***I think this is the best option, though it does change the game for non-splitscreen.***
-<code>
+```c
 				case GTS_RED_TAKEN: // CTF: red team took blue flag, 1FCTF: blue team took the neutral flag
 					/** if this player picked up the flag then a sound is played in CG_CheckLocalSounds **/
 					if (localHasBlue || localHasNeutral) {
@@ -139,18 +137,18 @@ If you don't care to continue to use the "your team" and "enemy team" sounds (wh
 #endif
 						CG_AddBufferedSound( cgs.media.redTeamTookBlueFlagSound );
 					}
-</code>
+```
 
 If you find specifying the flag color in CTF unnecessary, feel free to do this:
-<code>
+```c
 					} else {
 						CG_AddBufferedSound( cgs.media.redTeamTookTheFlagSound );
 					}
-</code>
+```
 
 Remember to update GTS_BLUE_TAKEN to match the changes to GTS_RED_TAKEN. (Using blueTeamTookTheFlagSound and blueTeamTookRedFlagSound.)
 
-### =Conclusion=
+### Conclusion
 
 There are many ways to do it, feel free to do it however or leave it as is, at least you know of the bug.
 
@@ -158,37 +156,37 @@ Feel free to remove the "ZTM: NOTE:" comments about the sound issues after you f
 
 If you don't use yourTeamTookEnemyFlagSound, enemyTookYourFlagSound, yourTeamTookTheFlagSound, or enemyTookTheFlagSound feel free to remove them from cg_local.h and cg_main.c.
 
-### You Have The Flag
+## You Have The Flag
 
 "You have the flag!" might be confusing in splitscreen. This probably pretty minor. A player probably knows if they touch the flag or can take a quick glance at the HUD to check.
 
 But if you're interested in changing it, here some suggestions.
 
 Open code/cgame/cg_playerstate.c and search for youHaveFlag. **This is the current code:**
-<code language="c">
+```c
 	// check for flag pickup
 	if ( cgs.gametype > GT_TEAM ) {
-		if ((ps->powerups[!= ops->powerups[PW_REDFLAG](PW_REDFLAG]) && ps->powerups[||
-			(ps->powerups[PW_BLUEFLAG](PW_REDFLAG])) != ops->powerups[&& ps->powerups[PW_BLUEFLAG](PW_BLUEFLAG])) ||
-			(ps->powerups[!= ops->powerups[PW_NEUTRALFLAG](PW_NEUTRALFLAG]) && ps->powerups[)
+		if ((ps->powerups[PW_REDFLAG] != ops->powerups[PW_REDFLAG] && ps->powerups[PW_REDFLAG]) ||
+			(ps->powerups[PW_BLUEFLAG] != ops->powerups[PW_BLUEFLAG] && ps->powerups[PW_BLUEFLAG]) ||
+			(ps->powerups[PW_NEUTRALFLAG] != ops->powerups[PW_NEUTRALFLAG] && ps->powerups[PW_NEUTRALFLAG]) )
 		{
 			trap_S_StartLocalSound( cgs.media.youHaveFlagSound, CHAN_ANNOUNCER );
 		}
 	}
-</code>
+```
 
-### = Use Team Pickup Sounds In Splitscreen =
+### Use Team Pickup Sounds In Splitscreen
 
 If you've added team flag pickup sounds, from farther up on this page, you could use the new team flag taken sounds when there is more than 1 player. (based on code from [http://ioid3.googlecode.com ioid3](PW_NEUTRALFLAG])))
-<code language="c">
+```c
 	// check for flag pickup
 	if ( cgs.gametype > GT_TEAM ) {
-		if ((ps->powerups[!= ops->powerups[PW_REDFLAG](PW_REDFLAG]) && ps->powerups[||
-			(ps->powerups[PW_BLUEFLAG](PW_REDFLAG])) != ops->powerups[&& ps->powerups[PW_BLUEFLAG](PW_BLUEFLAG])) ||
-			(ps->powerups[!= ops->powerups[PW_NEUTRALFLAG](PW_NEUTRALFLAG]) && ps->powerups[)
+		if ((ps->powerups[PW_REDFLAG] != ops->powerups[PW_REDFLAG] && ps->powerups[PW_REDFLAG]) ||
+			(ps->powerups[PW_BLUEFLAG] != ops->powerups[PW_BLUEFLAG] && ps->powerups[PW_BLUEFLAG]) ||
+			(ps->powerups[PW_NEUTRALFLAG] != ops->powerups[PW_NEUTRALFLAG] && ps->powerups[PW_NEUTRALFLAG]) )
 		{
 if (cg.snap->numPSs > 1) {
-	if (ps->persistant[PERS_TEAM](PW_NEUTRALFLAG])) == TEAM_BLUE) {
+	if (ps->persistant[PERS_TEAM] == TEAM_BLUE) {
 #ifdef MISSIONPACK
 		if (cgs.gametype == GT_1FCTF)
 			CG_AddBufferedSound( cgs.media.blueTeamTookTheFlagSound );
@@ -208,42 +206,43 @@ else
 			trap_S_StartLocalSound( cgs.media.youHaveFlagSound, CHAN_ANNOUNCER );
 		}
 	}
-</code>
+```
 
 Feel free to adjust which sounds are played based on what you did for team flag taken sounds. Examples: using redTeamTookTheFlagSound instead of redTeamTookBlueFlagSound.
 
-### = Per-player Sounds =
+### Per-player Sounds
 
 Another idea is having "Player # has the flag!" sounds for each local player.
 
-<code language="c">
+```c
 	// check for flag pickup
 	if ( cgs.gametype > GT_TEAM ) {
-		if ((ps->powerups[!= ops->powerups[PW_REDFLAG](PW_REDFLAG]) && ps->powerups[||
-			(ps->powerups[PW_BLUEFLAG](PW_REDFLAG])) != ops->powerups[&& ps->powerups[PW_BLUEFLAG](PW_BLUEFLAG])) ||
-			(ps->powerups[!= ops->powerups[PW_NEUTRALFLAG](PW_NEUTRALFLAG]) && ps->powerups[)
+		if ((ps->powerups[PW_REDFLAG] != ops->powerups[PW_REDFLAG] && ps->powerups[PW_REDFLAG]) ||
+			(ps->powerups[PW_BLUEFLAG] != ops->powerups[PW_BLUEFLAG] && ps->powerups[PW_BLUEFLAG]) ||
+			(ps->powerups[PW_NEUTRALFLAG] != ops->powerups[PW_NEUTRALFLAG] && ps->powerups[PW_NEUTRALFLAG]) )
 		{
 if (cg.snap->numPSs > 1) {
-			trap_S_StartLocalSound( cgs.media.playerHasFlagSound[cg.cur_localClientNum](PW_NEUTRALFLAG])), CHAN_ANNOUNCER );
+			trap_S_StartLocalSound( cgs.media.playerHasFlagSound[cg.cur_localClientNum], CHAN_ANNOUNCER );
 }
 else
 			trap_S_StartLocalSound( cgs.media.youHaveFlagSound, CHAN_ANNOUNCER );
 		}
 	}
-</code>
+```
 
 In code/cgame/cg_local.h search for youHaveFlagSound and add last line below.
-<code language="c">
+```c
 	sfxHandle_t	youHaveFlagSound;
-	sfxHandle_t	playerHasFlagSound[</code>
+	sfxHandle_t	playerHasFlagSound[MAX_SPLITVIEW];
+```
 
 In code/cgame/cg_main.c again search for youHaveFlagSound and add the following lines before it (Note: cgs.media.youHaveFlagSound = ... code exists twice add this below each)
-<code language="c">
+```c
 		cgs.media.youHaveFlagSound = trap_S_RegisterSound( "sound/teamplay/voc_you_flag.wav", qtrue );
 for ( i = 0; i < CG_MaxSplitView(); i++ ) {
-	cgs.media.playerHasFlagSound[i](MAX_SPLITVIEW];) = trap_S_RegisterSound( va( "sound/teamplay/voc_player%d_flag.wav", i+1 ), qtrue );
+	cgs.media.playerHasFlagSound[i] = trap_S_RegisterSound( va( "sound/teamplay/voc_player%d_flag.wav", i+1 ), qtrue );
 }
-</code>
+```
 
 Now the following sounds will be used in splitscreen:
 - sound/teamplay/voc_player1_flag.wav
@@ -253,28 +252,28 @@ Now the following sounds will be used in splitscreen:
 
 And sound/teamplay/voc_you_flag.wav will still be used in non-splitscreen.
 
-### Overload
+## Overload
 
 "Your base is under attack" sound is always played in Team Arena's Overload game mode in splitscreen with local players on both the red and blue teams. Players do not know *which* team's base is attacked!
 
 I would suggest adding "Red base is under attack!" and "Blue base is under attack!" sounds.
 
 In code/cgame/cg_local.h search for yourBaseIsUnderAttackSound and add the following 2 lines after it:
-<code language="c">
+```c
 	sfxHandle_t yourBaseIsUnderAttackSound;
 	sfxHandle_t redBaseIsUnderAttackSound;
 	sfxHandle_t blueBaseIsUnderAttackSound;
-</code>
+```
 
 In code/cgame/cg_main.c again search for yourBaseIsUnderAttackSound and add the following 2 lines after it:
-<code language="c">
+```c
 			cgs.media.yourBaseIsUnderAttackSound = trap_S_RegisterSound( "sound/teamplay/voc_base_attack.wav", qtrue );
 			cgs.media.redBaseIsUnderAttackSound = trap_S_RegisterSound( "sound/teamplay/voc_red_base_attack.wav", qtrue );
 			cgs.media.blueBaseIsUnderAttackSound = trap_S_RegisterSound( "sound/teamplay/voc_blue_base_attack.wav", qtrue );
-</code>
+```
 
 In code/cgame/cg_event.c search for GTS_REDOBELISK_ATTACKED. **This is the current code:**
-<code language="c">
+```c
 				case GTS_REDOBELISK_ATTACKED: // Overload: red obelisk is being attacked
 					if (redTeam) {
 						CG_AddBufferedSound( cgs.media.yourBaseIsUnderAttackSound );
@@ -285,10 +284,10 @@ In code/cgame/cg_event.c search for GTS_REDOBELISK_ATTACKED. **This is the curre
 						CG_AddBufferedSound( cgs.media.yourBaseIsUnderAttackSound );
 					}
 					break;
-</code>
+```
 
 You could use the following to play red/blue version if there are players on both teams (new code not indented so you can see the changes):
-<code language="c">
+```c
 				case GTS_REDOBELISK_ATTACKED: // Overload: red obelisk is being attacked
 if (redTeam && blueTeam) {
 	CG_AddBufferedSound( cgs.media.redBaseIsUnderAttackSound );
@@ -305,11 +304,11 @@ if (redTeam && blueTeam) {
 						CG_AddBufferedSound( cgs.media.yourBaseIsUnderAttackSound );
 					}
 					break;
-</code>
+```
 
 Or replacing using of cgs.media.yourBaseIsUnderAttackSound with red and blue versions. Though I think this might lead to some confusion, like "why does it only tell me when my team is attacked?"
 
-<code language="c">
+```c
 				case GTS_REDOBELISK_ATTACKED: // Overload: red obelisk is being attacked
 					if (redTeam) {
 						CG_AddBufferedSound( cgs.media.redBaseIsUnderAttackSound );
@@ -320,21 +319,21 @@ Or replacing using of cgs.media.yourBaseIsUnderAttackSound with red and blue ver
 						CG_AddBufferedSound( cgs.media.blueBaseIsUnderAttackSound );
 					}
 					break;
-</code>
+```
 
 You could opt to always play the red and blue versions even if no local player is on that team, so you know when fellow players are attacking the other team. Also makes it so spectator hear base under attack sounds. ***I think this is the best option, though it does change the game for non-splitscreen.***
 
-<code language="c">
+```c
 				case GTS_REDOBELISK_ATTACKED: // Overload: red obelisk is being attacked
 					CG_AddBufferedSound( cgs.media.redBaseIsUnderAttackSound );
 					break;
 				case GTS_BLUEOBELISK_ATTACKED: // Overload: blue obelisk is being attacked
 					CG_AddBufferedSound( cgs.media.blueBaseIsUnderAttackSound );
 					break;
-</code>
+```
 
 If you still want to use yourBaseIsUnderAttackSound, see below. Though it might be strange to use "your team" and whatever the color of the other team is. Could add an additional "enemy base under attack" for when don't have any local players on that team but have some on the other team...
-<code language="c">
+```c
 				case GTS_REDOBELISK_ATTACKED: // Overload: red obelisk is being attacked
 					if (redTeam && !blueTeam) {
 						CG_AddBufferedSound( cgs.media.yourBaseIsUnderAttackSound );
@@ -353,9 +352,9 @@ If you still want to use yourBaseIsUnderAttackSound, see below. Though it might 
 						CG_AddBufferedSound( cgs.media.blueBaseIsUnderAttackSound );
 					}
 					break;
-</code>
+```
 
-### =Conclusion=
+### Conclusion
 
 There are many ways to do it, feel free to do it however or leave it as is, at least you know of the bug.
 

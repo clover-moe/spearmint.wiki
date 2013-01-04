@@ -11,7 +11,7 @@ If you're game isn't going to be a mod (only changing game, cgame, and ui), you 
 - Optionally add pk3 checksums at top of code/qcommon/files.c for proper pure support
 
 In code/qcommon/q_shared.h, near the top of the file is the following:
-<code language="c">
+```c
   #define PRODUCT_NAME			"Spearmint"
   #define BASEGAME			"baseq3"
   #define CLIENT_WINDOW_TITLE     	"Spearmint"
@@ -24,7 +24,7 @@ In code/qcommon/q_shared.h, near the top of the file is the following:
   #ifndef PRODUCT_VERSION
     #define PRODUCT_VERSION "1.36"
   #endif
-</code>
+```
 
 BASEGAME is the default loaded mod. You should probably keep it in sync with BASEGAME in Makefile.
 
@@ -34,4 +34,4 @@ PRODUCT_VERSION here is only used by Code::Blocks and MSVC projects. You should 
 
 ## Cgame
 
-You may want to add new CTF/1FCTF/Overload sounds for splitscreen, see NewSounds page.
+You may want to add new CTF/1FCTF/Overload sounds for splitscreen, see [New Sounds](New Sounds) page.
