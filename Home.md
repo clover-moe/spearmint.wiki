@@ -27,7 +27,7 @@ Spearmint is licensed under a modified version of the GNU GPLv3 (or at your opti
 ## Tutorials
 - [New Game](New Game) -- Information about changing the engine game, data paths, etc.
 - [New Sounds](New Sounds) -- Information about sounds new games might want to add.
-- [http://www.mecwerks.com/tutorials](http://www.mecwerks.com/tutorials) -- Various programming tutorials for Spearmint by mecenefeaa.
+- <http://www.mecwerks.com/tutorials> -- Various programming tutorials for Spearmint by mecenefeaa.
 
 ## Links
   * [New ioq3 fork, ioq3ztm](http://ztm.x10host.com/2011/08/23/new-ioq3-fork-ioq3ztm/) - ZTurtleMan's blog post announcing/describing ioq3ztm (now named Spearmint).
