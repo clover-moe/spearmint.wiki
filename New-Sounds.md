@@ -141,6 +141,9 @@ If you don't care to continue to use the "your team" and "enemy team" sounds (wh
 
 If you find specifying the flag color in CTF unnecessary, feel free to do this:
 ```c
+				case GTS_RED_TAKEN: // CTF: red team took blue flag, 1FCTF: blue team took the neutral flag
+					/** if this player picked up the flag then a sound is played in CG_CheckLocalSounds **/
+					if (localHasBlue || localHasNeutral) {
 					} else {
 						CG_AddBufferedSound( cgs.media.redTeamTookTheFlagSound );
 					}
