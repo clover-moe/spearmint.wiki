@@ -19,14 +19,14 @@ Spearmint is used by [Turtle Arena](http://code.google.com/p/turtlearena/), [ioi
   * Ogg Theora video playback support, possibly using [TheoraPlay](http://www.icculus.org/theoraplay).
   * Merge many bug fixes and features from Turtle Arena, Tremulous, Wolfenstein: Enemy Territory, and other id Tech 3 games.
 
-See [Roadmap](Roadmap) for more.
+See [[Roadmap]] for more.
 
 ## License
 Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
 
 ## Tutorials
-- [New Game](New Game) -- Information about changing the engine game, data paths, etc.
-- [New Sounds](New Sounds) -- Information about sounds new games might want to add.
+- [[New Game]] -- Information about changing the engine game, data paths, etc.
+- [[New Sounds]] -- Information about sounds new games might want to add.
 - <http://www.mecwerks.com/tutorials> -- Various programming tutorials for Spearmint by mecenefeaa.
 
 ## Links
