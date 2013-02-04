@@ -177,7 +177,7 @@ Open code/cgame/cg_playerstate.c and search for youHaveFlag. **This is the curre
 
 ### Use Team Pickup Sounds In Splitscreen
 
-If you've added team flag pickup sounds, from farther up on this page, you could use the new team flag taken sounds when there is more than 1 player. (based on code from [http://ioid3.googlecode.com ioid3](PW_NEUTRALFLAG])))
+If you've added team flag pickup sounds, from farther up on this page, you could use the new team flag taken sounds when there is more than 1 player. (Based on code from <http://ioid3.googlecode.com ioid3>.)
 ```c
 	// check for flag pickup
 	if ( cgs.gametype > GT_TEAM ) {
