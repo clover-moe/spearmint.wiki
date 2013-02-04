@@ -1,6 +1,6 @@
 # Spearmint 1.0 Roadmap
 
-Spearmint 1.0 is intended to support Quake 3 (including !OpenArena and ioquake3-compatible derivative games), Tremulous, World of Padman, and Turtle Arena engine features. Games/mods will have to be ported to Spearmint to be playable. Some features will be implemented differently in Spearmint than the games previously mentioned.
+Spearmint 1.0 is intended to support Quake 3 (including OpenArena and ioquake3-compatible derivative games), Tremulous, World of Padman, and Turtle Arena engine features. Games/mods will have to be ported to Spearmint to be playable. Some features will be implemented differently in Spearmint than the games previously mentioned.
 
 Spearmint 1.0 may have partial support for RTCW and WolfET engine features, support for them will be considered as development continues.
 
@@ -38,7 +38,7 @@ As all games have to be ported to Spearmint, it's diffidently worth improving th
 
 - DONE: Use clip region feature added from Tremulous.
 - DONE: Added "addbot random" to add a random bot. Also added to bot select in UI.
-- Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From !OpenArena.)
+- Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
 
 Possibly:
 - Add func_breakable for destroyable brushes. (There are various different games which add this, all different of course.)
