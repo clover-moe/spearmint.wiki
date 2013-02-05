@@ -8,7 +8,7 @@ Spearmint is used by [Turtle Arena](http://code.google.com/p/turtlearena/), [ioi
 - Four player splitscreen, offline and in network games
 - Extended API for game, cgame, and ui, includes some of the features from RTCW, WolfET, Tremulous, and World of Padman
 - Improved game, cgame, and ui API version handling
-- Modified pure pk3 system (if a default pk3 is missing or modified, allow game to be played but don't allow enabling sv_pure cvar)
+- Modified pure pk3 system, see [[PAKSUMS]]
 - Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster ui code)
 - Ogg Vorbis support enabled by default, source and headers included in local source tree for easy compiling
 - FreeType support enabled by default, source and headers included in local source tree for easy compiling
