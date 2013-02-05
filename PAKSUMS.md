@@ -1,4 +1,4 @@
-Spearmint reads pk3 checksums from com_basegame/PAKSUMS, fs_basegame/PAKSUMS, and fs_game/PAKSUMS. The checksums used to check for missing or modified pk3s, in which case enabling sv_pure is disabled and a warning is shown. Disabling sv_pure is mainly to prevent people from hosting servers that no one can join.
+Spearmint reads pk3 checksums from com_basegame/PAKSUMS, fs_basegame/PAKSUMS, and fs_game/PAKSUMS. The checksums are used to check for missing or modified pk3s, in which case enabling sv_pure is disabled and a warning is shown. Disabling sv_pure is mainly to prevent people from hosting servers that no one can join.
 
 Example PAKSUMS for Quake3:
 ```c
