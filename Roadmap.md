@@ -11,18 +11,18 @@ May switch to SDL 2.0 if it is released before Spearmint 1.0.
 ## Improve Mod Support
 
 - Improve mod API handling.
-- DONE: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
-- Add API version to game and cgame.
-- Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run pervious minor versions.
-- DONE: Move game-specific cvars out of client into cgame/ui.
-- Make playerState_t and entityState_t modable, included networking code in code/qcommon/msg.c
+- Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
+- Done: Add API version to game and cgame.
+- Done: Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run pervious minor versions.
+- Done: Move game-specific cvars out of client into cgame/ui.
+- Done: Make playerState_t and entityState_t modable, included networking code in code/qcommon/msg.c
 - Add support for (most if not all) features added in Tremulous and Turtle Arena.
 
 ## Improve Handling Multiple Separate Games
 
 Currently ioq3-games have to rebuild the engine just to change these.
 
-- Add support for games to set window title (full and mini).
+- Done: Add support for games to set window title. (Mod description is used.)
 - Add support for games to set window icon.
 - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons.
 - Add support for games to set com_gamename
@@ -30,14 +30,14 @@ Currently ioq3-games have to rebuild the engine just to change these.
 - Add support for games to set config dir within .spearmint dir (e.g. .spearmint/game-dir/mod-dir)?
 - (Currently can't have multiple mods with the same name, so not sure reason to do this?)
 
-- Need a way to tell what game (and mod) a mods is based on, so com_basegame and fs_basegame can be set correctly when a mod is loaded. And so it's possible list mods only for a specific game?
+- Need a way to tell what game (and mod) a mods is based on, so com_basegame and fs_basegame can be set correctly when a mod is loaded. And so it's possible to list mods only for a specific game?
 
 ## Extend Base Game (Q3A)
 
 As all games have to be ported to Spearmint, it's diffidently worth improving the central core they share.
 
-- DONE: Use clip region feature added from Tremulous.
-- DONE: Added "addbot random" to add a random bot. Also added to bot select in UI.
+- Done: Use clip region feature added from Tremulous.
+- Done: Added "addbot random" to add a random bot. Also added to bot select in UI.
 - Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
 
 Possibly:
@@ -45,7 +45,7 @@ Possibly:
 - Breakable objects, misc_gamemodel? Based on code from WolfET.
 - Ladder support (though, quake3 players lack animations for climbing ladders).
 
-I'll probably add more sound entity keys from !EntityPlus and Turtle Arena.
+I'll probably add more sound entity keys from EntityPlus and Turtle Arena.
 
 ## Input
 
@@ -69,13 +69,14 @@ I'll probably add more sound entity keys from !EntityPlus and Turtle Arena.
 
 ## i10n
 
-- Add support for UTF-8 in game chat messages, only usable with games that use !TrueType fonts.
+- Add support for UTF-8 in game chat messages, only usable with games that use TrueType fonts.
 - Possibly: Support for translating server/client/game/cgame/ui using textget will be considered.
 
 ## Platforms
 
 - Add support for running client on Android.
 - Add support for running client on Ouya.
+- Add support for running client on GameStick.
 
 ## Documentation
 
