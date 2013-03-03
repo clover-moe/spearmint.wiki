@@ -456,7 +456,7 @@ New server to game calls
 * removed GAME_RETRIEVE_MOVESPEEDS_FROM_CLIENT which was added in RTCW
 
 
-=== Elite Force MP (engine recreation) ===
+== Elite Force MP (engine recreation) ==
 Engine created by Thilo is free software, game logic is under a SDK license.
 
 * IOQ3: Add MDR model format.
