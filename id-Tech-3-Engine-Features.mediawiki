@@ -1,0 +1,540 @@
+What's new in the different id Tech 3 engines?
+
+I mainly want to know about the open source engines, but I am interested in the close source ones as well.
+
+Lines that start with...
+* Just a bullet aren't true of Spearmint.
+* SPAERMINT apply to Spearmint as well, and probably games using Spearmint.
+* NOTSPAERMINT does not and will not apply to Spearmint, for features decided not to be supported.
+* TURTLEARENA apply to Turtle Arena as well, but not Spearmint.
+
+= Open Source =
+== ioquake3 ==
+Way to much stuff to list. Some of it like off-server downloads had already been added to RTCW.
+
+(Also, I'm less interested in the fixes and features I already have in Spearmint...)
+
+== Tremulous ==
+Status: I haven't review the game/cgame/ui outside of API.
+
+I think tremulous was the first standalone open source id Tech 3 game. It's the only one I think of as actually needing a modified engine, the rest (outside of Xreal and my own) seem to be Q3A mods.
+
+* SPAERMINT: BiSphere trace and some trace cleanup
+* SPAERMINT: Renderer clip region (trap_R_ClipRegion) for DrawStretchPic
+* Removed r_move; uses r_width, r_height, and r_pixelAspect instead.
+
+* SPAERMINT: From tr_local.h
+	// These two variables should live inside glConfig but can't because of compatibility issues to the original ID vms.
+	// If you release a stand-alone game and your mod uses tr_types.h from this build you can safely move them to
+	// the glconfig_t struct.
+	extern qboolean  textureFilterAnisotropic;
+	extern int       maxAnisotropy;
+	extern float     displayAspect;
+
+* Better renderer cvar defaults? See GL_ResolveHardwareType
+* SPAERMINT: Added UI_MOUSE_POSITION UI_SET_MOUSE_POSITION client to ui calls.
+
+* SPAERMINT: Added CG_S_SOUNDDURATION
+* SPAERMINT: Added CG_FS_GETFILELIST (available in q3a UI)
+
+* SPAERMINT: Added CG_LITERAL_ARGS (used by CG_ConsoleText)
+* SPAERMINT: Added CG_R_SETCLIPREGION
+* Added CG_GETDEMOSTATE/POS/NAME
+	ZTM: CG_GETDEMOPOS/GC_GETDEMONAME aren't used it seems in Tremulous (mods could). GC_GETDEMOSTATE is used.
+	ZTM: NOTE: I think there should be a CG_GETDEMOLENGTH for demo playback so percent could be shown.
+		ZTM: TODO: Move recording notice from client to cgame after these are added. (Hmm.. I wonder if q3 1.32 showed this notice?)
+
+* SPAERMINT: Added CG_KEY_KEYNUMTOSTRINGBUF (available in q3a UI)
+* SPAERMINT: Added CG_KEY_GETBINDINGBUF (available in q3a UI) (Allows showing the key(s) to press to do an action in game.)
+* SPAERMINT: Added CG_KEY_SETBINDING (available in q3a UI)
+
+Added client to cgame commands
+* SPAERMINT: CG_CONSOLE_TEXT
+  // void (*CG_ConsoleText)( void );
+  // pass text that has been printed to the console to cgame
+  // use Cmd_Argc() / Cmd_Argv() to read it
+
+* SPAERMINT(modified): CG_VOIP_STRING
+  // char *(*CG_VoIPString)( void );
+  // returns a string of comma-delimited clientnums based on cl_voipSendTarget
+	ZTM: NOTE: In Spearmint, unknown tokens get sent to cgame using CG_VOIP_STRING, cgame reads using trap_Argv, whereas in Tremulous cgame just reads cl_voidSendTarget directly.
+				So in Spearmint one can having cl_voidSendTarget = "0,6,team,spatial" with cgame just telling client what client nums "team" refers to.
+
+
+* Added support for showing news in the client (UI_GETNEWS)
+		* Uses cURL to get http://tremulous.net/clientnews.txt and put in cvar cl_newsString
+		* ZTM: I'd want to makes the URL be set by UI (for mod support), but don't feel safe doing it. :-/
+			* Maybe if only allow UI to fetch a single URL per-load, it would be safer?
+* SPAERMINT: Added UI_R_SETCLIPREGION
+
+Server/game
+* Config string restrictions (don't tell all clients all of the config strings?)
+* Sends stats to the master server (G_SEND_GAMESTAT, SV_MasterGameStat)
+	* Going to want to make changes to protocol for supporting multiple games. (And update/rename dpmaster-ta for Spearmint, supporting gamestat.)
+	* In Termulous, game stats are only sent by Internet dedicated servers. In Spearmint I support running Internet servers in client, should they send stats?
+* SPAERMINT: qagame.qvm renamed to game.qvm
+* SPAERMINT: G_ADDCOMMAND and G_REMOVECOMMAND (for auto complete)
+* Command flood protection moved from server to game.
+
+
+== OpenArena ==
+Reviewed Debian's ioquake3 engine which supports running Open Arena.
+
+Engine has some small patches, game can run on unmodified ioq3?
+
+== Q3Rally ==
+Currently the engine doesn't add anything as far as I remember, unless it's ported from Turtle Arena. I'd really like to port it to Spearmint 'someday', either as Q3Rally or as a 'new' game.
+
+* HACK: There is an ugly, yet really neat, hack to allow license plates to have names on them.
+		* Load plate image and font image. Copy letters for name onto plate. save. load shader.
+		* It would be nice to allow text to be rendered to directly via shader stage.
+			* DeformText? Or maybe just render as polys over the plate in real time...
+
+
+== World of Padman ==
+Review status: There are changes to the music command, and maybe some other stuff, if I remember correct. I should look at the changes again.
+
+* Has support for Ogg Theora video playback
+
+* SPEARMINT: Has new UI to client calls for getting voip info
+		case UI_GET_VOICEMUTECLIENT:
+			return CLUI_GetVoiceMuteClient(args[1]);
+
+		case UI_GET_VOICEMUTEALL:
+			return CLUI_GetVoiceMuteAll();
+
+		case UI_GET_VOICEGAIN:
+			return FloatAsInt( CLUI_GetVoiceGain(args[1]) );
+
+	ZTM: Renamed syscall enums to UI_GET_VOIP_GAIN etc, renamed the trap calls to trap_GetVoipGain etc.
+	ZTM: Added to cgame as well.
+
+* SPEARMINT: Has new CGAME to engine call for getting voip info
+		case CG_GET_VOIP_TIMES:
+			CL_GetVoipTimes( VMA(1) );
+			return 0;
+
+	ZTM: Added to UI as well.
+
+* SPEARMINT: Has new GAME to engine call for botlib access
+		case BOTLIB_AAS_BESTREACHABLEAREA:
+			return botlib_export->aas.AAS_BestReachableArea( VMA(1), VMA(2), VMA(3), VMA(4) );
+
+* SPEARMINT: Increased SDL sound freq to 44100.
+
+* HACK: There is a hack to avoid not having FS_GetFileList in cgame for spray logos, they put list in cvar in ui... (FS_GetFileList was added to Spearmint, so wouldn't need hack using it.)
+
+* Notes that trap_addCommand is only available in cgame, they want to game.
+
+
+== Xreal ==
+* Support for MD5 and Unreal Tournament 3 models.
+* Graphics enhancements.
+* Prey-like wall walking?
+
+
+== RTCW ==
+* Adds MDC (compressed version of MD3) and MDS model formats
+
+=== SP ===
+* Savegames
+
+=== MP ===
+
+New ui to client calls
+* SPEARMINT: UI_FS_DELETEFILE
+**ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
++ UI_R_ADDPOLYSTOSCENE
+* UI_R_ADDCORONATOSCENE
+* UI_LAN_GETLOCALSERVERCOUNT
+* UI_LAN_GETLOCALSERVERADDRESSSTRING
+* UI_LAN_GETGLOBALSERVERCOUNT
+* UI_LAN_GETGLOBALSERVERADDRESSSTRING
+* UI_CL_GETLIMBOSTRING
+* UI_CL_TRANSLATE_STRING
+* UI_CHECKAUTOUPDATE
+* UI_GET_AUTOUPDATE
+* UI_OPENURL
+* NOTSPEARMINT: UI_SET_PBCLSTATUS
+* NOTSPEARMINT: UI_SET_PBSVSTATUS
+
+
+New client to ui calls
+* UI_GET_ACTIVE_MENU
+* UI_CHECKEXECKEY
+
+
+New cgame to client calls
+* CG_S_STARTSOUNDEX
+* CG_S_GETVOICEAMPLITUDE
+** ZTM: This sounds cool. And hard to get working with OpenAL...
+* CG_S_STARTSTREAMINGSOUND
+* CG_R_GETSKINMODEL      // client allowed to view what the .skin loaded so they can set their model appropriately
+* CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
+** ZTM: Neat, I've wanted this. :X
+
+* CG_R_ADDCORONATOSCENE
+
+* NOTSPEARMINT: CG_R_SETFOG
+** ZTM: Not needed in Spearmint, fog is set in refdef_t with get syscalls for global and water fog values.
+
+* SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT
+
+* CG_SETCLIENTLERPORIGIN
+** ZTM: used for setting player origin to be used by client to make other players be NODRAW if not visible.
+
+* NOTSPEARMINT: CG_SENDMOVESPEEDSTOGAME
+** ZTM: useless for non RTCW-SP?
+
+* CG_LOADCAMERA (note: commented out in q3 source)
+* CG_STARTCAMERA (note: commented out in q3 source)
+* CG_GETCAMERAINFO (note: commented out in q3 source)
+
+* CG_INGAME_POPUP
+* CG_INGAME_CLOSEPOPUP
+* CG_LIMBOCHAT
+
+* SPEARMINT: CG_R_DRAWROTATEDPIC
+
+* SPEARMINT: CG_KEY_GETBINDINGBUF
+* SPEARMINT: CG_KEY_SETBINDING
+* SPEARMINT: CG_KEY_KEYNUMTOSTRINGBUF
+
+* CG_TRANSLATE_STRING
+
+
+New client to cgame calls (ZTM: They're not worth adding to Spearmint.)
+* NOTSPEARMINT: CG_GET_TAG
+	//	qboolean CG_GetTag( int clientNum, char *tagname, orientation_t *or );
+** ZTM: G_GETTAG -> client (CG_GET_TAG) -> cgame (doesn't work with dedicated server)
+** ZTM: Some usage of G_GETTAG is NPCs, but also used for headshots (has fallback for G_GETTAG returning false, so code works with dedicated servers).
+
+* NOTSPEARMINT: CG_CHECKCENTERVIEW
+** ZTM: Used for limiting how often client can run "centerview" command. Related comment // prevent centerview exploits
+** ZTM: NOTE: WolfET just disables "centerview" command. Related comment // this is an exploit nowadays
+*** ZTM: This needs to be fixed in server/game. Because the client is open source, people could readd the command.
+
+
+New game to server calls
+* SPEARMINT: G_FS_RENAME
+* G_GETTAG
+* G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
+
+* removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
+* removed:	BOTLIB_AAS_BBOX_AREAS (it's back in WolfET)
+* removed:	BOTLIB_AAS_AREA_INFO,
+
+* BOTLIB_AAS_ENTITY_VISIBLE = 300,    //FIXME: remove
+* BOTLIB_AAS_IN_FIELD_OF_VISION,      //FIXME: remove
+* BOTLIB_AAS_VISIBLE_CLIENTS,         //FIXME: remove
+
+* BOTLIB_AAS_SETCURRENTWORLD
+
+* BOTLIB_AAS_RT_SHOWROUTE
+* BOTLIB_AAS_RT_GETHIDEPOS
+* BOTLIB_AAS_FINDATTACKSPOTWITHINRANGE
+* BOTLIB_AAS_SETAASBLOCKINGENTITY
+
+* removed: BOTLIB_EA_ACTION
+
+* BOTLIB_EA_USE_ITEM
+* BOTLIB_EA_DROP_ITEM
+* BOTLIB_EA_USE_INV
+* BOTLIB_EA_DROP_INV
+** ZTM: well the functions they call are already in q3, so it's not hard to add them. However, I'm not sure why they're not just in game.
+
+* BOTLIB_EA_RELOAD
+
+* BOTLIB_AI_INIT_AVOID_REACH
+
+
+New server to game calls
+* AICAST_VISIBLEFROMPOS
+* AICAST_CHECKATTACKATPOS
+** ZTM: Used for Single Player Cast AI NPCs. Renamed to BOT_* in WolfET.
+
+* NOTSPEARMINT: GAME_RETRIEVE_MOVESPEEDS_FROM_CLIENT
+** ZTM: Used to set move speed for NPCs. Cgame -> client -> game (Note: move speeds not updated when running dedicated server)
+
+
+== Wolf ET ==
+Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might have originally been added to RTCW MP.)
+
+* Adds MDX and MDM formats
+* Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
+* SPEARMINT: External lightmaps
+* NOTSPEARMINT: gameinfo.dat, defines single player gametypes and default gametype (allowing full controls of gametype numbers to be given to mods!) Also allows enable/disable usage of user profiles.
+		ZTM: I've managed to kick hardcoded gametype values out of client/server/botlib without it!
+* User profiles
+* SPEARMINT(fixed another way): Correct trace contents of non-brush entities! CM_SetTempBoxModelContents( entity->r.contents )
+
+
+New UI to client calls
+* SPEARMINT: UI_CVAR_LATCHEDVARIABLESTRINGBUFFER
+* SPEARMINT: UI_ADDCOMMAND
+* SPEARMINT: UI_FS_DELETEFILE (also in RTCWMP)
+** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
+* UI_FS_COPYFILE
+** ZTM: Client doesn't handle this system call, it's unusable.
+* SPEARMINT: UI_R_ADDPOLYSTOSCENE (also in RTCWMP)
+* UI_R_ADDCORONATOSCENE (also in RTCWMP)
+* SPEARMINT: UI_R_DRAW2DPOLYS
+* UI_S_FADESTREAMINGSOUND
+* UI_S_FADEALLSOUNDS
+* NOTSPEARMINT: UI_KEY_BINDINGTOKEYS (const char *binding, int *key1, int *key2);
+** ZTM: This isn't needed in Spearmint, the modified Key_GetKey allows doing this, plus allows more than two keys. So can easily do without this now.
+** ZTM: NOTE: WolfET creates hashes of all binds to it's faster to find them.
+* UI_LAN_GETLOCALSERVERCOUNT (also in RTCWMP)
+* UI_LAN_GETLOCALSERVERADDRESSSTRING (also in RTCWMP)
+* UI_LAN_GETGLOBALSERVERCOUNT (also in RTCWMP)
+* UI_LAN_GETGLOBALSERVERADDRESSSTRING (also in RTCWMP)
+* SPEARMINT: UI_PC_REMOVE_ALL_GLOBAL_DEFINES
+* SPEARMINT: UI_PC_UNREAD_TOKEN
+
+* UI_LAN_SERVERISINFAVORITELIST
+* UI_CL_GETLIMBOSTRING (also in RTCWMP)
+* UI_CHECKAUTOUPDATE (also in RTCWMP)
+* UI_GET_AUTOUPDATE (also in RTCWMP)
+* UI_CL_TRANSLATE_STRING (also in RTCWMP)
+* UI_OPENURL (also in RTCWMP)
+
+* NOTSPEARMINT: UI_SET_PBCLSTATUS (also in RTCWMP)
+* NOTSPEARMINT: UI_SET_PBSVSTATUS (also in RTCWMP)
+
+* UI_GETHUNKDATA
+
+
+New client to UI calls
+* UI_CHECKEXECKEY (also in RTCWMP)
+* SPEARMINT: UI_WANTSBINDKEYS
+
+
+New cgame to client calls
+* SPEARMINT: CG_CVAR_LATCHEDVARIABLESTRINGBUFFER
+* SPEARMINT: CG_FS_GETFILELIST
+* SPEARMINT: CG_FS_DELETEFILE
+** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
+* CG_R_PROJECTDECAL,          // ydnar: projects a decal onto brush models
+* CG_R_CLEARDECALS,           // ydnar: clears world/entity decals
+* CG_S_STARTSOUNDEX (also in RTCWMP)
+* CG_S_CLEARSOUNDS
+* CG_S_GETVOICEAMPLITUDE (also in RTCWMP)
+* CG_S_FADESTREAMINGSOUND (also in RTCWMP UI)
+* CG_S_FADEALLSOUNDS (also in RTCWMP UI)
+* CG_S_STARTSTREAMINGSOUND (also in RTCWMP)
+* SPEARMINT(renamed): CG_S_GETSOUNDLENGTH (also in Tremulous as CG_S_SOUNDDURATION)
+** ZTM: Added Tremulous' CG_S_SOUNDDURATION which does the same thing.
+* CG_S_GETCURRENTSOUNDTIME
+
+* CG_R_GETSKINMODEL (also in RTCWMP)
+* CG_R_GETMODELSHADER (also in RTCWMP)
++ CG_R_ADDPOLYBUFFERTOSCENE
+
+* CG_R_ADDCORONATOSCENE (also in RTCWMP)
+
+* NOTSPEARMINT: CG_R_SETFOG (also in RTCWMP)
+* NOTSPEARMINT: CG_R_SETGLOBALFOG
+** ZTM: These are not needed in Spearmint, fog is set in refdef_t with get syscalls for global and water fog values.
+
+* CG_R_SAVEVIEWPARMS
+* CG_R_RESTOREVIEWPARMS
+
+* SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT (also in RTCWMP)
+
+* CG_SETCLIENTLERPORIGIN (also in RTCWMP)
+** ZTM: See note for RTCWMP.
+* SPEARMINT: CG_KEY_GETOVERSTRIKEMODE
+* SPEARMINT: CG_KEY_SETOVERSTRIKEMODE
+
+* SPEARMINT: CG_PC_UNREAD_TOKEN
+
+* removed: CG_S_STOPLOOPINGSOUND
+* CG_S_STOPSTREAMINGSOUND
+* removed: CG_R_ADDADDITIVELIGHTTOSCENE
+
+* CG_LOADCAMERA (also in RTCWMP)
+* CG_STARTCAMERA (also in RTCWMP)
+* CG_STOPCAMERA
+* CG_GETCAMERAINFO (also in RTCWMP)
+
+* CG_INGAME_POPUP (also in RTCWMP)
+* CG_INGAME_CLOSEPOPUP (also in RTCWMP)
+
+* SPEARMINT: CG_R_DRAWROTATEDPIC (also in RTCWMP)
+* SPEARMINT: CG_R_DRAW2DPOLYS
+
+* SPEARMINT: CG_KEY_GETBINDINGBUF (also in RTCWMP)
+* SPEARMINT: CG_KEY_SETBINDING (also in RTCWMP)
+* SPEARMINT: CG_KEY_KEYNUMTOSTRINGBUF (also in RTCWMP)
+* SPEARMINT: CG_KEY_BINDINGTOKEYS
+
+* CG_TRANSLATE_STRING (also in RTCWMP)
+* CG_GETHUNKDATA
+* CG_PUMPEVENTLOOP
+
+// zinx
+* CG_SENDMESSAGE
+* CG_MESSAGESTATUS
+* CG_R_LOADDYNAMICSHADER
+* CG_R_RENDERTOTEXTURE
+* CG_R_GETTEXTUREID
+* CG_R_FINISH
+
+
+New client to cgame calls.
+* NOTSPEARMINT: CG_GET_TAG (also in RTCWMP)
+** ZTM: See comment in RTCW-MP section
+* CG_CHECKEXECKEY
+* SPEARMINT: CG_WANTSBINDKEYS
+* CG_MESSAGERECEIVED
+** ZTM: Just returns -1.
+
+
+New game to server calls
++ G_CVAR_LATCHEDVARIABLESTRINGBUFFER
++ G_FS_RENAME (also in RTCWMP)
+* G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCWMP)
+* G_GETTAG (also in RTCWMP)
+* G_REGISTERTAG, // Gordon: load a serverside tag
+
+* NOTSPEARMINT: G_REGISTERSOUND,    // xkan, 10/28/2002 - register the sound
+* NOTSPEARMINT: G_GET_SOUND_LENGTH, // xkan, 10/28/2002 - get the length of the sound
+** ZTM: These are unused and I don't really want to add them...
+
+* removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
+* removed:	BOTLIB_AAS_AREA_INFO,
+
+* BOTLIB_AAS_ENTITY_VISIBLE = 300,    //FIXME: remove
+* BOTLIB_AAS_IN_FIELD_OF_VISION,      //FIXME: remove
+* BOTLIB_AAS_VISIBLE_CLIENTS,         //FIXME: remove
+
+* BOTLIB_AAS_SETCURRENTWORLD (also in RTCWMP)
+
+* BOTLIB_AAS_BBOX_AREAS (present in Q3 but not RTCWMP strangely)
+* BOTLIB_AAS_AREA_CENTER
+* BOTLIB_AAS_AREA_WAYPOINT
+
+* BOTLIB_AAS_AREA_LADDER
+
+* BOTLIB_AAS_RT_SHOWROUTE
+* BOTLIB_AAS_NEARESTHIDEAREA
+* BOTLIB_AAS_LISTAREASINRANGE
+* BOTLIB_AAS_AVOIDDANGERAREA
+* BOTLIB_AAS_RETREAT
+* BOTLIB_AAS_ALTROUTEGOALS
+* BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
+* BOTLIB_AAS_RECORDTEAMDEATHAREA
+
+* BOTLIB_EA_USE_ITEM (also in RTCWMP)
+* BOTLIB_EA_DROP_ITEM (also in RTCWMP)
+* BOTLIB_EA_USE_INV (also in RTCWMP)
+* BOTLIB_EA_DROP_INV (also in RTCWMP)
+
+	removed: BOTLIB_EA_ACTION
+
+* BOTLIB_EA_RELOAD (also in RTCWMP)
+* BOTLIB_EA_WALK
+* BOTLIB_EA_PRONE
+* BOTLIB_AI_INIT_AVOID_REACH (also in RTCWMP)
+
+* SPREAMINT: BOTLIB_PC_UNREAD_TOKEN
+
+* NOTSPEARMINT: PB_STAT_REPORT
+
+* G_SENDMESSAGE
+* G_MESSAGESTATUS
+
+
+New server to game calls
+* SPEARMINT: GAME_SNAPSHOT_CALLBACK,         // ( int entityNum, int clientNum ); // return qfalse if you don't want it to be added
+* BOT_VISIBLEFROMPOS
+* BOT_CHECKATTACKATPOS
+** ZTM: BOT_* were renamed from RTCW AICAST_*
+* GAME_MESSAGERECEIVED,           // ( int cno, const char *buf, int buflen, int commandTime );
+** ZTM: Just returns -1.
+
+* removed GAME_RETRIEVE_MOVESPEEDS_FROM_CLIENT which was added in RTCW
+
+
+=== Elite Force MP (engine recreation) ===
+Engine created by Thilo is free software, game logic is under a SDK license.
+
+* IOQ3: Add MDR model format.
+* SPEARMINT: Add new shader wave types, noise and random.
+* TURTLEARENA(renamed): Adds a entity renderer flag for forcing alpha, so any model can be made transparent (RF_ENTFORCEALPHA?)
+* Adds new rendering types
+* TURTLEARENA: Add new animations.cfg option "soundpath", allows setting directory name for "sounds/players/MODELNAME/"
+** ZTM: Added in Turtle Arena (but changed many data structs for holding/loading animations.cfg so not really easy to share between Speamint and Turtle Arena at the moment).
+
+
+== Smokin' Guns ==
+TODO: Review what's new in the engine.
+
+* Has FBO post processor effects?
+
+
+== Space Trader ==
+TODO: Review what's new in the engine.
+
+* Has post-processor effects (such as bloom)
+
+== OpenWolf ==
+OpenWolf has similar-ish goals to Spearmint, based on ETXreal. Has support for running WolfET and Tremulous. (And Q3A? [well, it should have all the needed features since it can run Tremulous.])
+
+It has support for various things I have no interest in having in Spearmint, such as an IRC client and MySQL database stuff.
+
+It has RSA Public Keys and dynamic OpenSSL libraries, I wonder if public key encryption is used for tell command?
+
+TODO: Review what's new in the engine.
+
+== Unvanquished ==
+Unvanquished ("Daemon engine") is based on OpenWolf. It's a Tremulous-based game. It's currently focused on graphic enhancements.
+
+TODO: Review what's new in the engine.
+
+(They don't follow any ioquake3 engine development afaik.)
+
+= Close Source =
+Could play, check SDKs, and look through data.
+
+== Elite Force ==
+* IOQ3: Add MDR model format.
+
+=== SP ===
+* TURTLEARENA: Animations.cfg supports using animation keywords for defining animations (Example: BOTH_DEATH 0 5 0 0)
+
+=== MP ===
+See Elite Force MP (engine recreation).
+
+== Heavy Metal: F.A.K.K.² ==
+A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools or something like that.
+
+== Alice ==
+I have no idea if this stuff is new to this engine or from FAKK.
+
+* Has a new texture format (TFX) similar to uncompressed TGA
+** ZTM: I love this format. It's basically 8RGBA with a 12 byte header (width, height, unknown int --always 0 or 1).
+** ZTM: height and width are equal in all the Alice TFX files, so I don't know which int is width and which is height.
+
+== Elite Force 2 ==
+I have no idea if this stuff is new to this engine or from FAKK.
+
+* TURTLEARENA: Has new shader stuff allowing for "if novertexlight ... script ... endif"
+** ZTM: I don't know what all the keywords are. Added support in Turtle Arena, though I don't think anything uses it currently. Mostly think it's neat for allowing "if [no]blood ... endif" in Turtle Arena, so could fully support disabling all blood in the game (e.g. on world shaders).
+
+== Medal of Honor ==
+There is an incomplete engine recreation project. It has code for ritual fonts and tiki models, so it would be a useful start for any FAKK based engine recreation.
+
+== Call of Duty ==
+Based on RTCW engine. Yet another war game.
+
+== Jedi Knight 2: Jedi Outcast ==
+
+== Jedi Academy ==
+There is an incomplete WIP multiplayer engine recreation project.
+
+= Other Tools =
+(Because I wanted to stick this somewhere.)
+
+== Game Log Parser For Online Stats ==
+https://github.com/ppetr/tremstats
