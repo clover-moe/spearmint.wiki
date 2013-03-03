@@ -133,13 +133,15 @@ Review status: There are changes to the music command, and maybe some other stuf
 * Prey-like wall walking?
 
 
-== RTCW ==
+== Return To Castle Wolfenstein ==
 * Adds MDC (compressed version of MD3) and MDS model formats
 
-=== SP ===
-* Savegames
+=== RTCW-SP ===
 
-=== MP ===
+* TURTLEARENA: Savegames
+** ZTM: Note: Turtle Arena has "loadgame" server command based on RTCW-SP, but game only saves map and players' inventory, score, lives, etc.
+
+=== RTCW-MP ===
 
 New ui to client calls
 * SPEARMINT: UI_FS_DELETEFILE
@@ -456,7 +458,7 @@ New server to game calls
 * removed GAME_RETRIEVE_MOVESPEEDS_FROM_CLIENT which was added in RTCW
 
 
-== Elite Force MP (engine recreation) ==
+== Elite Force Multiplayer (engine recreation) ==
 Engine created by Thilo is free software, game logic is under a SDK license.
 
 * IOQ3: Add MDR model format.
@@ -497,14 +499,9 @@ TODO: Review what's new in the engine.
 = Close Source =
 Could play, check SDKs, and look through data.
 
-== Elite Force ==
+== Elite Force Single Player ==
 * IOQ3: Add MDR model format.
-
-=== SP ===
 * TURTLEARENA: Animations.cfg supports using animation keywords for defining animations (Example: BOTH_DEATH 0 5 0 0)
-
-=== MP ===
-See Elite Force MP (engine recreation).
 
 == Heavy Metal: F.A.K.K.² ==
 A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools or something like that.
