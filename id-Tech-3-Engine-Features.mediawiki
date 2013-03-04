@@ -55,15 +55,21 @@ Added client to cgame commands
   // use Cmd_Argc() / Cmd_Argv() to read it
 
 * SPAERMINT(modified): CG_VOIP_STRING
+  // Tremulous:
   // char *(*CG_VoIPString)( void );
   // returns a string of comma-delimited clientnums based on cl_voipSendTarget
-	ZTM: NOTE: In Spearmint, unknown tokens get sent to cgame using CG_VOIP_STRING, cgame reads using trap_Argv, whereas in Tremulous cgame just reads cl_voidSendTarget directly.
+** ZTM: NOTE: In Spearmint, unknown tokens get sent to cgame using CG_VOIP_STRING, cgame reads using trap_Argv, whereas in Tremulous cgame just reads cl_voidSendTarget directly.
 				So in Spearmint one can having cl_voidSendTarget = "0,6,team,spatial" with cgame just telling client what client nums "team" refers to.
-
+  // Spearmint:
+  // char *(*CG_VoIPString)( void );
+  // pass voip target token unknown by client to cgame to convert into clientNums
+  // use Cmd_Argc() / Cmd_Argv() to read the target token, return a
+  // string of comma-delimited clientnums based on target token or
+  // NULL if unknown token.
 
 * Added support for showing news in the client (UI_GETNEWS)
-		* Uses cURL to get http://tremulous.net/clientnews.txt and put in cvar cl_newsString
-		* ZTM: I'd want to makes the URL be set by UI (for mod support), but don't feel safe doing it. :-/
+** Uses cURL to get http://tremulous.net/clientnews.txt and put in cvar cl_newsString
+** ZTM: I'd want to makes the URL be set by UI (for mod support), but don't feel safe doing it. :-/
 			* Maybe if only allow UI to fetch a single URL per-load, it would be safer?
 * SPAERMINT: Added UI_R_SETCLIPREGION
 
