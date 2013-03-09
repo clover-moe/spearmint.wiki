@@ -68,14 +68,14 @@ Added client to cgame commands
 * Added support for showing news in the client (UI_GETNEWS)
 ** Uses cURL to get http://tremulous.net/clientnews.txt and put in cvar cl_newsString
 ** ZTM: I'd want to makes the URL be set by UI (for mod support), but don't feel safe doing it. :-/
-			* Maybe if only allow UI to fetch a single URL per-load, it would be safer?
+**** Maybe if only allow UI to fetch a single URL per-load, it would be safer?
 * SPAERMINT: Added UI_R_SETCLIPREGION
 
 Server/game
 * Config string restrictions (don't tell all clients all of the config strings?)
 * Sends stats to the master server (G_SEND_GAMESTAT, SV_MasterGameStat)
-	* Going to want to make changes to protocol for supporting multiple games. (And update/rename dpmaster-ta for Spearmint, supporting gamestat.)
-	* In Termulous, game stats are only sent by Internet dedicated servers. In Spearmint I support running Internet servers in client, should they send stats?
+** Going to want to make changes to protocol for supporting multiple games. (And update/rename dpmaster-ta for Spearmint, supporting gamestat.)
+** In Termulous, game stats are only sent by Internet dedicated servers. In Spearmint I support running Internet servers in client, should they send stats?
 * SPAERMINT: qagame.qvm renamed to game.qvm
 * SPAERMINT: G_ADDCOMMAND and G_REMOVECOMMAND (for auto complete)
 * Command flood protection moved from server to game.
