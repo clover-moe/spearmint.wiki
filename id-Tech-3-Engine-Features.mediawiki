@@ -17,7 +17,7 @@ Way to much stuff to list. Some of it like off-server downloads had already been
 == Tremulous ==
 Status: I haven't review the game/cgame/ui outside of API.
 
-I think tremulous was the first standalone open source id Tech 3 game. It's the only one I think of as actually needing a modified engine, the rest (outside of Xreal and my own) seem to be Q3A mods.
+As far as I know, Tremulous was the first standalone open source id Tech 3 game.
 
 * SPAERMINT: BiSphere trace and some trace cleanup
 * SPAERMINT: Renderer clip region (trap_R_ClipRegion) for DrawStretchPic
