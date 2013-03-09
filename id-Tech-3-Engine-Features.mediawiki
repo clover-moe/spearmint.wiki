@@ -39,10 +39,8 @@ I think tremulous was the first standalone open source id Tech 3 game. It's the 
 
 * SPAERMINT: Added CG_LITERAL_ARGS (used by CG_ConsoleText)
 * SPAERMINT: Added CG_R_SETCLIPREGION
-* Added CG_GETDEMOSTATE/POS/NAME
-	ZTM: CG_GETDEMOPOS/GC_GETDEMONAME aren't used it seems in Tremulous (mods could). GC_GETDEMOSTATE is used.
-	ZTM: NOTE: I think there should be a CG_GETDEMOLENGTH for demo playback so percent could be shown.
-		ZTM: TODO: Move recording notice from client to cgame after these are added. (Hmm.. I wonder if q3 1.32 showed this notice?)
+* SPAERMINT: Added CG_GETDEMOSTATE/POS/NAME
+** ZTM: NOTE: I added a CG_GETDEMOLENGTH for demo playback so percent could be shown.
 
 * SPAERMINT: Added CG_KEY_KEYNUMTOSTRINGBUF (available in q3a UI)
 * SPAERMINT: Added CG_KEY_GETBINDINGBUF (available in q3a UI) (Allows showing the key(s) to press to do an action in game.)
