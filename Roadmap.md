@@ -2,7 +2,7 @@
 
 Spearmint 1.0 is intended to support Quake 3 (including OpenArena and ioquake3-compatible derivative games), Tremulous, World of Padman, and Turtle Arena engine features. Games/mods will have to be ported to Spearmint to be playable. Some features will be implemented differently in Spearmint than the games previously mentioned.
 
-Spearmint 1.0 may have partial support for RTCW and WolfET engine features, support for them will be considered as development continues.
+Spearmint 1.0 may only have partial support for RTCW and WolfET engine features, support for them will be considered as development continues.
 
 Roadmap subject to change. Spearmint 1.0 ETA June 2013.
 
@@ -10,7 +10,7 @@ May switch to SDL 2.0 if it is released before Spearmint 1.0.
 
 ## Improve Mod Support
 
-- Improve mod API handling.
+- Done: Improve mod API handling.
 - Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
 - Done: Add API version to game and cgame.
 - Done: Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run pervious minor versions.
@@ -25,7 +25,7 @@ Currently ioq3-games have to rebuild the engine just to change these.
 - Done: Add support for games to set window title. (Mod description is used.)
 - Add support for games to set window icon.
 - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons.
-- Add support for games to set com_gamename
+- Add support for games to set com_gamename ?
 
 - Add support for games to set config dir within .spearmint dir (e.g. .spearmint/game-dir/mod-dir)?
 - (Currently can't have multiple mods with the same name, so not sure reason to do this?)
@@ -55,7 +55,7 @@ I'll probably add more sound entity keys from EntityPlus and Turtle Arena.
 
 - Add support multiple listeners, mainly for splitscreen.
 - Add support for sound shaders similar to Doom 3.
-- Add support for playing Opus sounds.
+- Done: Add support for playing Ogg Opus sounds.
 - Use Opus, instead of Speex, for VOIP.
 
 ## Video
@@ -64,7 +64,7 @@ I'll probably add more sound entity keys from EntityPlus and Turtle Arena.
 
 ## Models
 
-- Add support for loading models in game to get tag locations.
+- Done: Add support for loading models in game to get tag locations.
 - Add support for modifying IQM skeletons in cgame, ui, and game for rendering / getting tags.
 
 ## i10n
