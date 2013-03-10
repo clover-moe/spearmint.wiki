@@ -8,7 +8,6 @@ If your game isn't going to be a mod (only changing game, cgame, and ui), you sh
 
 - Change settings in Makefile. (BASEGAME, VERSION, CLIENT, SERVER, etc)
 - Change defines at the top of code/qcommon/q_shared.h
-- Optionally add pk3 checksums at top of code/qcommon/files.c for proper pure support
 
 In code/qcommon/q_shared.h, near the top of the file is the following:
 ```c
