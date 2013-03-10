@@ -23,11 +23,15 @@ Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 --- | --- | --- | --- | ---
 Quake III Arena       | yes | none | Complete | In Spearmint code repo
 Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
-Tremulous             | yes | server, ui | Hopefully be complete soon | Not started
+Tremulous             | yes | server, game, ui | Hopefully be complete soon | Not started
 Turtle Arena          | no  | all? | Working on it | Native
 Return to Castle Wolfenstien (SP and MP) | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
 Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
 Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible | Probably not going to happen due to mod code SDK license
+
+If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not effect general usage (for example Tremulous' UI system call trap_GetNews).
+
+"All Needed Features" and "Lacking Areas" apply to mods for each game as well.
 
 ## Future Plans
   * Support for using a single IQM skeleton animated model for playable characters.
