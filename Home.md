@@ -27,7 +27,7 @@ Tremulous             | yes | server, game, ui | Hopefully be complete soon | No
 Turtle Arena          | no  | all? | Working on it | Native
 Return to Castle Wolfenstien (SP and MP) | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
 Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
-Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible | Probably not going to happen due to mod code SDK license
+Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible, because probably not going to ever port mod code | Probably not going to happen due to mod code SDK license
 
 If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not effect general usage (for example Tremulous' UI system call trap_GetNews).
 
