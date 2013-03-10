@@ -23,11 +23,14 @@ Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 --- | --- | --- | --- | ---
 Quake III Arena       | yes | none | Complete | In Spearmint code repo
 Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
+Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | server, game, ui | Hopefully be complete soon | Not started
 Turtle Arena          | no  | all? | Working on it | Native
 Return to Castle Wolfenstien (SP and MP) | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
 Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
 Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible, because probably not going to ever port mod code | Probably not going to happen due to mod code SDK license
+Smokin' Guns          | no | need to fully review the code | Not started | Not started
+World of Padman       | unknown | need to fully review the code | Started | Not started
 
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
 
