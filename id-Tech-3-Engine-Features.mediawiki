@@ -474,9 +474,15 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 
 
 == Smokin' Guns ==
-TODO: Review what's new in the engine.
+TODO: Review what's new in the engine beyond cg_public.h, g_public.h, and ui_public.h
 
 * Has FBO post processor effects?
+
+New Cgame system calls:
+* CG_R_CULL_BBOX
+* CG_R_CULL_SPHERE
+* CG_R_FRUSTUM_PLANE
+* CG_GETENV
 
 
 == Space Trader ==
