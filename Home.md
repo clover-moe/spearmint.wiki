@@ -2,7 +2,11 @@
 
 Spearmint is currently rapidly changing / breaking mod API and network compatibility. Eventually the mod API and networking protocol will be stable (at least, that's the plan).
 
-Spearmint is used by [Turtle Arena](http://code.google.com/p/turtlearena/), [ioid3](http://code.google.com/p/ioid3/), and [Mecwerks](http://code.google.com/p/mecwerks/).
+Spearmint is used by;
+* [Turtle Arena](https://github.com/Turtle-Arena) (game that started Spearmint development)
+* [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
+* [Mecwerks](https://github.com/mecwerks/mecwerks)
+* [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
 
 ## Major Features
 - Four player splitscreen, offline and in network games
@@ -13,6 +17,17 @@ Spearmint is used by [Turtle Arena](http://code.google.com/p/turtlearena/), [ioi
 - Ogg Vorbis support enabled by default, source and headers included in local source tree for easy compiling
 - FreeType support enabled by default, source and headers included in local source tree for easy compiling
 - Capsule collision support, enabled for players by default. (Note: There are currently some bugs being worked out.)
+
+## Engine Feature Support
+Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
+--- | --- | --- | --- | ---
+Quake III Arena       | yes | none | Complete | In Spearmint code repo
+Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
+Tremulous             | yes | server, ui | Hopefully be complete soon | Not started
+Turtle Arena          | no  | all? | Working on it | Native
+Return to Castle Wolfenstien (SP and MP) | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
+Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
+Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible | Probably not going to happen due to mod code SDK license
 
 ## Future Plans
   * Support for using a single IQM skeleton animated model for playable characters.
