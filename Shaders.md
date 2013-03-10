@@ -46,8 +46,8 @@ Usage: `lightmap <string>`
 
 Waveform is random values between min and max. It's a discontinuous function.
 
-Noise keyword is recognized by Quake III, but isn't usable. It's fixed in Spearmint using code from ioSTVEF.
+Noise keyword is recognized by Quake III, but isn't usable. It's fixed in Spearmint using code from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
 
 ### Random
 
-Waveform will be either on or off, randomly, each frame. It's a discontinuous function. Added from ioSTVEF.
+Waveform will be either on or off, randomly, each frame. It's a discontinuous function. Added from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
