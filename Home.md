@@ -29,6 +29,8 @@ Return to Castle Wolfenstien (SP and MP) | no | renderer, cgame, ui (maybe other
 Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
 Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible, because probably not going to ever port mod code | Probably not going to happen due to mod code SDK license
 
+Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
+
 If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not effect general usage (for example Tremulous' UI system call trap_GetNews).
 
 "All Needed Features" and "Lacking Areas" apply to mods for each game as well.
