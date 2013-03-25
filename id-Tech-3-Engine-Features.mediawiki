@@ -504,8 +504,6 @@ Unvanquished ("Daemon engine") is based on OpenWolf. It's a Tremulous-based game
 
 TODO: Review what's new in the engine.
 
-(They don't follow any ioquake3 engine development afaik.)
-
 = Close Source =
 Could play, check SDKs, and look through data.
 
