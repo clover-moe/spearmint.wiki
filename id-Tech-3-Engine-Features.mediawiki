@@ -4,8 +4,8 @@ I mainly want to know about the open source engines, but I am interested in the 
 
 Lines that start with...
 * Just a bullet aren't true of Spearmint.
-* SPAERMINT apply to Spearmint as well, and probably games using Spearmint.
-* NOTSPAERMINT does not and will not apply to Spearmint, for features decided not to be supported.
+* SPEARMINT apply to Spearmint as well, and probably games using Spearmint.
+* NOTSPEARMINT does not and will not apply to Spearmint, for features decided not to be supported.
 * TURTLEARENA apply to Turtle Arena as well, but not Spearmint.
 
 = Open Source =
@@ -19,11 +19,11 @@ Status: I haven't review the game/cgame/ui outside of API.
 
 As far as I know, Tremulous was the first standalone open source id Tech 3 game.
 
-* SPAERMINT: BiSphere trace and some trace cleanup
-* SPAERMINT: Renderer clip region (trap_R_ClipRegion) for DrawStretchPic
+* SPEARMINT: BiSphere trace and some trace cleanup
+* SPEARMINT: Renderer clip region (trap_R_ClipRegion) for DrawStretchPic
 * Removed r_move; uses r_width, r_height, and r_pixelAspect instead.
 
-* SPAERMINT: From tr_local.h
+* SPEARMINT: From tr_local.h
 	// These two variables should live inside glConfig but can't because of compatibility issues to the original ID vms.
 	// If you release a stand-alone game and your mod uses tr_types.h from this build you can safely move them to
 	// the glconfig_t struct.
@@ -32,27 +32,27 @@ As far as I know, Tremulous was the first standalone open source id Tech 3 game.
 	extern float     displayAspect;
 
 * Better renderer cvar defaults? See GL_ResolveHardwareType
-* SPAERMINT: Added UI_MOUSE_POSITION UI_SET_MOUSE_POSITION client to ui calls.
+* SPEARMINT: Added UI_MOUSE_POSITION UI_SET_MOUSE_POSITION client to ui calls.
 
-* SPAERMINT: Added CG_S_SOUNDDURATION
-* SPAERMINT: Added CG_FS_GETFILELIST (available in q3a UI)
+* SPEARMINT: Added CG_S_SOUNDDURATION
+* SPEARMINT: Added CG_FS_GETFILELIST (available in q3a UI)
 
-* SPAERMINT: Added CG_LITERAL_ARGS (used by CG_ConsoleText)
-* SPAERMINT: Added CG_R_SETCLIPREGION
-* SPAERMINT: Added CG_GETDEMOSTATE/POS/NAME
+* SPEARMINT: Added CG_LITERAL_ARGS (used by CG_ConsoleText)
+* SPEARMINT: Added CG_R_SETCLIPREGION
+* SPEARMINT: Added CG_GETDEMOSTATE/POS/NAME
 ** ZTM: NOTE: I added a CG_GETDEMOLENGTH for demo playback so percent could be shown.
 
-* SPAERMINT: Added CG_KEY_KEYNUMTOSTRINGBUF (available in q3a UI)
-* SPAERMINT: Added CG_KEY_GETBINDINGBUF (available in q3a UI) (Allows showing the key(s) to press to do an action in game.)
-* SPAERMINT: Added CG_KEY_SETBINDING (available in q3a UI)
+* SPEARMINT: Added CG_KEY_KEYNUMTOSTRINGBUF (available in q3a UI)
+* SPEARMINT: Added CG_KEY_GETBINDINGBUF (available in q3a UI) (Allows showing the key(s) to press to do an action in game.)
+* SPEARMINT: Added CG_KEY_SETBINDING (available in q3a UI)
 
 Added client to cgame commands
-* SPAERMINT: CG_CONSOLE_TEXT
+* SPEARMINT: CG_CONSOLE_TEXT
   // void (*CG_ConsoleText)( void );
   // pass text that has been printed to the console to cgame
   // use Cmd_Argc() / Cmd_Argv() to read it
 
-* SPAERMINT(modified): CG_VOIP_STRING
+* SPEARMINT(modified): CG_VOIP_STRING
   // Tremulous:
   // char *(*CG_VoIPString)( void );
   // returns a string of comma-delimited clientnums based on cl_voipSendTarget
@@ -69,15 +69,15 @@ Added client to cgame commands
 ** Uses cURL to get http://tremulous.net/clientnews.txt and put in cvar cl_newsString
 ** ZTM: I'd want to makes the URL be set by UI (for mod support), but don't feel safe doing it. :-/
 **** Maybe if only allow UI to fetch a single URL per-load, it would be safer?
-* SPAERMINT: Added UI_R_SETCLIPREGION
+* SPEARMINT: Added UI_R_SETCLIPREGION
 
 Server/game
 * Config string restrictions (don't tell all clients all of the config strings?)
 * Sends stats to the master server (G_SEND_GAMESTAT, SV_MasterGameStat)
 ** Going to want to make changes to protocol for supporting multiple games. (And update/rename dpmaster-ta for Spearmint, supporting gamestat.)
 ** In Termulous, game stats are only sent by Internet dedicated servers. In Spearmint I support running Internet servers in client, should they send stats?
-* SPAERMINT: qagame.qvm renamed to game.qvm
-* SPAERMINT: G_ADDCOMMAND and G_REMOVECOMMAND (for auto complete)
+* SPEARMINT: qagame.qvm renamed to game.qvm
+* SPEARMINT: G_ADDCOMMAND and G_REMOVECOMMAND (for auto complete)
 * Command flood protection moved from server to game.
 
 
