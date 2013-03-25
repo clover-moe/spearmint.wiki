@@ -90,9 +90,9 @@ Engine has some small patches, game can run on unmodified ioq3?
 Currently the engine doesn't add anything as far as I remember, unless it's ported from Turtle Arena. I'd really like to port it to Spearmint 'someday', either as Q3Rally or as a 'new' game.
 
 * HACK: There is an ugly, yet really neat, hack to allow license plates to have names on them.
-		* Load plate image and font image. Copy letters for name onto plate. save. load shader.
-		* It would be nice to allow text to be rendered to directly via shader stage.
-			* DeformText? Or maybe just render as polys over the plate in real time...
+** Load plate image and font image. Copy letters for name onto plate. save. load shader.
+** It would be nice to allow text to be rendered to directly via shader stage.
+*** DeformText? Or maybe just render as polys over the plate in real time...
 
 
 == World of Padman ==
@@ -150,7 +150,7 @@ Review status: There are changes to the music command, and maybe some other stuf
 New ui to client calls
 * SPEARMINT: UI_FS_DELETEFILE
 **ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
-+ UI_R_ADDPOLYSTOSCENE
+* SPEARMINT: UI_R_ADDPOLYSTOSCENE
 * UI_R_ADDCORONATOSCENE
 * UI_LAN_GETLOCALSERVERCOUNT
 * UI_LAN_GETLOCALSERVERADDRESSSTRING
