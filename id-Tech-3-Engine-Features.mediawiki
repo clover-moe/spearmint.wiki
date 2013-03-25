@@ -486,9 +486,14 @@ New Cgame system calls:
 
 
 == Space Trader ==
-TODO: Review what's new in the engine.
+TODO: Fully review Space Trader.
 
 * Has post-processor effects (such as bloom)
+* Has new game/cgame/ui system calls for SQL
+* DDS image support
+* x42 skeleton model support (a new format, created for Space Trader), see https://github.com/pdjonov/x42/wiki
+
+There is quite a few new system calls.
 
 == OpenWolf ==
 OpenWolf has similar-ish goals to Spearmint, based on ETXreal. Has support for running WolfET and Tremulous. (And Q3A? [well, it should have all the needed features since it can run Tremulous.])
