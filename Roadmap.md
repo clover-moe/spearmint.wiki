@@ -38,7 +38,7 @@ As all games have to be ported to Spearmint, it's diffidently worth improving th
 
 - Done: Use clip region feature added from Tremulous.
 - Done: Added "addbot random" to add a random bot. Also added to bot select in UI.
-- DONE: Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
+- Done: Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
 
 Possibly:
 - Add func_breakable for destroyable brushes. (There are various different games which add this, all different of course.)
