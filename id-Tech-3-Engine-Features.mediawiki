@@ -270,7 +270,7 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 * Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
 * SPEARMINT: External lightmaps
 * NOTSPEARMINT: gameinfo.dat, defines single player gametypes and default gametype (allowing full controls of gametype numbers to be given to mods!) Also allows enable/disable usage of user profiles.
-		ZTM: I've managed to kick hardcoded gametype values out of client/server/botlib without it!
+** ZTM: I've managed to kick hardcoded gametype values out of client/server/botlib without it!
 * User profiles
 * SPEARMINT(fixed another way): Correct trace contents of non-brush entities! CM_SetTempBoxModelContents( entity->r.contents )
 
@@ -334,7 +334,7 @@ New cgame to client calls
 
 * CG_R_GETSKINMODEL (also in RTCWMP)
 * CG_R_GETMODELSHADER (also in RTCWMP)
-+ CG_R_ADDPOLYBUFFERTOSCENE
+* SPEARMINT: CG_R_ADDPOLYBUFFERTOSCENE
 
 * CG_R_ADDCORONATOSCENE (also in RTCWMP)
 
@@ -397,8 +397,8 @@ New client to cgame calls.
 
 
 New game to server calls
-+ G_CVAR_LATCHEDVARIABLESTRINGBUFFER
-+ G_FS_RENAME (also in RTCWMP)
+* SPEARMINT: G_CVAR_LATCHEDVARIABLESTRINGBUFFER
+* SPEARMINT: G_FS_RENAME (also in RTCWMP)
 * G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCWMP)
 * G_GETTAG (also in RTCWMP)
 * G_REGISTERTAG, // Gordon: load a serverside tag
