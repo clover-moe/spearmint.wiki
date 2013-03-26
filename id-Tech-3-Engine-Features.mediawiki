@@ -72,7 +72,7 @@ Added client to cgame commands
 * SPEARMINT: Added UI_R_SETCLIPREGION
 
 Server/game
-* Config string restrictions (don't tell all clients all of the config strings?)
+* Config string restrictions (limit which clients receive specific config strings)  (G_SET_CONFIGSTRING_RESTRICTIONS)
 * Sends stats to the master server (G_SEND_GAMESTAT, SV_MasterGameStat)
 ** Going to want to make changes to protocol for supporting multiple games. (And update/rename dpmaster-ta for Spearmint, supporting gamestat.)
 ** In Termulous, game stats are only sent by Internet dedicated servers. In Spearmint I support running Internet servers in client, should they send stats?
