@@ -87,12 +87,17 @@ Reviewed Debian's ioquake3 engine which supports running Open Arena.
 Engine has some small patches, game can run on unmodified ioq3?
 
 == Q3Rally ==
-Currently the engine doesn't add anything as far as I remember, unless it's ported from Turtle Arena. I'd really like to port it to Spearmint 'someday', either as Q3Rally or as a 'new' game.
+Currently the engine doesn't add anything as far as I remember, unless it's ported from Turtle Arena. I'd really like to port Q3Rally to Spearmint someday, either as Q3Rally or a new game.
+
+* SPEARMINT: Added trap call for Q_acos to game and ui
+* SPEARMINT: Added trap call for Q_asin to cgame, game, and ui
 
 * HACK: There is an ugly, yet really neat, hack to allow license plates to have names on them.
 ** Load plate image and font image. Copy letters for name onto plate. save. load shader.
 ** It would be nice to allow text to be rendered to directly via shader stage.
 *** DeformText? Or maybe just render as polys over the plate in real time...
+
+URL: http://q3rallysa.svn.sourceforge.net/viewvc/q3rallysa/
 
 
 == World of Padman ==
