@@ -502,10 +502,14 @@ It has support for various things I have no interest in having in Spearmint, suc
 
 It has RSA Public Keys and dynamic OpenSSL libraries, I wonder if public key encryption is used for tell command?
 
+URL: https://github.com/TheDushan/OpenWolf
+
 TODO: Review what's new in the engine.
 
 == Unvanquished ==
 Unvanquished ("Daemon engine") is based on OpenWolf. It's a Tremulous-based game. It's currently focused on graphic enhancements.
+
+URL: https://github.com/Unvanquished/Unvanquished
 
 TODO: Review what's new in the engine.
 
@@ -535,6 +539,8 @@ I have no idea if this stuff is new to this engine or from FAKK.
 == Medal of Honor ==
 There is an incomplete engine recreation project. It has code for ritual fonts and tiki models, so it would be a useful start for any FAKK based engine recreation.
 
+URL: http://sourceforge.net/projects/openmohaa/
+
 == Call of Duty ==
 Based on RTCW engine. Yet another war game.
 
@@ -543,8 +549,10 @@ Based on RTCW engine. Yet another war game.
 == Jedi Academy ==
 There is an incomplete WIP multiplayer engine recreation project.
 
+URL: https://github.com/dmead/jkaq3
+
 = Other Tools =
 (Because I wanted to stick this somewhere.)
 
 == Game Log Parser For Online Stats ==
-https://github.com/ppetr/tremstats
+URL: https://github.com/ppetr/tremstats
