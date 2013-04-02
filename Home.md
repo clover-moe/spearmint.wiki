@@ -18,6 +18,28 @@ Spearmint is used by;
 - Ogg Opus and Ogg Vorbis support enabled by default, source and headers included in local source tree for easy compiling
 - FreeType support enabled by default, source and headers included in local source tree for easy compiling
 
+## New Mapping Features
+* [[Entities]]
+* [[Shaders]]
+
+## Tutorials
+- [[New Game]] -- Information about changing the engine game, data paths, etc.
+- [[New Sounds]] -- Information about sounds new games might want to add.
+- <http://www.mecwerks.com/tutorials> -- Various programming tutorials for Spearmint by mecenefeaa.
+
+## Future Plans
+  * Support for using a single IQM skeleton animated model for playable characters.
+  * Ogg Theora video playback support, possibly using [TheoraPlay](http://www.icculus.org/theoraplay).
+  * Merge many bug fixes and features from Turtle Arena, Tremulous, Wolfenstein: Enemy Territory, and other id Tech 3 games.
+
+See [[Roadmap]] for more.
+
+## License
+Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
+
+## Links
+  * [New ioq3 fork, ioq3ztm](http://ztm.x10host.com/2011/08/23/new-ioq3-fork-ioq3ztm/) - ZTurtleMan's blog post announcing/describing ioq3ztm (now named Spearmint).
+
 ## Engine Feature Support
 Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 --- | --- | --- | --- | ---
@@ -37,21 +59,3 @@ Spearmint is not compatible with QVMs/DLLs for existing games. Many source code 
 If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not effect general usage (for example Tremulous' UI system call trap_GetNews).
 
 "All Needed Features" and "Lacking Areas" apply to mods for each game as well.
-
-## Future Plans
-  * Support for using a single IQM skeleton animated model for playable characters.
-  * Ogg Theora video playback support, possibly using [TheoraPlay](http://www.icculus.org/theoraplay).
-  * Merge many bug fixes and features from Turtle Arena, Tremulous, Wolfenstein: Enemy Territory, and other id Tech 3 games.
-
-See [[Roadmap]] for more.
-
-## License
-Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
-
-## Tutorials
-- [[New Game]] -- Information about changing the engine game, data paths, etc.
-- [[New Sounds]] -- Information about sounds new games might want to add.
-- <http://www.mecwerks.com/tutorials> -- Various programming tutorials for Spearmint by mecenefeaa.
-
-## Links
-  * [New ioq3 fork, ioq3ztm](http://ztm.x10host.com/2011/08/23/new-ioq3-fork-ioq3ztm/) - ZTurtleMan's blog post announcing/describing ioq3ztm (now named Spearmint).
