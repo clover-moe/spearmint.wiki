@@ -5,15 +5,16 @@ New entities and entity settings not found in Quake III Arena 1.32b or ioquake3.
 Similar to "gamtypes", it contain list of game types to NOT spawn the entity in. Gametype names should be separated with a comma or space.
 
 Example: "!gametype" "ctf,ffa"
+
 Gamtype Names:
-* "ffa"
-* "tournament"
-* "single"
-* "team"
-* "ctf"
-* "oneflag"
-* "obelisk"
-* "harvester
+* ffa
+* tournament
+* single
+* team
+* ctf
+* oneflag
+* obelisk
+* harvester
 
 # New Entities
 ## misc_vis_dummy (Origin: RTCW)
