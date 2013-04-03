@@ -84,13 +84,12 @@ NOTE: Foliage is currently not supported by OpenGL2 renderer.
 
 ### lightmap (Origin: WolfET)
 
-NOTE: Currently not supported by OpenGL2 renderer.
-
 Usage: `lightmap <string>`
 
 - Custom lightmap: `lightmap path/to/image`
 - Use lightmap set in map BSP: `lightmap $lightmap`
 - Use image for dynamic lights: `lightmap $dlight`
+- Use white image: `lightmap $whiteimage`
 
 
 ## Waveform Types
