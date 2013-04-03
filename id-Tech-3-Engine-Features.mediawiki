@@ -478,6 +478,16 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 ** ZTM: Added in Turtle Arena (but changed many data structs for holding/loading animations.cfg so not really easy to share between Speamint and Turtle Arena at the moment).
 
 
+== Jedi Knight 2: Jedi Outcast ==
+TODO: Review what is new in the engine.
+
+URL: https://sourceforge.net/projects/jedioutcast/
+
+== Jedi Academy ==
+TODO: Review what is new in the engine.
+
+URL: https://sourceforge.net/projects/jediacademy/
+
 == Smokin' Guns ==
 TODO: Review what's new in the engine beyond cg_public.h, g_public.h, and ui_public.h
 
@@ -548,13 +558,6 @@ URL: http://sourceforge.net/projects/openmohaa/
 
 == Call of Duty ==
 Based on RTCW engine. Yet another war game.
-
-== Jedi Knight 2: Jedi Outcast ==
-
-== Jedi Academy ==
-There is an incomplete WIP multiplayer engine recreation project.
-
-URL: https://github.com/dmead/jkaq3
 
 = Other Tools =
 (Because I wanted to stick this somewhere.)
