@@ -61,15 +61,64 @@ However, RTCW/ET didn't require water to be a separate brush (only supported one
 
 ### implicitMap (Origin: WolfET)
 
-TODO: document this.
+For simple opaque shaders, use for images that are opaque.
+
+implicit* keywords replace the need for writing simple shader stages, which are easily messed up.
+
+Usage
+- `implicitMap -` (uses shader name for image name)
+- `implicitMap path/to/image` (specify image name)
+
+Common usage:
+```
+textures/path/to/cool
+{
+	surfaceparm metalsteps
+	implicitMap -
+}
+```
 
 ### implicitMask (Origin: WolfET)
 
-TODO: document this.
+For simple masked shaders, use for images that you want to see alpha 128 to 255.
+
+Usage
+- `implicitMask -` (uses shader name for image name)
+- `implicitMask path/to/image` (specify image name)
+
+Common usage for map textures: (should probably delete the comments if you use this)
+```
+textures/path/to/coolness
+{
+	cull twosided // render front and back of image (implied by implicitMask in engine, but I think it's still needed for q3map2)
+	nomipmaps // don't make image blurry, may or may not look good depending on the image. Usually map textures have mipmaps enabled
+	surfaceparm nomarks // no bullet marks, useful if you want to give the illusion that the invisible part of the image "doesn't exist" in the world
+	surfaceparm alphashadow // tell q3map2 to cast alpha-blend shadows
+	surfaceparm pointlight // tell q3map2 to make this vertex lit instead of lightmapped, quite a few WolfET masked shaders use this
+	surfaceparm trans // tell q3map2 to compute visibility through this image.
+	//surfaceparm nonsolid // enable this if you want game entities to be able to move through this.
+	implicitMask -
+}
+```
+
+Common usage for other shaders
+```
+textures/path/to/coolness
+{
+	nomipmaps // don't make image blurry, may or may not look good depending on the image. Usually map textures have mipmaps enabled
+	implicitMask -
+}
+```
 
 ### implicitBlend (Origin: WolfET)
 
-TODO: document this.
+For simple transparent shaders, use for images that you want to see full alpha (0 to 255).
+
+Usage
+- `implicitBlend -` (uses shader name for image name)
+- `implicitBlend path/to/image` (specify image name)
+
+The usage examples for implicitMask should work for implicitBlend too.
 
 ### distancecull (Origin: WolfET)
 
