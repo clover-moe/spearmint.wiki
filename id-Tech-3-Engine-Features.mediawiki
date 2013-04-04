@@ -1058,7 +1058,7 @@ Ghoul2 Insert End
 == Jedi Academy ==
 TODO: Review what is new in the engine.
 
-Due to code being disable and removed without comments, for changes that only apply to the Xbox version, I'm a bit leery of trying to review the changes made from JK2 MP PC to JA MP PC... in it's current state JA MP cannot be play as the PC version.
+Due to code being disable and removed without comments, for changes that only apply to the Xbox version, I'm a bit leery of trying to review the changes made from JK2 MP PC to JA MP PC...
 
 URL: https://sourceforge.net/projects/jediacademy/
 
