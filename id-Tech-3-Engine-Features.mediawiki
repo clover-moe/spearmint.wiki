@@ -152,7 +152,7 @@ Review status: There are changes to the music command, and maybe some other stuf
 
 === RTCW-MP ===
 
-New ui to client calls
+====New ui to client calls====
 * SPEARMINT: UI_FS_DELETEFILE
 **ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * SPEARMINT: UI_R_ADDPOLYSTOSCENE
@@ -170,12 +170,12 @@ New ui to client calls
 * NOTSPEARMINT: UI_SET_PBSVSTATUS
 
 
-New client to ui calls
+====New client to ui calls====
 * UI_GET_ACTIVE_MENU
 * UI_CHECKEXECKEY
 
 
-New cgame to client calls
+====New cgame to client calls====
 * CG_S_STARTSOUNDEX
 * CG_S_GETVOICEAMPLITUDE
 ** ZTM: This sounds cool. And hard to get working with OpenAL...
@@ -214,7 +214,9 @@ New cgame to client calls
 * CG_TRANSLATE_STRING
 
 
-New client to cgame calls (ZTM: They're not worth adding to Spearmint.)
+====New client to cgame calls====
+ZTM: They're not worth adding to Spearmint.
+
 * NOTSPEARMINT: CG_GET_TAG
 	//	qboolean CG_GetTag( int clientNum, char *tagname, orientation_t *or );
 ** ZTM: G_GETTAG -> client (CG_GET_TAG) -> cgame (doesn't work with dedicated server)
@@ -226,7 +228,7 @@ New client to cgame calls (ZTM: They're not worth adding to Spearmint.)
 *** ZTM: This needs to be fixed in server/game. Because the client is open source, people could readd the command.
 
 
-New game to server calls
+====New game to server calls====
 * SPEARMINT: G_FS_RENAME
 * G_GETTAG
 * G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
@@ -259,7 +261,7 @@ New game to server calls
 * BOTLIB_AI_INIT_AVOID_REACH
 
 
-New server to game calls
+====New server to game calls====
 * AICAST_VISIBLEFROMPOS
 * AICAST_CHECKATTACKATPOS
 ** ZTM: Used for Single Player Cast AI NPCs. Renamed to BOT_* in WolfET.
@@ -280,7 +282,7 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 * SPEARMINT(fixed another way): Correct trace contents of non-brush entities! CM_SetTempBoxModelContents( entity->r.contents )
 
 
-New UI to client calls
+===New UI to client calls===
 * SPEARMINT: UI_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: UI_ADDCOMMAND
 * SPEARMINT: UI_FS_DELETEFILE (also in RTCWMP)
@@ -315,12 +317,12 @@ New UI to client calls
 * UI_GETHUNKDATA
 
 
-New client to UI calls
+===New client to UI calls===
 * UI_CHECKEXECKEY (also in RTCWMP)
 * SPEARMINT: UI_WANTSBINDKEYS
 
 
-New cgame to client calls
+===New cgame to client calls===
 * SPEARMINT: CG_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: CG_FS_GETFILELIST
 * SPEARMINT: CG_FS_DELETEFILE
@@ -392,7 +394,7 @@ New cgame to client calls
 * CG_R_FINISH
 
 
-New client to cgame calls.
+===New client to cgame calls===
 * NOTSPEARMINT: CG_GET_TAG (also in RTCWMP)
 ** ZTM: See comment in RTCW-MP section
 * CG_CHECKEXECKEY
@@ -401,7 +403,7 @@ New client to cgame calls.
 ** ZTM: Just returns -1.
 
 
-New game to server calls
+===New game to server calls===
 * SPEARMINT: G_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: G_FS_RENAME (also in RTCWMP)
 * G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCWMP)
@@ -456,7 +458,7 @@ New game to server calls
 * G_MESSAGESTATUS
 
 
-New server to game calls
+===New server to game calls===
 * SPEARMINT: GAME_SNAPSHOT_CALLBACK,         // ( int entityNum, int clientNum ); // return qfalse if you don't want it to be added
 * BOT_VISIBLEFROMPOS
 * BOT_CHECKATTACKATPOS
@@ -523,7 +525,7 @@ Ghoul2 trace flags?
 ```
 
 
-New Game to Server system calls
+====New Game to Server system calls====
 
 * //Also for profiling.. do not use for game related tasks.
 * G_PRECISIONTIMER_START,
@@ -698,7 +700,7 @@ New Game to Server system calls
 Ghoul2 Insert End
 */
 
-New server to game calls
+====New server to game calls====
 * GAME_ROFF_NOTETRACK_CALLBACK,	// int entnum, char *notetrack
 
 * GAME_SPAWN_RMG_ENTITY, //rwwRMG - added
@@ -733,7 +735,7 @@ New server to game calls
 * GAME_GETITEMINDEXBYTAG
 
 
-New cgame to client system calls
+====New cgame to client system calls====
 
 	//Also for profiling.. do not use for game related tasks.
 * CG_PRECISIONTIMER_START,
@@ -914,7 +916,7 @@ Ghoul2 Insert Start
 Ghoul2 Insert End
 */
 
-New client to cgame calls
+====New client to cgame calls====
 
 * CG_POINT_CONTENTS,
 //	int	CG_PointContents( const vec3_t point, int passEntityNum );
@@ -966,7 +968,7 @@ New client to cgame calls
 * CG_FX_CAMERASHAKE,//mcg post-gold added
 
 
-UI to client system calls
+====UI to client system calls====
 
 * UI_R_SHADERNAMEFROMINDEX,
 
@@ -1051,7 +1053,7 @@ Ghoul2 Insert Start
 Ghoul2 Insert End
 */
 
-New client to UI calls
+====New client to UI calls====
 * UI_MENU_RESET
 
 New client to UI menu commands
