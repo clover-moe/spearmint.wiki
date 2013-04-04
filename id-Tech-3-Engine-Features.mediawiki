@@ -1058,12 +1058,12 @@ Ghoul2 Insert End
 == Jedi Academy ==
 TODO: Review what is new in the engine.
 
-Due to code being disable and removed without comments, for changes that only apply to the Xbox version, I'm a bit leery of trying to review the changes made from JK2 MP to JA MP PC... in it's current state JAMP cannot be play as the PC version.
+Due to code being disable and removed without comments, for changes that only apply to the Xbox version, I'm a bit leery of trying to review the changes made from JK2 MP PC to JA MP PC... in it's current state JA MP cannot be play as the PC version.
 
 URL: https://sourceforge.net/projects/jediacademy/
 
 === JAMP ===
-The multiplayer game, cgame, and ui VM APIs are the same as Jedi Outcast MP. (At least the *_public.h and _syscalls.c files are the same.)
+The multiplayer game, cgame, and ui VM APIs are the same as Jedi Outcast MP. (At least the JK2 GPL and JA SDK *_public.h and _syscalls.c files are the same.)
 
 ==== Xbox ====
 The Jedi Academy GPL release appears to be the Xbox port, which as some changes made to multiplayer VM APIs. Mostly removing stuff some is commented out, others are just gone. :S
