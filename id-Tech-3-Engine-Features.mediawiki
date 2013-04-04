@@ -152,7 +152,7 @@ Review status: There are changes to the music command, and maybe some other stuf
 
 === RTCW-MP ===
 
-====New ui to client calls====
+====New UI to client calls====
 * SPEARMINT: UI_FS_DELETEFILE
 **ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * SPEARMINT: UI_R_ADDPOLYSTOSCENE
@@ -170,7 +170,7 @@ Review status: There are changes to the music command, and maybe some other stuf
 * NOTSPEARMINT: UI_SET_PBSVSTATUS
 
 
-====New client to ui calls====
+====New client to UI calls====
 * UI_GET_ACTIVE_MENU
 * UI_CHECKEXECKEY
 
@@ -525,7 +525,7 @@ Ghoul2 trace flags?
 ```
 
 
-====New Game to Server system calls====
+====New game to server calls====
 
 * //Also for profiling.. do not use for game related tasks.
 * G_PRECISIONTIMER_START,
@@ -735,7 +735,7 @@ Ghoul2 Insert End
 * GAME_GETITEMINDEXBYTAG
 
 
-====New cgame to client system calls====
+====New cgame to client calls====
 
 	//Also for profiling.. do not use for game related tasks.
 * CG_PRECISIONTIMER_START,
@@ -968,7 +968,7 @@ Ghoul2 Insert End
 * CG_FX_CAMERASHAKE,//mcg post-gold added
 
 
-====UI to client system calls====
+====New UI to client calls====
 
 * UI_R_SHADERNAMEFROMINDEX,
 
