@@ -488,11 +488,39 @@ Major things
 * ICARUS scripting engine (server/game) (ZTM: what exactly is it used for?)
 * New navigation code for NPCs
 * Ghoul2 models, which has various IK and ragdoll features.
+* Ambient sound effect system
 
 Other notable things
 * Extra playerState_t sent for vehicle player is riding
-* Adds some SVF_* flags in game/g_public.h
 * mp3 support
+* Removed SVF_CLIENTMASK, replaced with int broadcastClients[2] in entityShared_t ?
+
+New server flags (Note: removed SVF_CLIENTMASK, replaced with int broadcastClients[2]
+```
+#define SVF_PLAYER_USABLE		0x00000010	// player can use this with the use button
+
+...
+
+#define SVF_OWNERNOTSHARED		0x00001000	// If it's owned by something and another thing owned by that something
+											// hits it, it will still touch
+
+#define	SVF_ICARUS_FREEZE		0x00008000	// NPCs are frozen, ents don't execute ICARUS commands
+
+#define SVF_GLASS_BRUSH			0x08000000	// Ent is a glass brush
+
+#define SVF_NO_BASIC_SOUNDS		0x10000000	// No basic sounds
+#define SVF_NO_COMBAT_SOUNDS	0x20000000	// No combat sounds
+#define SVF_NO_EXTRA_SOUNDS		0x40000000	// No extra or jedi sounds
+```
+
+Ghoul2 trace flags?
+```
+//rww - ghoul2 trace flags
+#define G2TRFLAG_DOGHOULTRACE	0x00000001 //do the ghoul2 trace
+#define G2TRFLAG_HITCORPSES		0x00000002 //will try g2 collision on the ent even if it's EF_DEAD
+#define G2TRFLAG_GETSURFINDEX	0x00000004 //will replace surfaceFlags with the ghoul2 surface index that was hit, if any.
+#define G2TRFLAG_THICK			0x00000008 //assures that the trace radius will be significantly large regardless of the trace box size.
+```
 
 
 New Game to Server system calls
@@ -703,6 +731,338 @@ New server to game calls
 * GAME_NAV_ENTISREMOVABLEUSABLE,
 * GAME_NAV_FINDCOMBATPOINTWAYPOINTS,
 * GAME_GETITEMINDEXBYTAG
+
+
+New cgame to client system calls
+
+	//Also for profiling.. do not use for game related tasks.
+* CG_PRECISIONTIMER_START,
+* CG_PRECISIONTIMER_END,
+
+* CG_CVAR_GETHIDDENVALUE,
+
+* SPEARMINT: CG_FS_GETFILELIST
+
+* CG_S_GETVOICEVOLUME, (ZTM: Sounds similar to RTCW's CG_S_GETVOICEAMPLITUDE)
+* CG_S_MUTESOUND,
+* CG_S_SHUTUP,
+
+* //rww - AS trap implem
+* CG_S_UPDATEAMBIENTSET,
+* CG_AS_PARSESETS,
+* CG_AS_ADDPRECACHEENTRY,
+* CG_S_ADDLOCALSET,
+* CG_AS_GETBMODELSOUND,
+
+* CG_R_FONT_STRLENPIXELS,
+* CG_R_FONT_STRLENCHARS,
+* CG_R_FONT_STRHEIGHTPIXELS,
+* CG_R_FONT_DRAWSTRING,
+* CG_LANGUAGE_ISASIAN,
+* CG_LANGUAGE_USESSPACES,
+* CG_ANYLANGUAGE_READCHARFROMSTRING,
+
+* SPEARMINT: CGAME_ACOS,
+* SPEARMINT: CGAME_ASIN,
+
+* CG_R_ADDDECALTOSCENE, (WolfET has CG_R_PROJECTDECAL which might be similar?)
+* CG_R_CLEARDECALS (WolfET has a syscall named this)
+
+* CG_R_DRAWROTATEPIC,
+* CG_R_DRAWROTATEPIC2,
+* CG_R_SETRANGEFOG, //linear fogging, with settable range -rww
+* CG_R_SETREFRACTIONPROP, //set some properties for the draw layer for my refractive effect (here primarily for mod authors) -rww
+* CG_R_GET_LIGHT_STYLE,
+* CG_R_SET_LIGHT_STYLE,
+* CG_R_GET_BMODEL_VERTS,
+* CG_R_GETDISTANCECULL,
+
+* CG_R_GETREALRES, (ZTM: ???)
+* CG_R_AUTOMAPELEVADJ,
+* CG_R_INITWIREFRAMEAUTO,
+
+* CG_FX_ADDLINE,
+
+* CG_GETDEFAULTSTATE,
+
+* CG_SETCLIENTFORCEANGLE,
+* CG_SETCLIENTTURNEXTENT,
+* CG_OPENUIMENU,
+
+* CG_PC_LOAD_GLOBAL_DEFINES,
+* SPEARMINT: CG_PC_REMOVE_ALL_GLOBAL_DEFINES, (Also in WolfET)
+
+* CG_FX_REGISTER_EFFECT,
+* CG_FX_PLAY_EFFECT,
+* CG_FX_PLAY_ENTITY_EFFECT,
+* CG_FX_PLAY_EFFECT_ID,
+* CG_FX_PLAY_PORTAL_EFFECT_ID,
+* CG_FX_PLAY_ENTITY_EFFECT_ID,
+* CG_FX_PLAY_BOLTED_EFFECT_ID,
+* CG_FX_ADD_SCHEDULED_EFFECTS,
+* CG_FX_INIT_SYSTEM,
+* CG_FX_SET_REFDEF,
+* CG_FX_FREE_SYSTEM,
+* CG_FX_ADJUST_TIME,
+* CG_FX_DRAW_2D_EFFECTS,
+* CG_FX_RESET,
+* CG_FX_ADDPOLY,
+* CG_FX_ADDBEZIER,
+* CG_FX_ADDPRIMITIVE,
+* CG_FX_ADDSPRITE,
+* CG_FX_ADDELECTRICITY,
+
+* CG_SP_GETSTRINGTEXTSTRING,
+
+* CG_ROFF_CLEAN,
+* CG_ROFF_UPDATE_ENTITIES,
+* CG_ROFF_CACHE,
+* CG_ROFF_PLAY,
+* CG_ROFF_PURGE_ENT,
+
+
+	//rww - dynamic vm memory allocation!
+* CG_TRUEMALLOC,
+* CG_TRUEFREE,
+
+/*
+Ghoul2 Insert Start
+*/
+* CG_G2_LISTSURFACES,
+* CG_G2_LISTBONES,
+* CG_G2_SETMODELS,
+* CG_G2_HAVEWEGHOULMODELS,
+* CG_G2_GETBOLT,
+* CG_G2_GETBOLT_NOREC,
+* CG_G2_GETBOLT_NOREC_NOROT,
+* CG_G2_INITGHOUL2MODEL,
+* CG_G2_SETSKIN,
+* CG_G2_COLLISIONDETECT,
+* CG_G2_COLLISIONDETECTCACHE,
+* CG_G2_CLEANMODELS,
+* CG_G2_ANGLEOVERRIDE,
+* CG_G2_PLAYANIM,
+* CG_G2_GETBONEANIM,
+* CG_G2_GETBONEFRAME, //trimmed down version of GBA, so I don't have to pass all those unused args across the VM-exe border
+* CG_G2_GETGLANAME,
+* CG_G2_COPYGHOUL2INSTANCE,
+* CG_G2_COPYSPECIFICGHOUL2MODEL,
+* CG_G2_DUPLICATEGHOUL2INSTANCE,
+* CG_G2_HASGHOUL2MODELONINDEX,
+* CG_G2_REMOVEGHOUL2MODEL,
+* CG_G2_SKINLESSMODEL,
+* CG_G2_GETNUMGOREMARKS,
+* CG_G2_ADDSKINGORE,
+* CG_G2_CLEARSKINGORE,
+* CG_G2_SIZE,
+* CG_G2_ADDBOLT,
+* CG_G2_ATTACHENT,
+* CG_G2_SETBOLTON,
+* CG_G2_SETROOTSURFACE,
+* CG_G2_SETSURFACEONOFF,
+* CG_G2_SETNEWORIGIN,
+* CG_G2_DOESBONEEXIST,
+* CG_G2_GETSURFACERENDERSTATUS,
+
+* CG_G2_GETTIME,
+* CG_G2_SETTIME,
+
+* CG_G2_ABSURDSMOOTHING,
+
+/*
+	//rww - RAGDOLL_BEGIN
+*/
+* CG_G2_SETRAGDOLL,
+* CG_G2_ANIMATEG2MODELS,
+/*
+	//rww - RAGDOLL_END
+*/
+
+	//additional ragdoll options -rww
+* CG_G2_RAGPCJCONSTRAINT,
+* CG_G2_RAGPCJGRADIENTSPEED,
+* CG_G2_RAGEFFECTORGOAL,
+* CG_G2_GETRAGBONEPOS,
+* CG_G2_RAGEFFECTORKICK,
+* CG_G2_RAGFORCESOLVE,
+
+	//rww - ik move method, allows you to specify a bone and move it to a world point (within joint constraints)
+	//by using the majority of gil's existing bone angling stuff from the ragdoll code.
+* CG_G2_SETBONEIKSTATE,
+* CG_G2_IKMOVE,
+
+* CG_G2_REMOVEBONE,
+
+* CG_G2_ATTACHINSTANCETOENTNUM,
+* CG_G2_CLEARATTACHEDINSTANCE,
+* CG_G2_CLEANENTATTACHMENTS,
+* CG_G2_OVERRIDESERVER,
+
+* CG_G2_GETSURFACENAME,
+
+* CG_SET_SHARED_BUFFER,
+
+* CG_CM_REGISTER_TERRAIN,
+* CG_RMG_INIT,
+* CG_RE_INIT_RENDERER_TERRAIN,
+* CG_R_WEATHER_CONTENTS_OVERRIDE,
+* CG_R_WORLDEFFECTCOMMAND,
+	//Adding trap to get weather working
+* CG_WE_ADDWEATHERZONE
+
+/*
+Ghoul2 Insert End
+*/
+
+New client to cgame calls
+
+* CG_POINT_CONTENTS,
+//	int	CG_PointContents( const vec3_t point, int passEntityNum );
+
+* CG_GET_LERP_ORIGIN,
+//	void CG_LerpOrigin(int num, vec3_t result);
+
+* CG_GET_LERP_DATA,
+* CG_GET_GHOUL2,
+* CG_GET_MODEL_LIST,
+
+* CG_CALC_LERP_POSITIONS,
+//	void CG_CalcEntityLerpPositions(int num);
+
+* CG_TRACE,
+* CG_G2TRACE,
+//void CG_Trace( trace_t *result, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, 
+//					 int skipNumber, int mask );
+
+* CG_G2MARK,
+
+* CG_RAG_CALLBACK,
+
+* CG_INCOMING_CONSOLE_COMMAND,
+
+* CG_GET_USEABLE_FORCE,
+
+* CG_GET_ORIGIN,		// int entnum, vec3_t origin
+* CG_GET_ANGLES,		// int entnum, vec3_t angle
+
+* CG_GET_ORIGIN_TRAJECTORY,		// int entnum
+* CG_GET_ANGLE_TRAJECTORY,		// int entnum
+
+* CG_ROFF_NOTETRACK_CALLBACK,		// int entnum, char *notetrack
+
+* CG_IMPACT_MARK,
+//void CG_ImpactMark( qhandle_t markShader, const vec3_t origin, const vec3_t dir, 
+//				   float orientation, float red, float green, float blue, float alpha,
+//				   qboolean alphaFade, float radius, qboolean temporary )
+
+* CG_MAP_CHANGE,
+
+* CG_AUTOMAP_INPUT,
+
+* CG_MISC_ENT, //rwwRMG - added
+
+* CG_GET_SORTED_FORCE_POWER,
+
+* CG_FX_CAMERASHAKE,//mcg post-gold added
+
+
+UI to client system calls
+
+* UI_R_SHADERNAMEFROMINDEX,
+
+* UI_R_FONT_STRLENPIXELS,
+* UI_R_FONT_STRLENCHARS,
+* UI_R_FONT_STRHEIGHTPIXELS,
+* UI_R_FONT_DRAWSTRING,
+* UI_LANGUAGE_ISASIAN,
+* UI_LANGUAGE_USESSPACES,
+* UI_ANYLANGUAGE_READCHARFROMSTRING,
+
+* UI_PC_LOAD_GLOBAL_DEFINES,
+* SPEARMINT: UI_PC_REMOVE_ALL_GLOBAL_DEFINES (Also in WolfET)
+
+* NOTSPEARMINT: UI_MATRIXMULTIPLY,
+* NOTSPEARMINT: UI_ANGLEVECTORS,
+* NOTSPEARMINT: UI_PERPENDICULARVECTOR,
+* SPEARMINT: UI_FLOOR,
+* SPEARMINT: UI_CEIL,
+
+* NOTSPEARMINT: UI_TESTPRINTINT,
+* NOTSPEARMINT: UI_TESTPRINTFLOAT,
+
+* SPEARMINT: UI_ACOS,
+* SPEARMINT: UI_ASIN,
+
+* UI_SP_GETNUMLANGUAGES,
+* UI_SP_GETLANGUAGENAME,
+* UI_SP_GETSTRINGTEXTSTRING = 200,
+
+/*
+Ghoul2 Insert Start
+*/
+* UI_G2_LISTSURFACES,
+* UI_G2_LISTBONES,
+* UI_G2_SETMODELS,
+* UI_G2_HAVEWEGHOULMODELS,
+* UI_G2_GETBOLT,
+* UI_G2_GETBOLT_NOREC,
+* UI_G2_GETBOLT_NOREC_NOROT,
+* UI_G2_INITGHOUL2MODEL,
+* UI_G2_COLLISIONDETECT,
+* UI_G2_COLLISIONDETECTCACHE,
+* UI_G2_CLEANMODELS,
+* UI_G2_ANGLEOVERRIDE,
+* UI_G2_PLAYANIM,
+* UI_G2_GETBONEANIM,
+* UI_G2_GETBONEFRAME, //trimmed down version of GBA, so I don't have to pass all those unused args across the VM-exe border
+* UI_G2_GETGLANAME,
+* UI_G2_COPYGHOUL2INSTANCE,
+* UI_G2_COPYSPECIFICGHOUL2MODEL,
+* UI_G2_DUPLICATEGHOUL2INSTANCE,
+* UI_G2_HASGHOUL2MODELONINDEX,
+* UI_G2_REMOVEGHOUL2MODEL,
+* UI_G2_ADDBOLT,
+* UI_G2_SETBOLTON,
+* UI_G2_SETROOTSURFACE,
+* UI_G2_SETSURFACEONOFF,
+* UI_G2_SETNEWORIGIN,
+
+* UI_G2_GETTIME,
+* UI_G2_SETTIME,
+
+/*
+	//rww - RAGDOLL_BEGIN
+*/
+* UI_G2_SETRAGDOLL,
+* UI_G2_ANIMATEG2MODELS,
+/*
+	//rww - RAGDOLL_END
+*/
+
+	//rww - ik move method, allows you to specify a bone and move it to a world point (within joint constraints)
+	//by using the majority of gil's existing bone angling stuff from the ragdoll code.
+* UI_G2_SETBONEIKSTATE,
+* UI_G2_IKMOVE,
+
+* UI_G2_GETSURFACENAME,
+* UI_G2_SETSKIN,
+* UI_G2_ATTACHG2MODEL,
+/*
+Ghoul2 Insert End
+*/
+
+New client to UI calls
+* UI_MENU_RESET
+
+New client to UI menu commands
+* UIMENU_PLAYERCONFIG,
+* UIMENU_PLAYERFORCE,
+* UIMENU_SIEGEMESSAGE,
+* UIMENU_SIEGEOBJECTIVES,
+* UIMENU_VOICECHAT,
+* UIMENU_CLOSEALL,
+* UIMENU_CLASSSEL
+
 
 == Jedi Academy ==
 TODO: Review what is new in the engine.
