@@ -1090,7 +1090,7 @@ New client to UI menu commands
 
 * removed CG_G2_COLLISIONDETECTCACHE
 
-==== New client to cgame calls ==
+==== New client to cgame calls ====
 * removed CG_FX_CAMERASHAKE,//mcg post-gold added
 
 ==== New game to server calls ====
