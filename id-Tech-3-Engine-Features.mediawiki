@@ -1058,7 +1058,62 @@ Ghoul2 Insert End
 == Jedi Academy ==
 TODO: Review what is new in the engine.
 
+The game, cgame, and ui VM APIs are the same as Jedi Outcast. (At least the *_public.h and _syscalls.c files at least.)
+
 URL: https://sourceforge.net/projects/jediacademy/
+
+=== Xbox ===
+The initial GPL release, Xbox port, has some changes made to VM APIs. Mostly removing stuff.
+
+Removed server entity flags
+* SVF_NO_BASIC_SOUNDS // No basic sounds
+* SVF_NO_COMBAT_SOUNDS // No combat sounds
+* SVF_NO_EXTRA_SOUNDS // No extra or jedi sounds
+
+==== New client to UI calls ====
+
+* removed UI_G2_COLLISIONDETECTCACHE
+
+New client to UI menu commands
+* UIMENU_DEDICATED,
+* UIMENU_NOCONTROLLERINGAME,
+* UIMENU_NOCONTROLLER
+
+==== New cgame to client calls ====
+
+* CG_PRINTALWAYS
+
+* CG_G2_GETMODELNAME
+
+* removed CG_G2_COLLISIONDETECTCACHE
+
+==== New client to cgame calls ==
+* removed CG_FX_CAMERASHAKE,//mcg post-gold added
+
+==== New game to server calls ====
+* removed BOTLIB_AI_ALLOC_CHAT_STATE,
+* removed BOTLIB_AI_FREE_CHAT_STATE,
+* removed BOTLIB_AI_QUEUE_CONSOLE_MESSAGE,
+* removed BOTLIB_AI_REMOVE_CONSOLE_MESSAGE,
+* removed BOTLIB_AI_NEXT_CONSOLE_MESSAGE,
+* removed BOTLIB_AI_NUM_CONSOLE_MESSAGE,
+* removed BOTLIB_AI_INITIAL_CHAT,
+* removed BOTLIB_AI_REPLY_CHAT,
+* removed BOTLIB_AI_CHAT_LENGTH,
+* removed BOTLIB_AI_ENTER_CHAT,
+* removed BOTLIB_AI_STRING_CONTAINS,
+* removed BOTLIB_AI_FIND_MATCH,
+* removed BOTLIB_AI_MATCH_VARIABLE,
+* removed BOTLIB_AI_UNIFY_WHITE_SPACES,
+* removed BOTLIB_AI_REPLACE_SYNONYMS,
+* removed BOTLIB_AI_LOAD_CHAT_FILE,
+* removed BOTLIB_AI_SET_CHAT_GENDER,
+* removed BOTLIB_AI_SET_CHAT_NAME,
+
+* removed G_G2_COLLISIONDETECTCACHE
+
+==== New server to game calls ====
+No change.
 
 == Smokin' Guns ==
 TODO: Review what's new in the engine beyond cg_public.h, g_public.h, and ui_public.h
