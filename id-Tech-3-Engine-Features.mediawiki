@@ -482,9 +482,17 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 
 == Jedi Knight 2: Jedi Outcast ==
 
-=== JK2MP ===
+TODO: Review what is new in the engine, after Raven releases it.
 
-URL: https://sourceforge.net/projects/jedioutcast/
+== Jedi Academy ==
+TODO: Finish reviewing what is new in the engine.
+
+JA URL: https://sourceforge.net/projects/jedioutcast/
+(it was mislabled at release as outcast)
+
+JA Xbox URL: https://sourceforge.net/projects/jediacademy/
+
+=== JAMP ===
 
 Major things
 * ICARUS scripting engine (server/game) (ZTM: what exactly is it used for?)
@@ -1055,15 +1063,6 @@ Ghoul2 Insert End
 * GAME_NAV_FINDCOMBATPOINTWAYPOINTS,
 * GAME_GETITEMINDEXBYTAG
 
-== Jedi Academy ==
-TODO: Review what is new in the engine.
-
-Due to code being disable and removed without comments, for changes that only apply to the Xbox version, I'm a bit leery of trying to review the changes made from JK2 MP PC to JA MP PC...
-
-URL: https://sourceforge.net/projects/jediacademy/
-
-=== JAMP ===
-The multiplayer game, cgame, and ui VM APIs are the same as Jedi Outcast MP. (At least the JK2 GPL and JA SDK *_public.h and _syscalls.c files are the same.)
 
 ==== Xbox ====
 The Jedi Academy GPL release appears to be the Xbox port, which as some changes made to multiplayer VM APIs. Mostly removing stuff some is commented out, others are just gone. :S
