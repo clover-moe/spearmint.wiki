@@ -482,7 +482,7 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 
 == Jedi Knight 2: Jedi Outcast ==
 
-TODO: Review what is new in the engine, after Raven releases it.
+TODO: Review what is new in the engine.
 
 == Jedi Academy ==
 TODO: Finish reviewing what is new in the engine.
@@ -554,9 +554,6 @@ New server flags (Note: removed SVF_CLIENTMASK, replaced with int broadcastClien
 * UI_SP_GETLANGUAGENAME,
 * UI_SP_GETSTRINGTEXTSTRING = 200,
 
-/*
-Ghoul2 Insert Start
-*/
 * UI_G2_LISTSURFACES,
 * UI_G2_LISTBONES,
 * UI_G2_SETMODELS,
@@ -571,7 +568,7 @@ Ghoul2 Insert Start
 * UI_G2_ANGLEOVERRIDE,
 * UI_G2_PLAYANIM,
 * UI_G2_GETBONEANIM,
-* UI_G2_GETBONEFRAME, //trimmed down version of GBA, so I don't have to pass all those unused args across the VM-exe border
+* UI_G2_GETBONEFRAME,
 * UI_G2_GETGLANAME,
 * UI_G2_COPYGHOUL2INSTANCE,
 * UI_G2_COPYSPECIFICGHOUL2MODEL,
@@ -587,26 +584,15 @@ Ghoul2 Insert Start
 * UI_G2_GETTIME,
 * UI_G2_SETTIME,
 
-/*
-	//rww - RAGDOLL_BEGIN
-*/
 * UI_G2_SETRAGDOLL,
 * UI_G2_ANIMATEG2MODELS,
-/*
-	//rww - RAGDOLL_END
-*/
 
-	//rww - ik move method, allows you to specify a bone and move it to a world point (within joint constraints)
-	//by using the majority of gil's existing bone angling stuff from the ragdoll code.
 * UI_G2_SETBONEIKSTATE,
 * UI_G2_IKMOVE,
 
 * UI_G2_GETSURFACENAME,
 * UI_G2_SETSKIN,
 * UI_G2_ATTACHG2MODEL,
-/*
-Ghoul2 Insert End
-*/
 
 ====New client to UI calls====
 * UI_MENU_RESET
@@ -623,7 +609,7 @@ New client to UI menu commands
 
 ====New cgame to client calls====
 
-	//Also for profiling.. do not use for game related tasks.
+	// for profiling.. do not use for game related tasks.
 * CG_PRECISIONTIMER_START,
 * CG_PRECISIONTIMER_END,
 
@@ -634,6 +620,7 @@ New client to UI menu commands
 * CG_S_GETVOICEVOLUME, (ZTM: Sounds similar to RTCW's CG_S_GETVOICEAMPLITUDE)
 * CG_S_MUTESOUND,
 * CG_S_SHUTUP,
+** ZTM: used for disabling/enabling missing sound file warnings, I think I'd rather pass an arg to trap_S_RegisterSound...
 
 * //rww - AS trap implem
 * CG_S_UPDATEAMBIENTSET,
@@ -656,16 +643,19 @@ New client to UI menu commands
 * CG_R_ADDDECALTOSCENE, (WolfET has CG_R_PROJECTDECAL which might be similar?)
 * CG_R_CLEARDECALS (WolfET has a syscall named this)
 
-* CG_R_DRAWROTATEPIC,
-* CG_R_DRAWROTATEPIC2,
-* CG_R_SETRANGEFOG, //linear fogging, with settable range -rww
+* CG_R_DRAWROTATEPIC, // ZTM: Rotated at upper right
+* SPEARMINT(modified): CG_R_DRAWROTATEPIC2, // ZTM: Rotated at center
+** ZTM: Spearmint has RTCW's CG_R_DRAWROTATEDPIC which is center rotated, last 2 args are different order. I don't know this they rotate the same direction.
+* NOTSPEARMINT: CG_R_SETRANGEFOG, //linear fogging, with settable range -rww
+** ZTM: Spearmint's view fog in refdef should handle use case for this. Though code might be useful for fixing GL fog mode, though RTCW might still be useful for that too.
 * CG_R_SETREFRACTIONPROP, //set some properties for the draw layer for my refractive effect (here primarily for mod authors) -rww
 * CG_R_GET_LIGHT_STYLE,
 * CG_R_SET_LIGHT_STYLE,
 * CG_R_GET_BMODEL_VERTS,
 * CG_R_GETDISTANCECULL,
 
-* CG_R_GETREALRES, (ZTM: ???)
+* NOTSPEARMINT: CG_R_GETREALRES,
+** ZTM: Can get it from glconfig instead.
 * CG_R_AUTOMAPELEVADJ,
 * CG_R_INITWIREFRAMEAUTO,
 
@@ -712,10 +702,8 @@ New client to UI menu commands
 	//rww - dynamic vm memory allocation!
 * CG_TRUEMALLOC,
 * CG_TRUEFREE,
+** ZTM: These aren't qvm compatible, so not planning to add at the moment.
 
-/*
-Ghoul2 Insert Start
-*/
 * CG_G2_LISTSURFACES,
 * CG_G2_LISTBONES,
 * CG_G2_SETMODELS,
@@ -731,7 +719,7 @@ Ghoul2 Insert Start
 * CG_G2_ANGLEOVERRIDE,
 * CG_G2_PLAYANIM,
 * CG_G2_GETBONEANIM,
-* CG_G2_GETBONEFRAME, //trimmed down version of GBA, so I don't have to pass all those unused args across the VM-exe border
+* CG_G2_GETBONEFRAME,
 * CG_G2_GETGLANAME,
 * CG_G2_COPYGHOUL2INSTANCE,
 * CG_G2_COPYSPECIFICGHOUL2MODEL,
@@ -751,22 +739,12 @@ Ghoul2 Insert Start
 * CG_G2_SETNEWORIGIN,
 * CG_G2_DOESBONEEXIST,
 * CG_G2_GETSURFACERENDERSTATUS,
-
 * CG_G2_GETTIME,
 * CG_G2_SETTIME,
-
 * CG_G2_ABSURDSMOOTHING,
 
-/*
-	//rww - RAGDOLL_BEGIN
-*/
 * CG_G2_SETRAGDOLL,
 * CG_G2_ANIMATEG2MODELS,
-/*
-	//rww - RAGDOLL_END
-*/
-
-	//additional ragdoll options -rww
 * CG_G2_RAGPCJCONSTRAINT,
 * CG_G2_RAGPCJGRADIENTSPEED,
 * CG_G2_RAGEFFECTORGOAL,
@@ -774,18 +752,13 @@ Ghoul2 Insert Start
 * CG_G2_RAGEFFECTORKICK,
 * CG_G2_RAGFORCESOLVE,
 
-	//rww - ik move method, allows you to specify a bone and move it to a world point (within joint constraints)
-	//by using the majority of gil's existing bone angling stuff from the ragdoll code.
 * CG_G2_SETBONEIKSTATE,
 * CG_G2_IKMOVE,
-
 * CG_G2_REMOVEBONE,
-
 * CG_G2_ATTACHINSTANCETOENTNUM,
 * CG_G2_CLEARATTACHEDINSTANCE,
 * CG_G2_CLEANENTATTACHMENTS,
 * CG_G2_OVERRIDESERVER,
-
 * CG_G2_GETSURFACENAME,
 
 * CG_SET_SHARED_BUFFER,
@@ -798,9 +771,6 @@ Ghoul2 Insert Start
 	//Adding trap to get weather working
 * CG_WE_ADDWEATHERZONE
 
-/*
-Ghoul2 Insert End
-*/
 
 ====New client to cgame calls====
 
