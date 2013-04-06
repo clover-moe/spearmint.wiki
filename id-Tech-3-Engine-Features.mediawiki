@@ -646,16 +646,21 @@ New client to UI menu commands
 * CG_R_DRAWROTATEPIC, // ZTM: Rotated at upper right
 * SPEARMINT(modified): CG_R_DRAWROTATEPIC2, // ZTM: Rotated at center
 ** ZTM: Spearmint has RTCW's CG_R_DRAWROTATEDPIC which is center rotated, last 2 args are different order. I don't know this they rotate the same direction.
+
 * NOTSPEARMINT: CG_R_SETRANGEFOG, //linear fogging, with settable range -rww
 ** ZTM: Spearmint's view fog in refdef should handle use case for this. Though code might be useful for fixing GL fog mode, though RTCW might still be useful for that too.
+
 * CG_R_SETREFRACTIONPROP, //set some properties for the draw layer for my refractive effect (here primarily for mod authors) -rww
 * CG_R_GET_LIGHT_STYLE,
 * CG_R_SET_LIGHT_STYLE,
 * CG_R_GET_BMODEL_VERTS,
-* CG_R_GETDISTANCECULL,
+
+* NOTSPEARMINT: CG_R_GETDISTANCECULL,
+** ZTM: gets "distanceCull" from worldspawn, which cgame can access and get directly in cg_spawn.c. Though I haven't fully looked at usage in renderer and cgame. The renderer code distance limiting/culling looks similar to how rtcw and/or et handled global fog (and merged in Spearmint).
 
 * NOTSPEARMINT: CG_R_GETREALRES,
 ** ZTM: Can get it from glconfig instead.
+
 * CG_R_AUTOMAPELEVADJ,
 * CG_R_INITWIREFRAMEAUTO,
 
@@ -665,11 +670,13 @@ New client to UI menu commands
 
 * CG_SETCLIENTFORCEANGLE,
 * CG_SETCLIENTTURNEXTENT,
+
 * CG_OPENUIMENU,
 
 * CG_PC_LOAD_GLOBAL_DEFINES,
 * SPEARMINT: CG_PC_REMOVE_ALL_GLOBAL_DEFINES, (Also in WolfET)
 
+// New effects system
 * CG_FX_REGISTER_EFFECT,
 * CG_FX_PLAY_EFFECT,
 * CG_FX_PLAY_ENTITY_EFFECT,
@@ -691,7 +698,9 @@ New client to UI menu commands
 * CG_FX_ADDELECTRICITY,
 
 * CG_SP_GETSTRINGTEXTSTRING,
+** ZTM: for translation, gettext might be better for new games.
 
+// ZTM: used for moving player/entities (looks like stated via ICARUS scripts)
 * CG_ROFF_CLEAN,
 * CG_ROFF_UPDATE_ENTITIES,
 * CG_ROFF_CACHE,
@@ -699,11 +708,12 @@ New client to UI menu commands
 * CG_ROFF_PURGE_ENT,
 
 
-	//rww - dynamic vm memory allocation!
+//rww - dynamic vm memory allocation!
 * CG_TRUEMALLOC,
 * CG_TRUEFREE,
 ** ZTM: These aren't qvm compatible, so not planning to add at the moment.
 
+// Ghoul2 API
 * CG_G2_LISTSURFACES,
 * CG_G2_LISTBONES,
 * CG_G2_SETMODELS,
@@ -762,13 +772,16 @@ New client to UI menu commands
 * CG_G2_GETSURFACENAME,
 
 * CG_SET_SHARED_BUFFER,
+** ZTM: Used for "passing" data from client to cgame, in a way that is compatible with qvms. Interesting.
 
+// Random Map Generation stuff.
 * CG_CM_REGISTER_TERRAIN,
 * CG_RMG_INIT,
 * CG_RE_INIT_RENDERER_TERRAIN,
+
+// Weather effects stuff
 * CG_R_WEATHER_CONTENTS_OVERRIDE,
 * CG_R_WORLDEFFECTCOMMAND,
-	//Adding trap to get weather working
 * CG_WE_ADDWEATHERZONE
 
 
@@ -826,33 +839,39 @@ New client to UI menu commands
 
 ====New game to server calls====
 
-* //Also for profiling.. do not use for game related tasks.
+* // for profiling.. do not use for game related tasks.
 * G_PRECISIONTIMER_START,
 * G_PRECISIONTIMER_END,
 
 * G_SET_SERVER_CULL, //server culling to reduce traffic on open maps -rww
+** ZTM: Used for "distanceCull" worldspawn key to set entity cull distance.
+*** Can this be done in GAME_SNAPSHOT_CALLBACK ? Yes, though performance would be better in engine.
+**** Should entityShared_t's portalCullDistance be changed so it works with all entity types? It would fully replace use case for G_SET_SERVER_CULL.
 
 * G_G2TRACE, // ( trace_t *results, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int passEntityNum, int contentmask ); // collision detection against all linked entities with ghoul2 check
 
-* G_SIEGEPERSSET,
-* G_SIEGEPERSGET,
+* NOTSPEARMINT: G_SIEGEPERSSET,
+* NOTSPEARMINT: G_SIEGEPERSGET,
+** ZTM: These are used to save three numbers across levels, which can be done using a console variable.
 
 * SP_GETSTRINGTEXTSTRING,
+** ZTM: Used for translation, gettext might be better a option for new games.
 
+// ZTM: used for moving player/entities (looks like stated via ICARUS scripts)
 * G_ROFF_CLEAN,				// qboolean	ROFF_Clean(void);
 * G_ROFF_UPDATE_ENTITIES,		// void		ROFF_UpdateEntities(void);
 * G_ROFF_CACHE,				// int		ROFF_Cache(char *file);
 * G_ROFF_PLAY,				// qboolean	ROFF_Play(int entID, int roffID, qboolean doTranslation);
 * G_ROFF_PURGE_ENT,			// qboolean ROFF_PurgeEnt( int entID )
 
-	//rww - dynamic vm memory allocation!
+//rww - dynamic vm memory allocation!
 * G_TRUEMALLOC,
 * G_TRUEFREE,
+** ZTM: See cgame note above for CG_TRUEMALLOC.
 
-	//rww - icarus traps
+// Map/entity scripting stuff
 * G_ICARUS_RUNSCRIPT,
 * G_ICARUS_REGISTERSCRIPT,
-
 * G_ICARUS_INIT,
 * G_ICARUS_VALIDENT,
 * G_ICARUS_ISINITIALIZED,
@@ -872,11 +891,12 @@ New client to UI menu commands
 * G_ICARUS_GETVECTORVARIABLE,
 
 * G_SET_SHARED_BUFFER,
+** ZTM: Used for "passing" data from server to game, in a way that is compatible with qvms. Interesting.
 
 * SPEARMINT: G_ACOS,
 * SPEARMINT: G_ASIN,
 
-	//rww - BEGIN NPC NAV TRAPS
+// ZTM: New C++ NPC Navigation stuff.
 * G_NAV_INIT = 200,
 * G_NAV_FREE,
 * G_NAV_LOAD,
@@ -924,7 +944,7 @@ New client to UI menu commands
 * BOTLIB_EA_ALT_ATTACK,
 * BOTLIB_EA_FORCEPOWER,
 
-
+// Ghoul2 API
 * G_G2_LISTBONES,
 * G_G2_LISTSURFACES,
 * G_G2_HAVEWEGHOULMODELS,
@@ -959,15 +979,8 @@ New client to UI menu commands
 
 * G_G2_ABSURDSMOOTHING,
 
-/*
-	//rww - RAGDOLL_BEGIN
-*/
 * G_G2_SETRAGDOLL,
 * G_G2_ANIMATEG2MODELS,
-/*
-	//rww - RAGDOLL_END
-*/
-	//additional ragdoll options -rww
 * G_G2_RAGPCJCONSTRAINT,
 * G_G2_RAGPCJGRADIENTSPEED,
 * G_G2_RAGEFFECTORGOAL,
@@ -975,8 +988,6 @@ New client to UI menu commands
 * G_G2_RAGEFFECTORKICK,
 * G_G2_RAGFORCESOLVE,
 
-	//rww - ik move method, allows you to specify a bone and move it to a world point (within joint constraints)
-	//by using the majority of gil's existing bone angling stuff from the ragdoll code.
 * G_G2_SETBONEIKSTATE,
 * G_G2_IKMOVE,
 
@@ -989,22 +1000,23 @@ New client to UI menu commands
 
 * G_G2_GETSURFACENAME,
 
+
 * G_SET_ACTIVE_SUBBSP,
+** ZTM: Used for JA's misc_bsp entity which displays a BSP inside of a map. Interesting.
+
+// Random Map Generation stuff
 * G_CM_REGISTER_TERRAIN,
 * G_RMG_INIT,
 
+// Bot
 * G_BOT_UPDATEWAYPOINTS,
 * G_BOT_CALCULATEPATHS
-/*
-Ghoul2 Insert End
-*/
 
 ====New server to game calls====
 * GAME_ROFF_NOTETRACK_CALLBACK,	// int entnum, char *notetrack
 
-* GAME_SPAWN_RMG_ENTITY, //rwwRMG - added
+* GAME_SPAWN_RMG_ENTITY, // ZTM: Random Map Generation callback for spawning entities
 
-	//rww - icarus callbacks
 * GAME_ICARUS_PLAYSOUND,
 * GAME_ICARUS_SET,
 * GAME_ICARUS_LERP2POS,
@@ -1022,6 +1034,7 @@ Ghoul2 Insert End
 * GAME_ICARUS_GETSTRING,
 * GAME_ICARUS_SOUNDINDEX,
 * GAME_ICARUS_GETSETIDFORSTRING,
+
 * GAME_NAV_CLEARPATHTOPOINT,
 * GAME_NAV_CLEARLOS,
 * GAME_NAV_CLEARPATHBETWEENPOINTS,
@@ -1031,7 +1044,9 @@ Ghoul2 Insert End
 * GAME_NAV_ENTISBREAKABLE,
 * GAME_NAV_ENTISREMOVABLEUSABLE,
 * GAME_NAV_FINDCOMBATPOINTWAYPOINTS,
-* GAME_GETITEMINDEXBYTAG
+
+* NOTSPEARMINT: GAME_GETITEMINDEXBYTAG
+** ZTM: Unused and I don't have a use for it.
 
 
 ==== Xbox ====
