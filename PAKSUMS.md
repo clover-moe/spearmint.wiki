@@ -57,8 +57,8 @@ pak3	648653547	nodownload
 pak0	1042450890	nodownload
 ```
 
-## PAKSUMS for main (RTCW)
-FIXME: Need to be able to specify that pak0 comes before mp_pak# and ignore sp_pak#
+## PAKSUMS for main (RTCW-MP)
+Note: RTCW-MP ignores pk3s that start with "sp_", Spearmint currently doesn't do this so you'll need to move the paks elsewhere.
 
 ```c
 // pk3s listed here must be present with correct checksums to allow pure to be enabled.
@@ -70,12 +70,10 @@ FIXME: Need to be able to specify that pak0 comes before mp_pak# and ignore sp_p
 //config noPakMismatchWarningDialog
 
 // nodownload keyword tells server not to allow pk3 to be downloaded
+pak0	1787286276	nodownload
 mp_pak0	825182904	nodownload
 mp_pak1	1872082070	nodownload
 mp_pak2	220365352	nodownload
-pak0	1787286276	nodownload
-sp_pak1	2334312393	nodownload
-sp_pak2	1078227215	nodownload
 ```
 
 ## PAKSUMS for etmain (Enemy Territory)
