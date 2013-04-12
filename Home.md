@@ -3,9 +3,14 @@
 Spearmint is currently rapidly changing / breaking mod API and network compatibility. Eventually the mod API and networking protocol will be stable (at least, that's the plan).
 
 Spearmint is used by;
+
+Released
 * [Turtle Arena](https://github.com/Turtle-Arena) (game that started Spearmint development)
+
+Yet to be released
 * [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
 * [Mecwerks](https://github.com/mecwerks/mecwerks)
+* [ChateauKafka](https://github.com/exidl/ChateauKafka)
 * [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
 
 ## Major Features
