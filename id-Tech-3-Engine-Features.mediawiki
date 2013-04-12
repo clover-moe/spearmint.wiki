@@ -7,7 +7,7 @@ Lines that start with...
 * SPEARMINT apply to Spearmint as well, and probably games using Spearmint.
 * NOTSPEARMINT does not and will not apply to Spearmint, for features decided not to be supported.
 * TURTLEARENA apply to Turtle Arena as well, but not Spearmint.
-* NOTIMPLEMENTED: Client/server doesn't handle this system call, it's unusable.
+* NOTIMPLEMENTED: Client/server for whatever game doesn't handle this system call, it's unusable.
 
 = Open Source =
 == ioquake3 ==
