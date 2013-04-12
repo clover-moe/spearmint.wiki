@@ -7,6 +7,7 @@ Lines that start with...
 * SPEARMINT apply to Spearmint as well, and probably games using Spearmint.
 * NOTSPEARMINT does not and will not apply to Spearmint, for features decided not to be supported.
 * TURTLEARENA apply to Turtle Arena as well, but not Spearmint.
+* NOTIMPLEMENTED: Client/server doesn't handle this system call, it's unusable.
 
 = Open Source =
 == ioquake3 ==
@@ -157,10 +158,10 @@ Review status: There are changes to the music command, and maybe some other stuf
 **ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * SPEARMINT: UI_R_ADDPOLYSTOSCENE
 * UI_R_ADDCORONATOSCENE
-* UI_LAN_GETLOCALSERVERCOUNT
-* UI_LAN_GETLOCALSERVERADDRESSSTRING
-* UI_LAN_GETGLOBALSERVERCOUNT
-* UI_LAN_GETGLOBALSERVERADDRESSSTRING
+* NOTIMPLEMENTED: UI_LAN_GETLOCALSERVERCOUNT
+* NOTIMPLEMENTED: UI_LAN_GETLOCALSERVERADDRESSSTRING
+* NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERCOUNT
+* NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERADDRESSSTRING
 * UI_CL_GETLIMBOSTRING
 * UI_CL_TRANSLATE_STRING
 * UI_CHECKAUTOUPDATE
@@ -287,8 +288,7 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 * SPEARMINT: UI_ADDCOMMAND
 * SPEARMINT: UI_FS_DELETEFILE (also in RTCWMP)
 ** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
-* UI_FS_COPYFILE
-** ZTM: Client doesn't handle this system call, it's unusable.
+* NOTIMPLEMENTED: UI_FS_COPYFILE
 * SPEARMINT: UI_R_ADDPOLYSTOSCENE (also in RTCWMP)
 * UI_R_ADDCORONATOSCENE (also in RTCWMP)
 * SPEARMINT: UI_R_DRAW2DPOLYS
@@ -297,10 +297,10 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 * NOTSPEARMINT: UI_KEY_BINDINGTOKEYS (const char *binding, int *key1, int *key2);
 ** ZTM: This isn't needed in Spearmint, the modified Key_GetKey allows doing this, plus allows more than two keys. So can easily do without this now.
 ** ZTM: NOTE: WolfET creates hashes of all binds to it's faster to find them.
-* UI_LAN_GETLOCALSERVERCOUNT (also in RTCWMP)
-* UI_LAN_GETLOCALSERVERADDRESSSTRING (also in RTCWMP)
-* UI_LAN_GETGLOBALSERVERCOUNT (also in RTCWMP)
-* UI_LAN_GETGLOBALSERVERADDRESSSTRING (also in RTCWMP)
+* NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERCOUNT (also in RTCWMP)
+* NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERADDRESSSTRING (also in RTCWMP)
+* NOTIMPLEMENTED:UI_LAN_GETGLOBALSERVERCOUNT (also in RTCWMP)
+* NOTIMPLEMENTED:UI_LAN_GETGLOBALSERVERADDRESSSTRING (also in RTCWMP)
 * SPEARMINT: UI_PC_REMOVE_ALL_GLOBAL_DEFINES
 * SPEARMINT: UI_PC_UNREAD_TOKEN
 
