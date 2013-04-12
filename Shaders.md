@@ -44,6 +44,8 @@ You may be asking yourself: why wouldn't I use ET style global fog since it's ne
 
 ### viewfogvars
 
+Override global fog and water fog when view point is inside brush this shader is applied to. This only works if applied to a separate brush entity, such as func_static, not when used on a worldspawn brush.
+
 Usage: `viewfogvars ( <red> <green> <blue> ) <density <= 1 or depth for opaque > 1 or 0 for using setting from global fog>`
 
 red/green/blue should be in range of 0.0 to 1.0.
@@ -51,8 +53,6 @@ red/green/blue should be in range of 0.0 to 1.0.
 If the last value is 0, the value from the global fog is used (allowing just the color to be changed). If map has no global fog, than viewfog will have no effect either.
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
-
-Override global fog and water fog when view point is inside brush this shader is applied to. This only works if applied to a separate brush entity, such as func_static, not when used on a worldspawn brush.
 
 ### waterfogvars (Origin: RTCW)
 
