@@ -243,11 +243,18 @@ ZTM: They're not worth adding to Spearmint.
 * NOTIMPLEMENTED: BOTLIB_AAS_VISIBLE_CLIENTS,         //FIXME: remove
 
 * BOTLIB_AAS_SETCURRENTWORLD
+** ZTM: Interesting, used for having NPCs use different AAS routing info(?) and whatnot. This explains the silly looking (*aasworld). replacing aasworld. in quake3.
 
 * BOTLIB_AAS_RT_SHOWROUTE
+** ZTM: Debug function for showing route between two points.
 * BOTLIB_AAS_RT_GETHIDEPOS
+** ZTM: Get nearest hide position. Calls AAS_NearestHideArea, can it be ported to game VM? looks complicated to port... though not used by BSPC, so it "could be" ported (though probably need more new system calls).
 * BOTLIB_AAS_FINDATTACKSPOTWITHINRANGE
+** ZTM: Get (nearest?) attack position. Copy-paste edit of AAS_NearestHideArea.
 * BOTLIB_AAS_SETAASBLOCKINGENTITY
+** ZTM: Add absmin and absmax for blocking aas routing. This can be done in game VM using Q3's BOTLIB_AAS_BBOX_AREAS and BOTLIB_AAS_ENABLE_ROUTING_AREA, though would need RTCW's BOTLIB_AAS_SETCURRENTWORLD to fully remake BOTLIB_AAS_SETAASBLOCKINGENTITY in game VM.
+*** ut-oh, they pass blocking -1 to reset but it's a boolean... and looks sort of broke.
+**** AAS_SetAASBlockingEntity( vec3_t absmin, vec3_t absmax, qboolean blocking )
 
 * removed: BOTLIB_EA_ACTION
 
@@ -259,7 +266,7 @@ ZTM: They're not worth adding to Spearmint.
 
 * SPEARMINT(does-not-need-a-trap): BOTLIB_EA_RELOAD
 
-* BOTLIB_AI_INIT_AVOID_REACH
+* SPEARMINT(does-not-need-a-trap): BOTLIB_AI_INIT_AVOID_REACH
 
 
 ====New server to game calls====
@@ -273,6 +280,8 @@ ZTM: They're not worth adding to Spearmint.
 
 == Wolf ET ==
 Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might have originally been added to RTCW MP.)
+
+WolfET didn't have bots enabled in released version, so bot code might be broke or maybe just couldn't get them to work for the game modes?
 
 * Adds MDX and MDM formats
 * Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
@@ -429,13 +438,16 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 
 * BOTLIB_AAS_AREA_LADDER
 
-* BOTLIB_AAS_RT_SHOWROUTE
-* BOTLIB_AAS_NEARESTHIDEAREA
+* BOTLIB_AAS_RT_SHOWROUTE (also in RTCWMP)
+** ZTM: see RTCWMP note.
+* BOTLIB_AAS_NEARESTHIDEAREA (hmm, mostly looks like renamed/improved BOTLIB_AAS_RT_GETHIDEPOS from RTCWMP)
+** ZTM: see RTCWMP note for BOTLIB_AAS_RT_GETHIDEPOS.
 * BOTLIB_AAS_LISTAREASINRANGE
 * BOTLIB_AAS_AVOIDDANGERAREA
 * BOTLIB_AAS_RETREAT
 * BOTLIB_AAS_ALTROUTEGOALS
 * BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
+** ZTM: see RTCWMP note.
 * BOTLIB_AAS_RECORDTEAMDEATHAREA
 
 * SPEARMINT(not-a-trap): BOTLIB_EA_USE_ITEM (also in RTCWMP)
@@ -448,7 +460,7 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 * SPEARMINT(does-not-need-a-trap): BOTLIB_EA_RELOAD (also in RTCWMP)
 * SPEARMINT(not-a-trap): BOTLIB_EA_WALK
 * SPEARMINT(does-not-need-a-trap): BOTLIB_EA_PRONE
-* BOTLIB_AI_INIT_AVOID_REACH (also in RTCWMP)
+* SPEARMINT(does-not-need-a-trap): BOTLIB_AI_INIT_AVOID_REACH (also in RTCWMP)
 
 * SPREAMINT: BOTLIB_PC_UNREAD_TOKEN
 
