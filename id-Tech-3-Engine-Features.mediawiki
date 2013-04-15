@@ -251,13 +251,13 @@ ZTM: They're not worth adding to Spearmint.
 
 * removed: BOTLIB_EA_ACTION
 
-* BOTLIB_EA_USE_ITEM
-* BOTLIB_EA_DROP_ITEM
-* BOTLIB_EA_USE_INV
-* BOTLIB_EA_DROP_INV
-** ZTM: well the functions they call are already in q3, so it's not hard to add them. However, I'm not sure why they're not just in game.
+* SPEARMINT(not-a-trap): BOTLIB_EA_USE_ITEM
+* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_ITEM
+* SPEARMINT(not-a-trap): BOTLIB_EA_USE_INV
+* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_INV
+** ZTM: the functions they call already in q3, so it's not hard to add them. However, I'm not sure why they're not just in game. Edit: They're in game now, code/game/ai_ea.c!
 
-* BOTLIB_EA_RELOAD
+* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_RELOAD
 
 * BOTLIB_AI_INIT_AVOID_REACH
 
@@ -438,16 +438,16 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 * BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
 * BOTLIB_AAS_RECORDTEAMDEATHAREA
 
-* BOTLIB_EA_USE_ITEM (also in RTCWMP)
-* BOTLIB_EA_DROP_ITEM (also in RTCWMP)
-* BOTLIB_EA_USE_INV (also in RTCWMP)
-* BOTLIB_EA_DROP_INV (also in RTCWMP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_USE_ITEM (also in RTCWMP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_ITEM (also in RTCWMP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_USE_INV (also in RTCWMP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_INV (also in RTCWMP)
 
-	removed: BOTLIB_EA_ACTION
+* removed: BOTLIB_EA_ACTION
 
-* BOTLIB_EA_RELOAD (also in RTCWMP)
-* BOTLIB_EA_WALK
-* BOTLIB_EA_PRONE
+* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_RELOAD (also in RTCWMP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_WALK
+* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_PRONE
 * BOTLIB_AI_INIT_AVOID_REACH (also in RTCWMP)
 
 * SPREAMINT: BOTLIB_PC_UNREAD_TOKEN
@@ -940,9 +940,8 @@ New client to UI menu commands
 * G_NAV_GETPATHSCALCULATED,
 * G_NAV_SETPATHSCALCULATED,
 
-// ZTM: Yet another reason to move EA to game VM.
-* BOTLIB_EA_ALT_ATTACK,
-* BOTLIB_EA_FORCEPOWER,
+* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_ALT_ATTACK,
+* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_FORCEPOWER,
 
 // Ghoul2 API
 * G_G2_LISTBONES,
