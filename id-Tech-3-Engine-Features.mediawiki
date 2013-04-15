@@ -442,13 +442,16 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 ** ZTM: see RTCWMP note.
 * BOTLIB_AAS_NEARESTHIDEAREA (hmm, mostly looks like renamed/improved BOTLIB_AAS_RT_GETHIDEPOS from RTCWMP)
 ** ZTM: see RTCWMP note for BOTLIB_AAS_RT_GETHIDEPOS.
-* BOTLIB_AAS_LISTAREASINRANGE
-* BOTLIB_AAS_AVOIDDANGERAREA
-* BOTLIB_AAS_RETREAT
-* BOTLIB_AAS_ALTROUTEGOALS
+* BOTLIB_AAS_LISTAREASINRANGE (hmm, sort of looks like another edit of AAS_NearestHideArea?)
+* BOTLIB_AAS_AVOIDDANGERAREA (...and another edit of AAS_NearestHideArea?)
+* BOTLIB_AAS_RETREAT (...and another edit of AAS_NearestHideArea?)
+** ZTM: not used in game, not sure what that means considering bot code wasn't enabled at release anyway.
+* SPEARMINT(modified): BOTLIB_AAS_ALTROUTEGOALS
+** ZTM: Calls same function as Q3's BOTLIB_AAS_ALTERNATIVE_ROUTE_GOAL, but takes less args. Q3's has better API imo.
 * BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
 ** ZTM: see RTCWMP note.
 * BOTLIB_AAS_RECORDTEAMDEATHAREA
+** ZTM: has a return before it does anything and usage is disabled in game, saying "disabling for now, seems to cause routing loops".
 
 * SPEARMINT(not-a-trap): BOTLIB_EA_USE_ITEM (also in RTCWMP)
 * SPEARMINT(not-a-trap): BOTLIB_EA_DROP_ITEM (also in RTCWMP)
