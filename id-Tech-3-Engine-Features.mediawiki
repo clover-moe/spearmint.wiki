@@ -146,12 +146,22 @@ Review status: There are changes to the music command, and maybe some other stuf
 == Return To Castle Wolfenstein ==
 * Adds MDC (compressed version of MD3) and MDS model formats
 
+* AAS version 8 (Q3 uses 4/5).
+** New Area flag AREA_USEFORROUTING (1024)
+** Changed AREACONTENTS_MOVER from 1024 to 2048.
+** Added new flag AREACONTENTS_DONOTENTER_LARGE (1024) sets TFL_DONOTENTER_LARGE, tells NPCs with large bounding box do not enter.
+** aas_areasettings_t has float groundsteepness. 0 = flat, 1 = steep. // Ridah, add a ground steepness stat, so we can avoid terrain when we can take a close-by flat route
+** Each map_b#.aas file can have a map_b#.rcd (route cache dump), to speed load time?
+* The engine will loaded 2 aas files (mapname_b0.aas and mapname_b1.aas), for each of the bounding box sizes. (b0 is the one used for player and some NPCs, b1 is used by larger NPCs)
+
 === RTCW-SP ===
 
 * TURTLEARENA: Savegames
 ** ZTM: Note: Turtle Arena has "loadgame" server command based on RTCW-SP, but game only saves map and players' inventory, score, lives, etc.
 
 === RTCW-MP ===
+
+MP maps do not have aas files. So no bots in mp... I think botfiles directory would need to be added too.
 
 ====New UI to client calls====
 * SPEARMINT: UI_FS_DELETEFILE
