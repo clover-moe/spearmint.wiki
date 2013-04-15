@@ -423,7 +423,7 @@ Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might 
 
 * BOTLIB_AAS_SETCURRENTWORLD (also in RTCWMP)
 
-* BOTLIB_AAS_BBOX_AREAS (present in Q3 but not RTCWMP strangely)
+* SPEAPRMINT: BOTLIB_AAS_BBOX_AREAS (present in Q3 but not RTCWMP strangely)
 * BOTLIB_AAS_AREA_CENTER
 * BOTLIB_AAS_AREA_WAYPOINT
 
