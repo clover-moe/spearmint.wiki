@@ -262,7 +262,7 @@ ZTM: They're not worth adding to Spearmint.
 ** ZTM: Get nearest hide position. Calls AAS_NearestHideArea, can it be ported to game VM? looks complicated to port... though not used by BSPC, so it "could be" ported (though probably need more new system calls).
 * BOTLIB_AAS_FINDATTACKSPOTWITHINRANGE
 ** ZTM: Get (nearest?) attack position. Copy-paste edit of AAS_NearestHideArea.
-* BOTLIB_AAS_SETAASBLOCKINGENTITY
+* NOTSPEARMINT: BOTLIB_AAS_SETAASBLOCKINGENTITY
 ** ZTM: Add absmin and absmax for blocking aas routing. This can be done in game VM using Q3's BOTLIB_AAS_BBOX_AREAS and BOTLIB_AAS_ENABLE_ROUTING_AREA, though would need RTCW's BOTLIB_AAS_SETCURRENTWORLD to fully remake BOTLIB_AAS_SETAASBLOCKINGENTITY in game VM.
 *** ut-oh, they pass blocking -1 to reset but it's a boolean... and looks sort of broke.
 **** AAS_SetAASBlockingEntity( vec3_t absmin, vec3_t absmax, qboolean blocking )
@@ -463,7 +463,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 ** ZTM: not used in game, not sure what that means considering bot code wasn't enabled at release anyway.
 * SPEARMINT(modified): BOTLIB_AAS_ALTROUTEGOALS
 ** ZTM: Calls same function as Q3's BOTLIB_AAS_ALTERNATIVE_ROUTE_GOAL, but takes less args. Q3's has better API imo.
-* BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
+* NOTSPEARMINT: BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
 ** ZTM: see RTCWMP note.
 * BOTLIB_AAS_RECORDTEAMDEATHAREA
 ** ZTM: has a return before it does anything and usage is disabled in game, saying "disabling for now, seems to cause routing loops".
