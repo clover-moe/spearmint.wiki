@@ -50,13 +50,15 @@ Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 Quake III Arena       | yes | none | Complete | In Spearmint code repo
 Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
 Q3Rally (Standalone)  | yes | none | Complete | Not started
-Tremulous             | yes | server, game, ui | Hopefully be complete soon | Not started
-Turtle Arena / Extraordinary Beat X | no  | all? | Working on it | Native
-Return to Castle Wolfenstien (SP and MP) | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
-Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Going to be awhile | Not started
-Elite Force (MP)      | no  | renderer (maybe others) | probably not ever going to be fully compatible, because probably not going to ever port mod code | Probably not going to happen due to mod code SDK license
+Tremulous             | yes | game, ui | Need system traps for getting news (ui) and sending game stats to master server (game) | Not started
+Turtle Arena / Extraordinary Beat X | no  | unsure | Working on it | Native
+Return to Castle Wolfenstien (MP) | no | renderer, cgame, ui (maybe others) | Working on it, might take a few more months | Not started
+Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Working on it, might take a few more months | Not started
+World of Padman       | no | need to fully review the client/server code | Added new WoP vm API calls, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
-World of Padman       | unknown | need to fully review the code | Started | Not started
+Elite Force (MP)      | no  | renderer (maybe others) | Added new shader waveforms, noise and random. Probably not going to be fully compatible, because mod code SDK license forbids using with different game or whatever | no
+Jedi Outcast (MP)     | no | all | It's not clear if code is GPLv2 or GPLv2+ (Spearmint is GPLv3+), might not be able to include code from it. Though it's unlikely I would want to add all the required features at this point anyway. | no
+Jedi Academy (MP)     | no | all | Same status as Jedi Outcast | no
 
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
 
