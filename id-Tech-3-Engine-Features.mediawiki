@@ -241,7 +241,8 @@ ZTM: They're not worth adding to Spearmint.
 
 ====New game to server calls====
 * SPEARMINT: G_FS_RENAME
-* G_GETTAG
+* NOTSPEARMINT: G_GETTAG
+** ZTM: This just calls CG_GET_TAG to get info from cgame, which doesn't work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using.. but will work as listen and dedicated server.
 * G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
 
 * removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
@@ -426,8 +427,12 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * SPEARMINT: G_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: G_FS_RENAME (also in RTCWMP)
 * G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCWMP)
-* G_GETTAG (also in RTCWMP)
-* G_REGISTERTAG, // Gordon: load a serverside tag
+
+* NOTSPEARMINT: G_REGISTERTAG, // Gordon: load a serverside tag
+** ZTM: Only useful for games/mods that already use this. Spearmint allows game VM to use trap_R_RegisterModel and trap_R_LerpTag, so no special .tag files are needed (and have to be updated/maintained) and uses less memory when running listen server.
+** Game will need to handle endianness correctly when reading the binary files, but it's doable.
+* NOTSPEARMINT: G_GETTAG (modified from RTCWMP)
+** ZTM: Dual purpose system call. WolfET adds support getting from registered tag files and kept rtcw style get tag from client model using cgame.
 
 * NOTSPEARMINT: G_REGISTERSOUND,    // xkan, 10/28/2002 - register the sound
 * NOTSPEARMINT: G_GET_SOUND_LENGTH, // xkan, 10/28/2002 - get the length of the sound
