@@ -451,7 +451,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * BOTLIB_AAS_AREA_CENTER
 * BOTLIB_AAS_AREA_WAYPOINT
 
-* BOTLIB_AAS_AREA_LADDER
+* SPEARMINT: BOTLIB_AAS_AREA_LADDER
 
 * BOTLIB_AAS_RT_SHOWROUTE (also in RTCWMP)
 ** ZTM: see RTCWMP note.
