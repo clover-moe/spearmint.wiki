@@ -35,3 +35,7 @@ PRODUCT_VERSION here is only used by Code::Blocks and MSVC projects. You should 
 ## Cgame
 
 You may want to add new CTF/1FCTF/Overload sounds for splitscreen, see [[New Sounds]] page.
+
+Some cvars were moved from client to cgame, but haven't been renamed to keep Team Arena menu compatibility. (If you rename them, update q3_ui too).
+* cl_freelook -> cg_freelook
+* cl_run -> cg_run
