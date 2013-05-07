@@ -156,8 +156,13 @@ Review status: There are changes to the music command, and maybe some other stuf
 
 === RTCW-SP ===
 
+I've hardly reviewed SP, this section will note additions/changes from RTCW MP.
+
 * TURTLEARENA: Savegames
 ** ZTM: Note: Turtle Arena has "loadgame" server command based on RTCW-SP, but game only saves map and players' inventory, score, lives, etc.
+
+====New game to server calls====
+* G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
 
 === RTCW-MP ===
 
@@ -245,7 +250,6 @@ ZTM: They're not worth adding to Spearmint.
 * SPEARMINT: G_FS_RENAME
 * NOTSPEARMINT: G_GETTAG
 ** ZTM: This just calls CG_GET_TAG to get info from cgame, which doesn't work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using.. but will work as listen and dedicated server.
-* G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
 
 * removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
 * removed:	BOTLIB_AAS_BBOX_AREAS (it's back in WolfET)
@@ -430,7 +434,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * SPEARMINT: G_FS_WRITE (returns bytes written) (also in RTCWMP)
 * SPEARMINT: G_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: G_FS_RENAME (also in RTCWMP)
-* G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCWMP)
+* G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCW-SP)
 
 * NOTSPEARMINT: G_REGISTERTAG, // Gordon: load a serverside tag
 ** ZTM: Only useful for games/mods that already use this. Spearmint allows game VM to use trap_R_RegisterModel and trap_R_LerpTag, so no special .tag files are needed (and have to be updated/maintained) and uses less memory when running listen server.
