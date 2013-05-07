@@ -530,6 +530,8 @@ JA URL: https://sourceforge.net/projects/jedioutcast/
 
 JA Xbox URL: https://sourceforge.net/projects/jediacademy/
 
+Note: have been removed from sourceforge.
+
 === JAMP ===
 
 Major things
@@ -1086,7 +1088,7 @@ New client to UI menu commands
 ** ZTM: Unused and I don't have a use for it.
 
 
-==== Xbox ====
+=== JAMP (Xbox) ===
 The Jedi Academy GPL release appears to be the Xbox port, which as some changes made to multiplayer VM APIs. Mostly removing stuff some is commented out, others are just gone. :S
 
 Removed server entity flags
