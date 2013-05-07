@@ -187,6 +187,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 
 
 ====New cgame to client calls====
+* SPEARMINT: CG_FS_WRITE (returns bytes written)
 * CG_S_STARTSOUNDEX
 * CG_S_GETVOICEAMPLITUDE
 ** ZTM: This sounds cool. And hard to get working with OpenAL...
@@ -240,6 +241,7 @@ ZTM: They're not worth adding to Spearmint.
 
 
 ====New game to server calls====
+* SPEARMINT: G_FS_WRITE (returns bytes written)
 * SPEARMINT: G_FS_RENAME
 * NOTSPEARMINT: G_GETTAG
 ** ZTM: This just calls CG_GET_TAG to get info from cgame, which doesn't work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using.. but will work as listen and dedicated server.
@@ -343,6 +345,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 
 ===New cgame to client calls===
+* SPEARMINT: CG_FS_WRITE (returns bytes written) (also in RTCWMP)
 * SPEARMINT: CG_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: CG_FS_GETFILELIST
 * SPEARMINT: CG_FS_DELETEFILE
@@ -424,6 +427,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 
 ===New game to server calls===
+* SPEARMINT: G_FS_WRITE (returns bytes written) (also in RTCWMP)
 * SPEARMINT: G_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: G_FS_RENAME (also in RTCWMP)
 * G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCWMP)
