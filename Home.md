@@ -22,9 +22,10 @@ Yet to be released
 - Ogg Opus and Ogg Vorbis support enabled by default, source and headers included in local source tree for easy compiling
 - FreeType support enabled by default, source and headers included in local source tree for easy compiling
 
-## New Mapping Features
+## New Mapping and Graphic Features
 * [[Entities]]
 * [[Shaders]]
+* [[Skins]]
 
 ## Tutorials
 - [[New Game]] -- Information about changing the engine game, data paths, etc.
