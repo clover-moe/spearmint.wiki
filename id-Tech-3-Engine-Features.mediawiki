@@ -188,8 +188,10 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 
 
 ====New client to UI calls====
-* UI_GET_ACTIVE_MENU
+* NOTSPEARMINT: UI_GET_ACTIVE_MENU
+** ZTM: can duplicate the behavior in CL_KeyEvent in the UI VM using trap_Key_GetBindingBuf.
 * UI_CHECKEXECKEY
+** ZTM: part of system for allowing a menu to open and do something when a key is pressed, without interfering other mouse movement and other binds. also see cl_bypassMouseInput.
 
 
 ====New cgame to client calls====
@@ -351,6 +353,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 ===New client to UI calls===
 * UI_CHECKEXECKEY (also in RTCWMP)
+** ZTM: See note for RTCWMP.
 * SPEARMINT: UI_WANTSBINDKEYS
 
 
