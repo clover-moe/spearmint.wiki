@@ -177,7 +177,8 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * NOTIMPLEMENTED: UI_LAN_GETLOCALSERVERADDRESSSTRING
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERCOUNT
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERADDRESSSTRING
-* UI_CL_GETLIMBOSTRING
+* NOTSPEARMINT: UI_CL_GETLIMBOSTRING
+** ZTM: get text from client (that cgame give to client using CG_LIMBOSTRING). Just add a ui console comment instead?
 * UI_CL_TRANSLATE_STRING
 * UI_CHECKAUTOUPDATE
 * UI_GET_AUTOUPDATE
@@ -209,8 +210,8 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 
 * SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT
 
-* CG_SETCLIENTLERPORIGIN
-** ZTM: used for setting player origin to be used by client to make other players be NODRAW if not visible.
+* NOTSPEARMINT: CG_SETCLIENTLERPORIGIN
+** ZTM: used for setting player origin to be used by client to make other players be NODRAW if not visible. I assume this is for anti-wallhack, which is pointless with open source client.
 
 * NOTSPEARMINT: CG_SENDMOVESPEEDSTOGAME
 ** ZTM: useless for non RTCW-SP?
@@ -221,7 +222,8 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 
 * CG_INGAME_POPUP
 * CG_INGAME_CLOSEPOPUP
-* CG_LIMBOCHAT
+* NOTSPEARMINT: CG_LIMBOCHAT
+** ZTM: pass text to client so UI can fetch using UI_CL_GETLIMBOSTRING. Just add a ui console comment instead?
 
 * SPEARMINT: CG_R_DRAWROTATEDPIC
 
@@ -332,7 +334,8 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * SPEARMINT: UI_PC_UNREAD_TOKEN
 
 * SPEARMINT: UI_LAN_SERVERISINFAVORITELIST
-* UI_CL_GETLIMBOSTRING (also in RTCWMP)
+* NOTSPEARMINT: UI_CL_GETLIMBOSTRING (also in RTCWMP)
+** ZTM: see RTCWMP note. Also UI_CL_GETLIMBOSTRING is unused and useless in ET, lacks CG_LIMBOSTRING. Nothing is ever added to be got.
 * UI_CHECKAUTOUPDATE (also in RTCWMP)
 * UI_GET_AUTOUPDATE (also in RTCWMP)
 * UI_CL_TRANSLATE_STRING (also in RTCWMP)
@@ -382,7 +385,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 * SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT (also in RTCWMP)
 
-* CG_SETCLIENTLERPORIGIN (also in RTCWMP)
+* NOTSPEARMINT: CG_SETCLIENTLERPORIGIN (also in RTCWMP)
 ** ZTM: See note for RTCWMP.
 * SPEARMINT: CG_KEY_GETOVERSTRIKEMODE
 * SPEARMINT: CG_KEY_SETOVERSTRIKEMODE
