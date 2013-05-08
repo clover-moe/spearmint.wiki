@@ -220,8 +220,10 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * CG_STARTCAMERA (note: commented out in q3 source)
 * CG_GETCAMERAINFO (note: commented out in q3 source)
 
-* CG_INGAME_POPUP
-* CG_INGAME_CLOSEPOPUP
+* NOTSPEARMINT: CG_INGAME_POPUP
+** ZTM: Can replace with a ui console command.
+* NOTSPEARMINT: CG_INGAME_CLOSEPOPUP
+** ZTM: Can replace with a ui console command.
 * NOTSPEARMINT: CG_LIMBOCHAT
 ** ZTM: pass text to client so UI can fetch using UI_CL_GETLIMBOSTRING. Just add a ui console comment instead?
 
@@ -401,8 +403,10 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * CG_STOPCAMERA
 * CG_GETCAMERAINFO (also in RTCWMP)
 
-* CG_INGAME_POPUP (also in RTCWMP)
-* CG_INGAME_CLOSEPOPUP (also in RTCWMP)
+* NOTSPEARMINT: CG_INGAME_POPUP (also in RTCWMP)
+** ZTM: Can replace with a ui console command.
+* NOTIMPLEMENTED: CG_INGAME_CLOSEPOPUP (also in RTCWMP)
+** ZTM: Just returns 0.
 
 * SPEARMINT: CG_R_DRAWROTATEDPIC (also in RTCWMP)
 * SPEARMINT: CG_R_DRAW2DPOLYS
