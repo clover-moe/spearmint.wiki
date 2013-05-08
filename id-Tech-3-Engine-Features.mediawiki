@@ -197,7 +197,8 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * CG_S_GETVOICEAMPLITUDE
 ** ZTM: This sounds cool. And hard to get working with OpenAL...
 * CG_S_STARTSTREAMINGSOUND
-* CG_R_GETSKINMODEL      // client allowed to view what the .skin loaded so they can set their model appropriately
+* NOTSPEARMINT: CG_R_GETSKINMODEL      // client allowed to view what the .skin loaded so they can set their model appropriately
+** ZTM: Parse the skin in cgame to get info instead. New games should use a separate file, so they can add more settings.
 * CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
 ** ZTM: Neat, I've wanted this. :X
 
