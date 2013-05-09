@@ -303,7 +303,7 @@ ZTM: They're not worth adding to Spearmint.
 
 
 == Wolf ET ==
-Wolf ET is a multiplayer only game built on-top of RTCW MP. (some of this might have originally been added to RTCW MP.)
+Wolf ET is a multiplayer only game built on-top of what seems to be a merger of RTCW SP and MP.
 
 WolfET didn't have bots enabled in released version, so bot code might be broke or maybe just couldn't get them to work for the game modes?
 
@@ -319,78 +319,79 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 ===New UI to client calls===
 * SPEARMINT: UI_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: UI_ADDCOMMAND
-* SPEARMINT: UI_FS_DELETEFILE (also in RTCWMP)
+* SPEARMINT: UI_FS_DELETEFILE (also in RTCW SP/MP)
 ** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * NOTIMPLEMENTED: UI_FS_COPYFILE
-* SPEARMINT: UI_R_ADDPOLYSTOSCENE (also in RTCWMP)
-* UI_R_ADDCORONATOSCENE (also in RTCWMP)
+* SPEARMINT: UI_R_ADDPOLYSTOSCENE (also in RTCW SP/MP)
+* UI_R_ADDCORONATOSCENE (also in RTCW SP/MP)
 * SPEARMINT: UI_R_DRAW2DPOLYS
-* UI_S_FADESTREAMINGSOUND
-* UI_S_FADEALLSOUNDS
+* UI_S_FADESTREAMINGSOUND (also in RTCW SP)
+* UI_S_FADEALLSOUNDS (also in RTCW SP)
 * NOTSPEARMINT: UI_KEY_BINDINGTOKEYS (const char *binding, int *key1, int *key2);
 ** ZTM: This isn't needed in Spearmint, the modified Key_GetKey allows doing this, plus allows more than two keys. So can easily do without this now.
 ** ZTM: NOTE: WolfET creates hashes of all binds to it's faster to find them.
-* NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERCOUNT (also in RTCWMP)
-* NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERADDRESSSTRING (also in RTCWMP)
-* NOTIMPLEMENTED:UI_LAN_GETGLOBALSERVERCOUNT (also in RTCWMP)
-* NOTIMPLEMENTED:UI_LAN_GETGLOBALSERVERADDRESSSTRING (also in RTCWMP)
+* NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERCOUNT (also in RTCW SP/MP)
+* NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERADDRESSSTRING (also in RTCWSP/MP)
+* NOTIMPLEMENTED:UI_LAN_GETGLOBALSERVERCOUNT (also in RTCWSP/MP)
+* NOTIMPLEMENTED:UI_LAN_GETGLOBALSERVERADDRESSSTRING (also in RTCWSP/MP)
 * SPEARMINT: UI_PC_REMOVE_ALL_GLOBAL_DEFINES
 * SPEARMINT: UI_PC_UNREAD_TOKEN
 
 * SPEARMINT: UI_LAN_SERVERISINFAVORITELIST
-* NOTSPEARMINT: UI_CL_GETLIMBOSTRING (also in RTCWMP)
+* NOTSPEARMINT: UI_CL_GETLIMBOSTRING (also in RTCW SP/MP)
 ** ZTM: see RTCWMP note. Also UI_CL_GETLIMBOSTRING is unused and useless in ET, lacks CG_LIMBOSTRING. Nothing is ever added to be got.
-* UI_CHECKAUTOUPDATE (also in RTCWMP)
-* UI_GET_AUTOUPDATE (also in RTCWMP)
-* UI_CL_TRANSLATE_STRING (also in RTCWMP)
-* UI_OPENURL (also in RTCWMP)
+* UI_CHECKAUTOUPDATE (also in RTCW MP)
+* UI_GET_AUTOUPDATE (also in RTCW MP)
+* UI_CL_TRANSLATE_STRING (also in RTCW MP)
+* UI_OPENURL (also in RTCW MP)
 
-* NOTSPEARMINT: UI_SET_PBCLSTATUS (also in RTCWMP)
-* NOTSPEARMINT: UI_SET_PBSVSTATUS (also in RTCWMP)
+* NOTSPEARMINT: UI_SET_PBCLSTATUS (also in RTCW MP)
+* NOTSPEARMINT: UI_SET_PBSVSTATUS (also in RTCW MP)
 
 * UI_GETHUNKDATA
 
 
 ===New client to UI calls===
-* UI_CHECKEXECKEY (also in RTCWMP)
-** ZTM: See note for RTCWMP.
+* UI_CHECKEXECKEY (also in RTCW MP)
+** ZTM: See note for RTCW MP.
 * SPEARMINT: UI_WANTSBINDKEYS
 
 
 ===New cgame to client calls===
-* SPEARMINT: CG_FS_WRITE (returns bytes written) (also in RTCWMP)
+* SPEARMINT: CG_FS_WRITE (returns bytes written, also done in RTCW SP/MP)
 * SPEARMINT: CG_CVAR_LATCHEDVARIABLESTRINGBUFFER
 * SPEARMINT: CG_FS_GETFILELIST
 * SPEARMINT: CG_FS_DELETEFILE
 ** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * CG_R_PROJECTDECAL,          // ydnar: projects a decal onto brush models
 * CG_R_CLEARDECALS,           // ydnar: clears world/entity decals
-* CG_S_STARTSOUNDEX (also in RTCWMP)
+* CG_S_STARTSOUNDEX (also in RTCW SP/MP)
 * CG_S_CLEARSOUNDS
-* CG_S_GETVOICEAMPLITUDE (also in RTCWMP)
-* CG_S_FADESTREAMINGSOUND (also in RTCWMP UI)
-* CG_S_FADEALLSOUNDS (also in RTCWMP UI)
-* CG_S_STARTSTREAMINGSOUND (also in RTCWMP)
+* CG_S_GETVOICEAMPLITUDE (also in RTCW SP/MP)
+* CG_S_FADESTREAMINGSOUND (also in RTCW SP)
+* CG_S_FADEALLSOUNDS (also in RTCW SP)
+* CG_S_STARTSTREAMINGSOUND (also in RTCW SP/MP)
 * SPEARMINT(renamed): CG_S_GETSOUNDLENGTH (also in Tremulous as CG_S_SOUNDDURATION)
 ** ZTM: Added Tremulous' CG_S_SOUNDDURATION which does the same thing.
 * CG_S_GETCURRENTSOUNDTIME
 
-* CG_R_GETSKINMODEL (also in RTCWMP)
-* CG_R_GETMODELSHADER (also in RTCWMP)
+* NOTSPEARMINT: CG_R_GETSKINMODEL (also in RTCW SP/MP)
+** ZTM: see note for RTCW MP.
+* CG_R_GETMODELSHADER (also in RTCW SP/MP)
 * SPEARMINT: CG_R_ADDPOLYBUFFERTOSCENE
 
-* CG_R_ADDCORONATOSCENE (also in RTCWMP)
+* CG_R_ADDCORONATOSCENE (also in RTCW SP/MP)
 
-* NOTSPEARMINT: CG_R_SETFOG (also in RTCWMP)
+* NOTSPEARMINT: CG_R_SETFOG (also in RTCW SP/MP)
 * NOTSPEARMINT: CG_R_SETGLOBALFOG
 ** ZTM: These are not needed in Spearmint, fog is set in refdef_t with get syscalls for global and water fog values.
 
 * CG_R_SAVEVIEWPARMS
 * CG_R_RESTOREVIEWPARMS
 
-* SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT (also in RTCWMP)
+* SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT (also in RTCW SP/MP)
 
-* NOTSPEARMINT: CG_SETCLIENTLERPORIGIN (also in RTCWMP)
+* NOTSPEARMINT: CG_SETCLIENTLERPORIGIN (also in RTCW MP)
 ** ZTM: See note for RTCWMP.
 * SPEARMINT: CG_KEY_GETOVERSTRIKEMODE
 * SPEARMINT: CG_KEY_SETOVERSTRIKEMODE
@@ -398,32 +399,32 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * SPEARMINT: CG_PC_UNREAD_TOKEN
 
 * removed: CG_S_STOPLOOPINGSOUND
-* CG_S_STOPSTREAMINGSOUND
+* CG_S_STOPSTREAMINGSOUND (also in RTCW SP)
 * removed: CG_R_ADDADDITIVELIGHTTOSCENE
 
-* CG_LOADCAMERA (also in RTCWMP)
-* CG_STARTCAMERA (also in RTCWMP)
-* CG_STOPCAMERA
-* CG_GETCAMERAINFO (also in RTCWMP)
+* CG_LOADCAMERA (also in RTCW SP/MP)
+* CG_STARTCAMERA (also in RTCW SP/MP)
+* CG_STOPCAMERA (also in RTCW SP)
+* CG_GETCAMERAINFO (also in RTCW SP/MP)
 
-* NOTSPEARMINT: CG_INGAME_POPUP (also in RTCWMP)
+* NOTSPEARMINT: CG_INGAME_POPUP (also in RTCW SP/MP)
 ** ZTM: Can replace with a ui console command.
-* NOTIMPLEMENTED: CG_INGAME_CLOSEPOPUP (also in RTCWMP)
+* NOTIMPLEMENTED: CG_INGAME_CLOSEPOPUP (also in RTCW SP/MP)
 ** ZTM: Just returns 0.
 
-* SPEARMINT: CG_R_DRAWROTATEDPIC (also in RTCWMP)
+* SPEARMINT: CG_R_DRAWROTATEDPIC (also in RTCW MP)
 * SPEARMINT: CG_R_DRAW2DPOLYS
 
-* SPEARMINT: CG_KEY_GETBINDINGBUF (also in RTCWMP)
-* SPEARMINT: CG_KEY_SETBINDING (also in RTCWMP)
-* SPEARMINT: CG_KEY_KEYNUMTOSTRINGBUF (also in RTCWMP)
-* SPEARMINT: CG_KEY_BINDINGTOKEYS
+* SPEARMINT: CG_KEY_GETBINDINGBUF (also in RTCW MP)
+* SPEARMINT: CG_KEY_SETBINDING (also in RTCW MP)
+* SPEARMINT: CG_KEY_KEYNUMTOSTRINGBUF (also in RTCW MP)
+* NOTSPEARMINT: CG_KEY_BINDINGTOKEYS
+** ZTM: see note for ET UI_KEY_BINDINGTOKEYS.
 
-* CG_TRANSLATE_STRING (also in RTCWMP)
+* CG_TRANSLATE_STRING (also in RTCW MP)
 * CG_GETHUNKDATA
 * CG_PUMPEVENTLOOP
 
-// zinx
 * CG_SENDMESSAGE
 * CG_MESSAGESTATUS
 * CG_R_LOADDYNAMICSHADER
@@ -433,24 +434,25 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 
 ===New client to cgame calls===
-* NOTSPEARMINT: CG_GET_TAG (also in RTCWMP)
-** ZTM: See comment in RTCW-MP section
+* NOTSPEARMINT: CG_GET_TAG (also in RTCW SP/MP)
+** ZTM: See comment in RTCW MP section
 * CG_CHECKEXECKEY
+** ZTM: See note for RTCW MP's UI_CHECKEXECKEY.
 * SPEARMINT: CG_WANTSBINDKEYS
 * CG_MESSAGERECEIVED
 ** ZTM: Just returns -1.
 
 
 ===New game to server calls===
-* SPEARMINT: G_FS_WRITE (returns bytes written) (also in RTCWMP)
+* SPEARMINT: G_FS_WRITE (returns bytes written, also done in RTCW SP/MP)
 * SPEARMINT: G_CVAR_LATCHEDVARIABLESTRINGBUFFER
-* SPEARMINT: G_FS_RENAME (also in RTCWMP)
-* G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCW-SP)
+* SPEARMINT: G_FS_RENAME (also in RTCW SP/MP)
+* G_BOT_ALLOCATE_CLIENT (modified argument list like in RTCW SP)
 
 * NOTSPEARMINT: G_REGISTERTAG, // Gordon: load a serverside tag
 ** ZTM: Only useful for games/mods that already use this. Spearmint allows game VM to use trap_R_RegisterModel and trap_R_LerpTag, so no special .tag files are needed (and have to be updated/maintained) and uses less memory when running listen server.
 ** Game will need to handle endianness correctly when reading the binary files, but it's doable.
-* NOTSPEARMINT: G_GETTAG (modified from RTCWMP)
+* NOTSPEARMINT: G_GETTAG (modified from RTCW SP/MP)
 ** ZTM: Dual purpose system call. WolfET adds support getting from registered tag files and kept rtcw style get tag from client model using cgame.
 
 * NOTSPEARMINT: G_REGISTERSOUND,    // xkan, 10/28/2002 - register the sound
@@ -464,17 +466,17 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * NOTIMPLEMENTED: BOTLIB_AAS_IN_FIELD_OF_VISION,      //FIXME: remove
 * NOTIMPLEMENTED: BOTLIB_AAS_VISIBLE_CLIENTS,         //FIXME: remove
 
-* BOTLIB_AAS_SETCURRENTWORLD (also in RTCWMP)
+* BOTLIB_AAS_SETCURRENTWORLD (also in RTCW SP/MP)
 
-* SPEAPRMINT: BOTLIB_AAS_BBOX_AREAS (present in Q3 but not RTCWMP strangely)
+* SPEAPRMINT: BOTLIB_AAS_BBOX_AREAS (present in Q3 but not RTCW SP/MP strangely)
 * BOTLIB_AAS_AREA_CENTER
 * BOTLIB_AAS_AREA_WAYPOINT
 
 * SPEARMINT: BOTLIB_AAS_AREA_LADDER
 
-* BOTLIB_AAS_RT_SHOWROUTE (also in RTCWMP)
+* BOTLIB_AAS_RT_SHOWROUTE (also in RTCW SP/MP)
 ** ZTM: see RTCWMP note.
-* BOTLIB_AAS_NEARESTHIDEAREA (hmm, mostly looks like renamed/improved BOTLIB_AAS_RT_GETHIDEPOS from RTCWMP)
+* BOTLIB_AAS_NEARESTHIDEAREA (hmm, mostly looks like renamed/improved BOTLIB_AAS_RT_GETHIDEPOS from RTCW SP/MP)
 ** ZTM: see RTCWMP note for BOTLIB_AAS_RT_GETHIDEPOS.
 * BOTLIB_AAS_LISTAREASINRANGE (hmm, sort of looks like another edit of AAS_NearestHideArea?)
 * BOTLIB_AAS_AVOIDDANGERAREA (...and another edit of AAS_NearestHideArea?)
@@ -482,22 +484,22 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 ** ZTM: not used in game, not sure what that means considering bot code wasn't enabled at release anyway.
 * SPEARMINT(modified): BOTLIB_AAS_ALTROUTEGOALS
 ** ZTM: Calls same function as Q3's BOTLIB_AAS_ALTERNATIVE_ROUTE_GOAL, but takes less args. Q3's has better API imo.
-* NOTSPEARMINT: BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCWMP)
+* NOTSPEARMINT: BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCW SP/MP)
 ** ZTM: see RTCWMP note.
 * BOTLIB_AAS_RECORDTEAMDEATHAREA
 ** ZTM: has a return before it does anything and usage is disabled in game, saying "disabling for now, seems to cause routing loops".
 
-* SPEARMINT(not-a-trap): BOTLIB_EA_USE_ITEM (also in RTCWMP)
-* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_ITEM (also in RTCWMP)
-* SPEARMINT(not-a-trap): BOTLIB_EA_USE_INV (also in RTCWMP)
-* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_INV (also in RTCWMP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_USE_ITEM (also in RTCW SP/MP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_ITEM (also in RTCW SP/MP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_USE_INV (also in RTCW SP/MP)
+* SPEARMINT(not-a-trap): BOTLIB_EA_DROP_INV (also in RTCW SP/MP)
 
 * removed: BOTLIB_EA_ACTION
 
-* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_RELOAD (also in RTCWMP)
+* SPEARMINT(does-not-need-a-trap): BOTLIB_EA_RELOAD (also in RTCW SP/MP)
 * SPEARMINT(not-a-trap): BOTLIB_EA_WALK
 * SPEARMINT(does-not-need-a-trap): BOTLIB_EA_PRONE
-* SPEARMINT(does-not-need-a-trap): BOTLIB_AI_INIT_AVOID_REACH (also in RTCWMP)
+* SPEARMINT(does-not-need-a-trap): BOTLIB_AI_INIT_AVOID_REACH (also in RTCW SP/MP)
 
 * SPREAMINT: BOTLIB_PC_UNREAD_TOKEN
 
