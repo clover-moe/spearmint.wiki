@@ -202,8 +202,8 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * CG_S_STARTSTREAMINGSOUND
 * NOTSPEARMINT: CG_R_GETSKINMODEL      // client allowed to view what the .skin loaded so they can set their model appropriately
 ** ZTM: Parse the skin in cgame to get info instead. New games should use a separate file, so they can add more settings.
-* CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
-** ZTM: Neat, I've wanted this. :X
+* SPEARMINT: CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
+** ZTM: Neat, I've wanted this. Well, this is much more limited than I wanted.. so I also added surfaceNum from trace_t, for use with trap_R_GetSurfaceShader.
 
 * CG_R_ADDCORONATOSCENE
 
@@ -377,7 +377,8 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 * NOTSPEARMINT: CG_R_GETSKINMODEL (also in RTCW SP/MP)
 ** ZTM: see note for RTCW MP.
-* CG_R_GETMODELSHADER (also in RTCW SP/MP)
+* SPEARMINT: CG_R_GETMODELSHADER (also in RTCW SP/MP)
+** ZTM: see note for RTCW MP.
 * SPEARMINT: CG_R_ADDPOLYBUFFERTOSCENE
 
 * CG_R_ADDCORONATOSCENE (also in RTCW SP/MP)
@@ -578,7 +579,8 @@ New server flags (Note: removed SVF_CLIENTMASK, replaced with int broadcastClien
 
 ====New UI to client calls====
 
-* UI_R_SHADERNAMEFROMINDEX,
+* SPEARMINT(modified): UI_R_SHADERNAMEFROMINDEX,
+** ZTM: added a system call (trap_R_GetShaderName) that has different API, both get shader name for handle.
 
 * UI_R_FONT_STRLENPIXELS,
 * UI_R_FONT_STRLENCHARS,
