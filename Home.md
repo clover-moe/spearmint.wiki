@@ -45,6 +45,17 @@ Spearmint is licensed under a modified version of the GNU GPLv3 (or at your opti
 ## Links
   * [New ioq3 fork, ioq3ztm](http://ztm.x10host.com/2011/08/23/new-ioq3-fork-ioq3ztm/) - ZTurtleMan's blog post announcing/describing ioq3ztm (now named Spearmint).
 
+## Credits
+* id Software
+* Gray Matter Interactive (for RTCW code)
+* Nerve Software (for RTCW code)
+* Splash Damage (for Enemy Territory code)
+* Dark Legion Development (for Tremulous code)
+* ioquake3 contributors (for tons of quake 3 fixes and features)
+* Rudolf Polzer (for code from NetRadiant's q3map2)
+* Open Arena developers (for "!gametype" entity key and "sv_dorestart" cvar)
+* Tobias Kuehnhammer (feedback / bug reports)
+
 ## Engine Feature Support
 Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 --- | --- | --- | --- | ---
