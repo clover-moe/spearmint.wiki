@@ -51,10 +51,12 @@ Spearmint is licensed under a modified version of the GNU GPLv3 (or at your opti
 * Nerve Software (for RTCW code)
 * Splash Damage (for Enemy Territory code)
 * Dark Legion Development (for Tremulous code)
+* Padworld Entertainment (for World of Padman code)
 * ioquake3 contributors (for tons of quake 3 fixes and features)
 * Rudolf Polzer (for code from NetRadiant's q3map2)
 * Open Arena developers (for "!gametype" entity key and "sv_dorestart" cvar)
 * Tobias Kuehnhammer (feedback / bug reports)
+* Zack Middleton (spearmint developer)
 
 ## Engine Feature Support
 Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
