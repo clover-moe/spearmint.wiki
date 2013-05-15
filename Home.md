@@ -53,6 +53,7 @@ Spearmint is licensed under a modified version of the GNU GPLv3 (or at your opti
 * Dark Legion Development (for Tremulous code)
 * Padworld Entertainment (for World of Padman code)
 * ioquake3 contributors (for tons of quake 3 fixes and features)
+* Thilo Schulz (for Elite Force MP engine code)
 * Rudolf Polzer (for code from NetRadiant's q3map2)
 * Open Arena developers (for "!gametype" entity key and "sv_dorestart" cvar)
 * Tobias Kuehnhammer (feedback / bug reports)
