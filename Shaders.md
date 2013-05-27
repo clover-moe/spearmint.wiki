@@ -6,6 +6,12 @@ New shader features not found in Quake III Arena 1.32b or ioquake3.
 
 General Keywords are outside shader stages.
 
+### noFog (Origin: RTCW)
+
+Don't apply fog effect to shader.
+
+Usage: `noFog`
+
 ### fogParms (Origin: Q3A)
 
 Fog volume using exponential fog.
