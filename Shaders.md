@@ -12,6 +12,8 @@ Set sun shader and (new in Spearmint) optionally set sun shader scale.
 
 Usage: `sunShader <shader name> [scale]`
 
+Placement of the sun is determined by q3map_sun shader setting. `q3map_sun <red> <green> <blue> <intensity> <degrees> <elevation>`
+
 Scale must be more than zero. There is no upper limit. If no scale is specified, defaults to RTCW / ET scale &mdash; 1.0.
 
 game | scale
