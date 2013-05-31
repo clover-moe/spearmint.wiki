@@ -14,7 +14,7 @@ Usage: `sunShader <shader name> [scale]`
 
 Placement of the sun is determined by q3map_sun shader setting. `q3map_sun <red> <green> <blue> <intensity> <degrees> <elevation>`
 
-Scale must be more than zero. There is no upper limit. If no scale is specified, defaults to RTCW / ET scale &mdash; 1.0.
+Scale must be more than zero. There is no upper limit. If no scale is specified, defaults to RTCW / ET scale &mdash; 1.0. You can test different scales using the r_forceSunScale console variable, it overrides sunShader scale when it is more than zero.
 
 game | scale
 --- | ---
