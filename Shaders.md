@@ -6,6 +6,20 @@ New shader features not found in Quake III Arena 1.32b or ioquake3.
 
 General Keywords are outside shader stages.
 
+### sunShader (Origin: RTCW)
+
+Set sun shader and (new in Spearmint) optionally set sun shader scale.
+
+Usage: `sunShader <shader name> [scale]`
+
+Scale must be more than zero. There is no upper limit. If no scale is specified, defaults to RTCW / ET scale &mdash; 1.0.
+
+game | scale
+--- | ---
+Q3 (sun drawing disabled) | 2.0
+RTCW / ET | 1.0
+[Reaction](http://www.rq3.com) / [ioquake3](http://www.ioquake3.org) | 0.5
+
 ### noFog (Origin: RTCW)
 
 Don't apply fog effect to shader.
