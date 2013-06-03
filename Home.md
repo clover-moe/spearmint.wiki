@@ -10,7 +10,7 @@ Released
 Yet to be released
 * [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
 * [Mecwerks](https://github.com/mecwerks/mecwerks)
-* [ChateauKafka](https://github.com/exidl/ChateauKafka)
+* [ChateauKafkaQ3](https://github.com/exidl/ChateauKafkaQ3)
 * [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
 
 ## Major Features
