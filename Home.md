@@ -33,6 +33,13 @@ Yet to be released
 - [[New Sounds]] -- Information about sounds new games might want to add.
 - <http://www.mecwerks.com/tutorials> -- Various programming tutorials for Spearmint by mecenefeaa.
 
+## Current Focus
+Written June 2013
+  * Support loading/rendering maps for RTCW (MP), ET
+  * Support engine features (VM system calls) required for RTCW (MP), ET
+  * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run as a Spearmint mod.
+    * Turtle Arena mostly has renderer and random stuff left iirc
+
 ## Future Plans
   * Support for using a single IQM skeleton animated model for playable characters.
   * Ogg Theora video playback support, possibly using [TheoraPlay](http://www.icculus.org/theoraplay).
@@ -67,9 +74,10 @@ Quake III Arena       | yes | none | Complete | In Spearmint code repo
 Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Need system traps for getting news (ui) and sending game stats to master server (game) | Not started
-Turtle Arena / Extraordinary Beat X | no  | unsure | Working on it | Native
-Return to Castle Wolfenstien (MP) | no | renderer, cgame, ui (maybe others) | Working on it, might take a few more months | Not started
-Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Working on it, might take a few more months | Not started
+Turtle Arena / Extraordinary Beat X | no  | unsure | Working on it, hopefully done before end of 2013 | Native
+Return to Castle Wolfenstien (SP) | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
+Return to Castle Wolfenstien (MP) | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
+Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
 World of Padman       | no | need to fully review the client/server code | Added new WoP vm API calls, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
 Elite Force (MP)      | no  | renderer (maybe others) | Added new shader waveforms, noise and random. Probably not going to be fully compatible, because mod code SDK license forbids using with different game or whatever | no
