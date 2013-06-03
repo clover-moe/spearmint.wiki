@@ -25,6 +25,18 @@ You should have each dummy only point at one entity (however, it's okay to have 
 ## misc_vis_dummy_multiple (Origin: WolfET)
 Point target_speaker entities to this. See target_speaker for more info.
 
+## misc_gamemodel (Origin: RTCW)
+Model placed in the game at runtime (rather than in the bsp).
+
+```
+"origin"		origin of the model
+"model"			arbitrary .md3 file to display
+"modelscale"		scale multiplier (defaults to 1x, and scales uniformly)
+"modelscale_vec"	scale multiplier (defaults to 1 1 1, scales each axis as requested), overrides "modelscale"
+"angle"			set yaw angle
+"angles"		set pitch, yaw, and roll, overrides "angle"
+```
+
 # New Entity Settings
 ## target_speaker
 ### spawnflags & 16 (Origin: WolfET)
