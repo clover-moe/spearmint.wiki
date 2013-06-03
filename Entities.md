@@ -37,6 +37,8 @@ Model placed in the game at runtime (rather than in the bsp).
 "angles"		set pitch, yaw, and roll, overrides "angle"
 ```
 
+Note: Currently it is just loaded by cgame, like static misc_gamemodels in ET.
+
 # New Entity Settings
 ## target_speaker
 ### spawnflags & 16 (Origin: WolfET)
