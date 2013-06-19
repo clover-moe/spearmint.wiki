@@ -38,7 +38,7 @@ Written June 2013
   * Support loading/rendering maps for RTCW (MP), ET
   * Support engine features (VM system calls) required for RTCW (MP), ET
   * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run as a Spearmint mod.
-    * Turtle Arena mostly has renderer and random stuff left iirc
+    * Turtle Arena mostly has renderer, client TrueType Font support, and random stuff left iirc
 
 ## Future Plans
   * Support for using a single IQM skeleton animated model for playable characters.
