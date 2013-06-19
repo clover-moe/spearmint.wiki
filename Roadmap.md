@@ -13,20 +13,19 @@ May switch to SDL 2.0 if it is released before Spearmint 1.0.
 - Done: Improve mod API handling.
 - Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
 - Done: Add API version to game and cgame.
-- Done: Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run pervious minor versions.
+- Done: Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run previous minor versions.
 - Done: Move game-specific cvars out of client into cgame/ui.
 - Done: Make playerState_t and entityState_t modable, included networking code in code/qcommon/msg.c
 - Add support for (most if not all) features added in Tremulous and Turtle Arena.
 
 ## Improve Handling Multiple Separate Games
 
-Currently ioq3-games have to rebuild the engine just to change these.
+Allow changing window icon/title and proper networking with varying com_basegame.
 
 - Done: Add support for games to set window title. (Mod description is used.)
 - Add support for games to set window icon.
   - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons.
-- Add support for games to set com_gamename ?
-- Need a way to tell what game (and mod) a mods is based on, so com_basegame and fs_basegame can be set correctly when a mod is loaded. And so it's possible to list mods only for a specific game?
+- Need a way to tell what game (and optionally mod) a mods is based on, so com_basegame and fs_basegame can be set correctly when a mod is loaded.
 
 ## Extend Base Game (Q3A)
 
@@ -35,13 +34,11 @@ As all games have to be ported to Spearmint, it's diffidently worth improving th
 - Done: Use clip region feature added from Tremulous.
 - Done: Added "addbot random" to add a random bot. Also added to bot select in UI.
 - Done: Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
+- Make more entity sounds configurable, based on code in Turtle Arena.
 
 Possibly:
-- Add func_breakable for destroyable brushes. (There are various different games which add this, all different of course...)
-- Breakable objects, misc_gamemodel? Based on code from WolfET.
 - Ladder support (though, quake3 players lack animations for climbing ladders).
-
-I'll probably add more sound entity keys from EntityPlus and Turtle Arena.
+- Fix func_train to be able to play sounds.
 
 ## Input
 
@@ -51,7 +48,7 @@ I'll probably add more sound entity keys from EntityPlus and Turtle Arena.
 
 - Add support multiple listeners, mainly for splitscreen.
   - SDL sound code supports this, but OpenAL sound code does not.
-- Add support for sound shaders similar to Doom 3.
+- Add support for sound shaders similar to Doom 3 to cgame/ui vm.
 - Done: Add support for playing Ogg Opus sounds.
 - Use Opus, instead of Speex, for VOIP.
 
@@ -79,7 +76,7 @@ I'll probably add more sound entity keys from EntityPlus and Turtle Arena.
 
 - Document how to create a 'game' and 'mod' running on unmodified Spearmint.
 - Document new/changed mod API functions (might try to document them all).
-- Document new entity types and new entity keys.
-- Document new shader stuff, like the new waveform types noise and random.
-- Document sound shader system.
+- Exists: Document new entity types and new entity keys.
+- Exists: Document new shader stuff, like the new waveform types noise and random.
+- Document (yet-to-be-made) sound shader system.
 - Create credits list.
