@@ -157,8 +157,6 @@ distancecull is used for foliage.
 
 Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
-NOTE: Foliage is currently not supported by OpenGL2 renderer.
-
 
 ## Per-Stage Keywords
 
