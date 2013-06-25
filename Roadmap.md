@@ -1,12 +1,21 @@
 # Spearmint 1.0 Roadmap
 
-Spearmint 1.0 is intended to support Quake 3 (including OpenArena and ioquake3-compatible derivative games), Tremulous, World of Padman, and Turtle Arena engine features. Games/mods will have to be ported to Spearmint to be playable. Some features will be implemented differently in Spearmint than the games previously mentioned.
+Roadmap subject to change. Spearmint 1.0 ETA Jan 2014. (It was June 2013, but was pushed back to add RTCW-MP and ET features.)
 
-Spearmint 1.0 may only have partial support for RTCW and WolfET engine features, support for them will be considered as development continues.
+The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make Spearmint as complete/flexible as I reasonably can make it.
 
-Roadmap subject to change. Spearmint 1.0 ETA June 2013.
+## Support More Engine Features (Mod API Functions, shaders, ...)
+Spearmint 1.0 may only have partial support for features from some of the listed game engine. The plan would be to add missing things later without breaking mod compatibility with 1.0.
 
-May switch to SDL 2.0 if it is released before Spearmint 1.0.
+- Done (full): Quake 3, Team Arena
+- Almost done: Tremulous
+- Partial: RTCW-MP
+- Partial: WolfET
+- Partial: Turtle Arena
+
+I need to review these more to find all the changes...
+- Partial: World of Padman
+- Smokin' Guns
 
 ## Improve Mod Support
 
@@ -15,8 +24,8 @@ May switch to SDL 2.0 if it is released before Spearmint 1.0.
 - Done: Add API version to game and cgame.
 - Done: Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run previous minor versions.
 - Done: Move game-specific cvars out of client into cgame/ui.
-- Done: Make playerState_t and entityState_t modable, included networking code in code/qcommon/msg.c
-- Add support for (most if not all) features added in Tremulous and Turtle Arena.
+- Done: Make playerState_t and entityState_t modable
+- Merge cgame and ui VMs
 
 ## Improve Handling Multiple Separate Games
 
@@ -48,7 +57,7 @@ Possibly:
 
 - Add support multiple listeners, mainly for splitscreen.
   - SDL sound code supports this, but OpenAL sound code does not.
-- Add support for sound shaders similar to Doom 3 to cgame/ui vm.
+- Possibly: Add support for sound shaders similar to Doom 3 to cgame/ui vm.
 - Done: Add support for playing Ogg Opus sounds.
 - Use Opus, instead of Speex, for VOIP.
 
@@ -79,4 +88,4 @@ Possibly:
 - Exists: Document new entity types and new entity keys.
 - Exists: Document new shader stuff, like the new waveform types noise and random.
 - Document (yet-to-be-made) sound shader system.
-- Create credits list.
+- Exists: Create credits list.
