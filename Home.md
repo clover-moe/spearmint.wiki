@@ -37,15 +37,11 @@ Yet to be released
 Written June 2013
   * Support loading/rendering maps for RTCW (MP), ET
   * Support engine features (VM system calls) required for RTCW (MP), ET
-  * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run as a Spearmint mod.
+  * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
     * Turtle Arena mostly has renderer, client TrueType Font support, and random stuff left iirc
 
 ## Future Plans
-  * Support for using a single IQM skeleton animated model for playable characters.
-  * Ogg Theora video playback support, possibly using [TheoraPlay](http://www.icculus.org/theoraplay).
-  * Merge many bug fixes and features from Turtle Arena, Tremulous, Wolfenstein: Enemy Territory, and other id Tech 3 games.
-
-See [[Roadmap]] for more.
+See [[Roadmap]] and issues list.
 
 ## License
 Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
