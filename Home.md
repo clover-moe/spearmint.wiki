@@ -46,9 +46,6 @@ See [[Roadmap]] and issues list.
 ## License
 Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
 
-## Links
-  * [New ioq3 fork, ioq3ztm](http://ztm.x10host.com/2011/08/23/new-ioq3-fork-ioq3ztm/) - ZTurtleMan's blog post announcing/describing ioq3ztm (now named Spearmint).
-
 ## Credits
 * id Software
 * Gray Matter Interactive (for RTCW code)
