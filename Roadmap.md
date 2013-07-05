@@ -29,12 +29,12 @@ I need to review these more to find all the changes...
 
 ## Improve Handling Multiple Separate Games
 
-Allow changing window icon/title and proper networking with varying com_basegame.
+Allow changing window icon/title and proper networking with varying BASEGAME.
 
-- Done: Add support for games to set window title. (Mod description is used.)
+- Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
 - Add support for games to set window icon.
-  - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons.
-- Need a way to tell what game (and optionally mod) a mods is based on, so com_basegame and fs_basegame can be set correctly when a mod is loaded.
+  - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons?
+- Done: Get base game(s) from [gameconfig.txt](https://github.com/zturtleman/spearmint/wiki/Gameconfig.txt) in fs_game directory.
 
 ## Extend Base Game (Q3A)
 
