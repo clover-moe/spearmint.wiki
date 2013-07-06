@@ -33,7 +33,6 @@ Allow changing window icon/title and proper networking with varying BASEGAME.
 
 - Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
 - Add support for games to set window icon.
-  - Note: SDL 1.2.x only supports 32x32, but SDL 2.0 adds support for larger icons?
 - Done: Get base game(s) from [gameconfig.txt](https://github.com/zturtleman/spearmint/wiki/Gameconfig.txt) in fs_game directory.
 
 ## Extend Base Game (Q3A)
