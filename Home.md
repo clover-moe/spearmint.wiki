@@ -27,7 +27,7 @@ Yet to be released
 * [[gameconfig.txt]]
 * [[PAKSUMS]]
 * [[Game API]]
-* [[CGame API]] (used by UI VM too)
+* [[CGame/UI API|CGame API]]
 * [[Entities]]
 * [[Shaders]]
 * [[Skins]]
