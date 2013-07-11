@@ -15,14 +15,14 @@ Yet to be released
 * [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
 
 ## Features
-- Four player splitscreen, offline and in network games
-- Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, and World of Padman
-- Additional [[shader|Shaders]] settings
-- Capsule collision support, enabled for players by default
-- Moved a lot of the bot AI from server to Game VM, gives games/mods more control
-- Modified pure pk3 system, see [[PAKSUMS]]
-- Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster UI code)
-- Ogg Opus, Ogg Vorbis, FreeType support enabled by default, source and headers included in local source tree for easy compiling
+- Four player splitscreen, offline and in network games.
+- Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, and World of Padman.
+- Additional [[shader|Shaders]] settings.
+- Capsule collision support, enabled in VMs for players by default.
+- Moved a lot of the bot AI from server to Game VM, gives games/mods more control.
+- Modified pure pk3 system. Client no longer sends checksums to server (cannot trust client), also see [[PAKSUMS]].
+- Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster UI code).
+- Ogg Opus, Ogg Vorbis, FreeType support enabled by default, source and headers included in local source tree for easy compiling.
 
 ## Documentation
 * [[gameconfig.txt]]
