@@ -1,18 +1,6 @@
-**Spearmint** is a fork of ioquake3 with fixes and features that don't fit in ioquake3 for one reason or another. It was created to be a better (or alternative) base engine for developing new standalone id Tech 3 games. Spearmint is not compatible with Quake III Arena mods (the QVM/DLL files) or demos. Spearmint can be used with the Quake III Arena data files (and optionally Quake III: Team Arena data files) or compatible replacement data.
+**Spearmint** is a fork of ioquake3 with fixes and features that don't fit in ioquake3 for one reason or another. It was created to be a base engine for developing new standalone id Tech 3 games. Spearmint is not compatible with Quake III Arena mods (the QVM/DLL files) or demos. Spearmint can be used with the Quake III Arena (and optionally its expansion Quake III: Team Arena) or compatible replacement data.
 
-Spearmint is currently rapidly changing / breaking mod API and network compatibility. Eventually the mod API and networking protocol will be stable (at least, that's the plan).
-
-Spearmint is used by;
-
-Released
-* [Turtle Arena](https://github.com/Turtle-Arena) (game that started Spearmint development)
-
-Yet to be released
-* [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
-* [Mecwerks](https://github.com/mecwerks/mecwerks)
-* [Wintermint](https://github.com/mecwerks/watermint) (same developers as Mecwerks)
-* [ChateauKafkaQ3](https://github.com/exidl/ChateauKafkaQ3)
-* [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
+Spearmint is still changing the VM APIs and network compatibility. Eventually they will be finalized.
 
 ## Features
 - Four player splitscreen, offline and in network games.
@@ -24,7 +12,18 @@ Yet to be released
 - Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster UI code).
 - Ogg Opus, Ogg Vorbis, FreeType support enabled by default, source and headers included in local source tree for easy compiling.
 
+See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
+
+## Current Focus
+Written July 2013
+  * Improve/finish supporting multiple games on a single id Tech 3 engine. (window icon, title, setting basegame, ...)
+  * (lost of focus lately) Support loading/rendering maps for RTCW (MP), ET
+  * (lost of focus lately) Support engine features (VM system calls) required for RTCW (MP), ET
+  * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
+    * Turtle Arena mostly has renderer, client TrueType Font support, and random stuff left iirc
+
 ## Documentation
+### Features
 * [[gameconfig.txt]]
 * [[PAKSUMS]]
 * [[Game API]]
@@ -33,25 +32,17 @@ Yet to be released
 * [[Shaders]]
 * [[Skins]]
 
-## Tutorials
+### Tutorials
 - [[New Game]] -- Information about changing the engine game, data paths, etc.
 - [[New Sounds]] -- Information about sounds new games might want to add.
 - <http://www.mecwerks.com/tutorials> -- Various programming tutorials for Spearmint by mecenefeaa.
-
-## Current Focus
-Written June 2013
-  * Support loading/rendering maps for RTCW (MP), ET
-  * Support engine features (VM system calls) required for RTCW (MP), ET
-  * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
-    * Turtle Arena mostly has renderer, client TrueType Font support, and random stuff left iirc
-
-## Future Plans
-See [[Roadmap]] and issues list.
 
 ## License
 Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
 
 ## Credits
+Built on the shoulders of giants.
+
 * id Software
 * Gray Matter Interactive (for RTCW code)
 * Nerve Software (for RTCW code)
@@ -87,3 +78,15 @@ Spearmint is not compatible with QVMs/DLLs for existing games. Many source code 
 If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not effect general usage (for example Tremulous' UI system call trap_GetNews).
 
 "All Needed Features" and "Lacking Areas" apply to mods for each game as well.
+
+## Spearmint is used by
+
+Released
+* [Turtle Arena](https://github.com/Turtle-Arena) (game that started Spearmint development)
+
+Yet to be released
+* [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
+* [Mecwerks](https://github.com/mecwerks/mecwerks)
+* [Wintermint](https://github.com/mecwerks/watermint) (same developers as Mecwerks)
+* [ChateauKafkaQ3](https://github.com/exidl/ChateauKafkaQ3)
+* [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
