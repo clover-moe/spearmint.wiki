@@ -23,7 +23,7 @@ Yet to be released
 - Ogg Opus and Ogg Vorbis support enabled by default, source and headers included in local source tree for easy compiling
 - FreeType support enabled by default, source and headers included in local source tree for easy compiling
 
-## New Features
+## Documentation
 * [[gameconfig.txt]]
 * [[PAKSUMS]]
 * [[Game API]]
