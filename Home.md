@@ -22,8 +22,7 @@ Yet to be released
 - Moved a lot of the bot AI from server to Game VM, gives games/mods more control
 - Modified pure pk3 system, see [[PAKSUMS]]
 - Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster UI code)
-- Ogg Opus and Ogg Vorbis support enabled by default, source and headers included in local source tree for easy compiling
-- FreeType support enabled by default, source and headers included in local source tree for easy compiling
+- Ogg Opus, Ogg Vorbis, FreeType support enabled by default, source and headers included in local source tree for easy compiling
 
 ## Documentation
 * [[gameconfig.txt]]
