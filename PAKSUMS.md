@@ -2,7 +2,7 @@ Spearmint reads pk3 checksums from PAKSUMS in each game directory, set by fs_gam
 
 The pk3s listed in PAKSUMS are loaded in the order they're listed in and all other pk3s are loaded after them. Allows RTCW-MP to load pak0 before mp_pak#. Allows addons to take priority over default pk3s regardless of file names.
 
-To find out what a pk3 file's checksum is, add the pk3 to PAKSUMS in its mod directory and run the game. The checksum will be in the log.
+To find out what a pk3 file's checksum is, add the pk3 to PAKSUMS in its game directory and run the game. The checksum will be in the log.
 
 ## PAKSUMS for baseq3 (Quake3)
 ```c
