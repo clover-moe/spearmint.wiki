@@ -2,7 +2,7 @@ Spearmint aims to support running multiple games without modifying the engine. T
 
 There is essentially no difference between a game and a mod.
 
-# Cgame
+# CGame
 
 You may want to add new CTF/1FCTF/Overload sounds for splitscreen, see [[New Sounds]] page.
 
