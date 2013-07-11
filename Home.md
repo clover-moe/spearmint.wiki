@@ -6,7 +6,7 @@ Spearmint is still changing the VM APIs and network compatibility. Eventually th
 - Four player splitscreen, offline and in network games.
 - Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, and World of Padman.
 - Additional [[shader|Shaders]] settings.
-- Capsule collision support, enabled in VMs for players by default.
+- Capsule collision support, enabled for players by default.
 - Moved a lot of the bot AI from server to Game VM, gives games/mods more control.
 - Modified pure pk3 system. Client no longer sends checksums to server (cannot trust client), also see [[PAKSUMS]].
 - Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster UI code).
