@@ -8,9 +8,9 @@ Spearmint is still changing the VM APIs and network compatibility. Eventually th
 - Additional [[shader|Shaders]] settings.
 - Capsule collision support, enabled for players by default.
 - Moved a lot of the bot AI from server to Game VM, gives games/mods more control.
-- Modified pure pk3 system. Client no longer sends checksums to server (cannot trust client), also see [[PAKSUMS]].
-- Removed code not needed for standalone games (CD Key handling, authentication server code, and punkbuster UI code).
-- Ogg Opus, Ogg Vorbis, FreeType support enabled by default, source and headers included in local source tree for easy compiling.
+- Modified pure pk3 system, [[PAKSUMS]].
+- Removed code not needed for standalone games (CD Key handling, authentication server code, sending pk3 checksums to server, and PunkBuster UI code).
+- Ogg Opus, Ogg Vorbis, FreeType support enabled by default. Source and headers included in local source tree for easy compiling.
 
 See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
@@ -38,7 +38,7 @@ Written July 2013
 - <http://www.mecwerks.com/tutorials> -- A few programming tutorials for Spearmint by mecenefeaa.
 
 ## License
-Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Wolfenstein: Enemy Territory and Doom 3.
+Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
 
 ## Credits
 Built on the shoulders of giants.
