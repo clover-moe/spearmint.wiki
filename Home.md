@@ -44,13 +44,13 @@ Spearmint is licensed under a modified version of the GNU GPLv3 (or at your opti
 Built on the shoulders of giants.
 
 * id Software
-* Gray Matter Interactive (for RTCW code)
-* Nerve Software (for RTCW code)
-* Splash Damage (for Enemy Territory code)
-* Dark Legion Development (for Tremulous code)
-* Padworld Entertainment (for World of Padman code)
-* ioquake3 contributors (for tons of quake 3 fixes and features)
-* Thilo Schulz (for Elite Force MP engine code)
+* Gray Matter Interactive
+* Nerve Software
+* Splash Damage
+* Dark Legion Development
+* Padworld Entertainment
+* ioquake3 contributors
+* Thilo Schulz (for [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/))
 * Rudolf Polzer (for code from NetRadiant's q3map2)
 * Open Arena developers (for "!gametype" entity key and "sv_dorestart" cvar)
 * Tobias Kuehnhammer (feedback / bug reports)
