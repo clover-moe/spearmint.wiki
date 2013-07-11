@@ -38,7 +38,7 @@ Written July 2013
 - <http://www.mecwerks.com/tutorials> -- A few programming tutorials for Spearmint by mecenefeaa.
 
 ## License
-Spearmint is licensed under a modified version of the GNU GPLv3 (or at your option, any later version), the license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
+Spearmint is licensed under a [modified version of the GNU GPLv3](https://github.com/zturtleman/spearmint/blob/master/COPYING.txt#L625) (or at your option, any later version), the license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
 
 ## Credits
 Built on the shoulders of giants.
