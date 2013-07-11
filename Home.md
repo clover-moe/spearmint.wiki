@@ -1,6 +1,6 @@
-**Spearmint** is a fork of ioquake3 with fixes and features that don't fit in ioquake3 for one reason or another. It was created to be a base engine for developing new standalone id Tech 3 games. Spearmint is not compatible with Quake III Arena mods (the QVM/DLL files) or demos. Spearmint can be used with the Quake III Arena (and optionally its expansion Quake III: Team Arena) or compatible replacement data.
+**Spearmint** is a fork of ioquake3 that was created to be a base engine for developing new standalone id Tech 3 games. Spearmint is not compatible with Quake III Arena mods (the QVM/DLL files) or demos. Spearmint can be used with the Quake III Arena (and optionally its expansion Quake III: Team Arena) or compatible replacement data.
 
-Spearmint is still changing the VM APIs and network compatibility. Eventually they will be finalized.
+Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
 ## Features
 - Four player splitscreen, offline and in network games.
