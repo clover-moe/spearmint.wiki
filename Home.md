@@ -26,6 +26,8 @@ Yet to be released
 ## New Features
 * [[gameconfig.txt]]
 * [[PAKSUMS]]
+* [[Game API]]
+* [[CGame API]] (used by UI VM too)
 * [[Entities]]
 * [[Shaders]]
 * [[Skins]]
