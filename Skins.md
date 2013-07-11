@@ -1,6 +1,6 @@
 # Skin changes
 
-Skin changes from Quake III Arena 1.32b and ioquake3. Actually, this just documents ignoring stuff.
+Skin changes from Quake III Arena 1.32b and ioquake3. This actually just documents ignoring stuff.
 
 ## tag_ keywords
 I have no idea why tags (e.g. tag_torse, tag_head) are listed in skins. They're just ignored.
