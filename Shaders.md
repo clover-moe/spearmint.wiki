@@ -2,6 +2,53 @@
 
 New shader features not found in Quake III Arena 1.32b or ioquake3.
 
+For quake3/q3map2 features see (shader manual)[http://q3map2.robotrenegade.com/docs/shader_manual/index.html].
+
+## Global Keywords
+
+Keywords that can be used anywhere in a shader (including in shader stages).
+
+### if (Origin: FAKK)
+Using `#if` and `#endif` (or `if` and `endif` like in FAKK, Alice, and EF2) you can change what is loaded from a shader.
+
+Note: q3map2 ignores `#if, if, #endif,` and `endif`, it reads everything inside them. q3map2 will use the first image it finds specified for map, animmap, clampmap, implicitMap, skyparms (up image), etc for lighting. (Err, if finds implicit* first, uses image from last implicit* for lighting.) You can force light image using qer_editorImage or q3map_lightImage before shader stages if needed.
+
+Example: (custom shader stage for r_vertexlight as renderer forces shaders to only 1 shader stage.)
+```c
+textures/name
+{
+  mipmaps // general options
+#if novertexlight
+  ... shader stages
+#endif
+#if vertexlight
+  ... shader stage
+#endif
+}
+```
+
+#### Keywords
+* `0` Always skips if-block. (Origin: FAKK)
+* `1` Never skip if-block. (Origin: FAKK)
+* `shaderlod <float-value>` -- check if r_shaderlod is more than `<float-value>`. (Origin: Alice)
+* `mtex` / `no_mtex` -- check if r_ext_multitexture is enabled and supported by graphics driver. (Origin: FAKK)
+* `[no]vertexlight` -- check if r_vertexLight is enabled and allowed for graphics driver. (Origin: EF2)
+* `[no]detail` -- check if r_detailTextures is enabled. (Origin: EF2)
+
+`mtex`, `vertexlight`, and `detail` also support `!` prefix in Spearmint that works the same as `no` prefix.
+
+#### Cvars
+If the token after the `if` isn't a recognized keyword, Spearmint assumes it's a console variable name. If console variable doesn't exist, uses value of 0 instead.
+
+Examples:
+* `if com_blood` -- check if cvar is not 0.
+* `if !com_blood`, `if nocom_blood` -- check if cvar is 0 or does not exist.
+
+There is currently no way to compare cvars to values besides 0.
+
+### endif (Origin: FAKK)
+See `if`.
+
 ## General Keywords
 
 General Keywords are outside shader stages.
