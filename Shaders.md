@@ -4,9 +4,9 @@ New shader features not found in Quake III Arena 1.32b or ioquake3.
 
 For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map2.robotrenegade.com/docs/shader_manual/index.html).
 
-## Global Keywords
+## Global/Stage Directives
 
-Keywords that can be used anywhere in a shader (including in shader stages).
+These can be used anywhere in a shader (including in shader stages).
 
 ### if (Origin: FAKK)
 Using `#if` and `#endif` (or `if` and `endif` like in FAKK, Alice, and EF2) you can change what is loaded from a shader.
@@ -49,9 +49,9 @@ There is currently no way to compare cvars to values besides 0.
 ### endif (Origin: FAKK)
 See `if`.
 
-## General Keywords
+## General Directives
 
-General Keywords are outside shader stages.
+These are useable outside shader stages.
 
 ### sunShader (Origin: RTCW)
 
@@ -205,7 +205,9 @@ distancecull is used for foliage.
 Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
 
-## Per-Stage Keywords
+## Stage Directives
+
+These are useable inside shader stages.
 
 ### lightmap (Origin: WolfET)
 
@@ -223,7 +225,7 @@ Usage: `lightmap <string>`
 
 Waveform is random values between min and max. It's a discontinuous function.
 
-Noise keyword is recognized by Quake III, but is unusable. It's fixed in Spearmint using code from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
+Noise keyword is recognized by Quake III, but is unusable (or only useable some places?). It's fixed in Spearmint using code from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
 
 ### Random (Origin: Elite Force)
 
