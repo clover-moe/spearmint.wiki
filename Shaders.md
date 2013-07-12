@@ -2,7 +2,7 @@
 
 New shader features not found in Quake III Arena 1.32b or ioquake3.
 
-For quake3/q3map2 features see (shader manual)[http://q3map2.robotrenegade.com/docs/shader_manual/index.html].
+For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map2.robotrenegade.com/docs/shader_manual/index.html).
 
 ## Global Keywords
 
