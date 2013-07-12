@@ -28,7 +28,7 @@ textures/name
 ```
 
 #### Keywords
-* `0` Always skips if-block. (Origin: FAKK)
+* `0` Always skip if-block. (Origin: FAKK)
 * `1` Never skip if-block. (Origin: FAKK)
 * `shaderlod <float-value>` -- check if r_shaderlod is more than `<float-value>`. (Origin: Alice)
 * `mtex` / `no_mtex` -- check if r_ext_multitexture is enabled and supported by graphics driver. (Origin: FAKK)
