@@ -86,7 +86,6 @@ Released
 
 Yet to be released
 * [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
-* [Mecwerks](https://github.com/mecwerks/mecwerks)
-* [Wintermint](https://github.com/mecwerks/watermint) (same developers as Mecwerks)
+* [Watermint](https://github.com/Watermint-Game)
 * [ChateauKafkaQ3](https://github.com/exidl/ChateauKafkaQ3)
 * [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
