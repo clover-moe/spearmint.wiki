@@ -1,4 +1,4 @@
-##Linux
+##GNU/Linux
 ###Terminal
 Run 'make'
 
