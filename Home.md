@@ -23,6 +23,8 @@ Written July 2013
     * Turtle Arena mostly has renderer, client TrueType Font support, and random stuff left iirc
 
 ## Documentation
+* [[Compiling]]
+
 ### Features
 * [[gameconfig.txt]]
 * [[PAKSUMS]]
