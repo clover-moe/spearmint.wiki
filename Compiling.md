@@ -8,7 +8,7 @@ Run 'make'
 
 Select build for x86 or x86_64 based on system arch, cross-building is not supported.
 
-##Mac
+##Mac OSX
 ###Terminal
 Run 'make'
 
