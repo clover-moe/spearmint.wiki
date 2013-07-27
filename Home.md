@@ -17,7 +17,7 @@ See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues
 ## Current Focus
 Updated July 27 2013
 
-  * Fixing bugs.
+  * Fixing bugs and incomplete features.
 
 Recent focus, probably get back to soon-ish
   * Improve/finish supporting multiple games on a single id Tech 3 engine. (window icon, title, setting basegame, ...)
