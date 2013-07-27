@@ -15,11 +15,15 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Written July 2013
+Updated July 27 2013
+
+  * Fixing bugs.
+
+Recent focus, probably get back to soon-ish
   * Improve/finish supporting multiple games on a single id Tech 3 engine. (window icon, title, setting basegame, ...)
-  * (lost of focus lately) Support loading/rendering maps for RTCW (MP), ET
-  * (lost of focus lately) Support engine features (VM system calls) required for RTCW (MP), ET
-  * (lost of focus lately) Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
+  * Add/fix rendering features for RTCW (MP) and ET maps
+  * Add engine features (VM system calls) required for RTCW (MP) and ET
+  * Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
     * Turtle Arena mostly has renderer, client TrueType Font support, and random stuff left iirc
 
 ## Documentation
