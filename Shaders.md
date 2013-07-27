@@ -38,7 +38,7 @@ textures/name
 `mtex`, `vertexlight`, and `detail` also support `!` prefix in Spearmint that works the same as `no` prefix.
 
 #### Cvars
-If the token after the `if` isn't a recognized keyword, Spearmint assumes it's a console variable name. If console variable doesn't exist, uses value of 0 instead.
+If the token after the `if` isn't a recognized keyword, Spearmint assumes it's a console variable name. If console variable doesn't exist, uses value of 0.
 
 Examples:
 * `if com_blood` -- check if cvar is not 0.
