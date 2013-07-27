@@ -11,7 +11,7 @@ These can be used anywhere in a shader (including in shader stages).
 ### if (Origin: FAKK)
 Using `#if` and `#endif` (or `if` and `endif` like in FAKK, Alice, and EF2) you can change what is loaded from a shader.
 
-Note: q3map2 just skips `#if, if, #endif,` and `endif` and reads everything inside them. q3map2 will use the first image it finds specified for map, animmap, clampmap, implicitMap, skyparms (up image), etc for lighting. (if finds implicit* first, uses image from last implicit* for lighting.) You can force light image using qer_editorImage or q3map_lightImage before shader stages if needed.
+Note: q3map2 skips `#if, if, #endif,` and `endif` and reads everything inside them. q3map2 will use the first image it finds specified for map, animmap, clampmap, implicitMap, skyparms (up image), etc for lighting. (if finds implicit* first, uses image from last implicit* for lighting.) You can force light image using qer_editorImage or q3map_lightImage before shader stages if needed.
 
 Example: (custom shader stage for r_vertexlight as renderer forces shaders to only 1 shader stage.)
 ```c
