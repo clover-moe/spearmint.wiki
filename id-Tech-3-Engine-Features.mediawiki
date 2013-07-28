@@ -7,7 +7,7 @@ Lines that start with...
 * SPEARMINT apply to Spearmint as well, and probably games using Spearmint.
 * NOTSPEARMINT does not and will not apply to Spearmint, for features decided not to be supported.
 * TURTLEARENA apply to Turtle Arena as well, but not Spearmint.
-* NOTIMPLEMENTED: Client/server for whatever game doesn't handle this system call, it's unusable.
+* NOTIMPLEMENTED: Client/server for whatever game doesn't handle this system call (unusable) or just returns 0.
 
 = Open Source =
 == ioquake3 ==
@@ -424,7 +424,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 * CG_TRANSLATE_STRING (also in RTCW MP)
 * CG_GETHUNKDATA
-* CG_PUMPEVENTLOOP
+* NOTIMPLEMENTED: CG_PUMPEVENTLOOP
 
 * CG_SENDMESSAGE
 * CG_MESSAGESTATUS
