@@ -90,6 +90,7 @@ Released
 * [Turtle Arena](https://github.com/Turtle-Arena) (game that started Spearmint development)
 
 Yet to be released
+* Mecwerks's [Spearmint iOS port](https://github.com/mecwerks/spearmint-ios) -- not using SDL
 * [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
 * [Watermint](https://github.com/Watermint-Game)
 * [ChateauKafkaQ3](https://github.com/exidl/ChateauKafkaQ3)
