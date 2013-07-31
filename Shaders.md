@@ -144,7 +144,7 @@ Usage: `skyfogvars ( <red> <green> <blue> ) <density>`
 
 red/green/blue/density should be in range of 0.0 to 1.0.
 
-Note: In RTCW (and Spearmint as of writing), last parsed skyfogvars effects all sky shaders used in the map.
+Note: In RTCW (and Spearmint) last parsed skyfogvars effects all sky shaders used in the map.
 
 ### implicitMap (Origin: WolfET)
 
