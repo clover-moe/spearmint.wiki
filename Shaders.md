@@ -137,6 +137,15 @@ Like fogvars; If the last value is less than or equal to 1, it is the density fo
 
 Note: You cannot just change waterfogvars to viewfogvars in a shader. RTCW/ET didn't require water to be a separate brush (only supported one water fog per-map) so maps probably require changes to use viewfogvars.
 
+### skyfogvars (Origin: RTCW)
+Sets the sky fog.
+
+Usage: `skyfogvars ( <red> <green> <blue> ) <density>`
+
+red/green/blue/density should be in range of 0.0 to 1.0.
+
+Note: In RTCW (and Spearmint as of writing), last parsed skyfogvars effects all skies used in the map.
+
 ### implicitMap (Origin: WolfET)
 
 For simple opaque shaders, use for images that are opaque.
