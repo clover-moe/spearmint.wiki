@@ -524,13 +524,21 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 == Elite Force Multiplayer (engine recreation) ==
 Engine created by Thilo is free software, game logic is under a SDK license.
 
+* MP3 support
 * IOQ3: Add MDR model format.
 * SPEARMINT: Add new shader wave types, noise and random.
-* TURTLEARENA(renamed): Adds a entity renderer flag for forcing alpha, so any model can be made transparent (RF_ENTFORCEALPHA?)
+* TURTLEARENA: Adds a entity renderer flag for forcing alpha, so any model can be made transparent (RF_FORCE_ENT_ALPHA)
+* Adds a entity renderer flag that forces full bright (RF_FULLBRIGHT)
 * Adds new rendering types
 * TURTLEARENA: Add new animations.cfg option "soundpath", allows setting directory name for "sounds/players/MODELNAME/"
 ** ZTM: Added in Turtle Arena (but changed many data structs for holding/loading animations.cfg so not really easy to share between Speamint and Turtle Arena at the moment).
+* NOTSPEARMINT: SVF_SHIELD_BBOX -- changes how what bounds are bit packed in entityState_t::int solid and sets EF_SHIELD_BOX_X or EF_SHIELD_BOX_Y. (Spearmint sends all bounds, so this isn't needed.)
 
+====New cgame to client calls====
+
+* (modifed) CG_S_STARTBACKGROUNDTRACK. if intro is NULL or "", calls S_StopBackgroundTrack
+* CG_R_REGISTERSHADER3D (Register shader using LIGHTMAP_NONE, like R_RegisterSkin. CG_R_REGISTERSHADER uses LIGHTMAP_2D.)
+* NOTIMPLEMENTED: CG_CVAR_SET_NO_MODIFY (just returns qfalse)
 
 == Jedi Knight 2: Jedi Outcast ==
 
