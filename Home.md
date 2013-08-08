@@ -57,7 +57,7 @@ Built on the shoulders of giants.
 * ioquake3 contributors
 * Thilo Schulz (for [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/))
 * Rudolf Polzer (for code from NetRadiant's q3map2)
-* Open Arena developers (for "!gametype" entity key and "sv_dorestart" cvar)
+* Open Arena developers (for "!gametype" entity key)
 * Tobias Kuehnhammer (feedback / bug reports)
 * Zack Middleton (spearmint developer)
 
