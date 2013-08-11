@@ -1,13 +1,13 @@
-What's new in the different id Tech 3 engines?
-
-I mainly want to know about the open source engines, but I am interested in the close source ones as well.
+What's new in the different id Tech 3 engines? (And how they relate to Spearmint as I try to make an engine to run all the games.)
 
 Lines that start with...
 * Just a bullet aren't true of Spearmint.
 * SPEARMINT apply to Spearmint as well, and probably games using Spearmint.
 * NOTSPEARMINT does not and will not apply to Spearmint, for features decided not to be supported.
-* TURTLEARENA apply to Turtle Arena as well, but not Spearmint.
+* TURTLEARENA apply to Turtle Arena as well, but not Spearmint. (This means I'll probably merge it into Spearmint at some point.)
 * NOTIMPLEMENTED: Client/server for whatever game doesn't handle this system call (unusable) or just returns 0.
+
+This documentation is mainly focused on VM APIs, yet lacks notes of syscalls with modified arguments. tr_types.h and shaders for most games haven't been not documented here yet.
 
 = Open Source =
 == ioquake3 ==
@@ -138,6 +138,8 @@ Review status: There are changes to the music command, and maybe some other stuf
 
 
 == Xreal ==
+I haven't reviewed Xreal much at all.
+
 * Support for MD5 and Unreal Tournament 3 models.
 * Graphics enhancements.
 * Prey-like wall walking?
@@ -158,8 +160,8 @@ Review status: There are changes to the music command, and maybe some other stuf
 
 I've hardly reviewed SP, this section will note additions/changes from RTCW MP.
 
-* TURTLEARENA: Savegames
-** ZTM: Note: Turtle Arena has "loadgame" server command based on RTCW-SP, but game only saves map and players' inventory, score, lives, etc.
+* Savegames (loadgame and savegame commands in server, Turtle Arena moved them to game and ui VM.)
+** ZTM: Turtle Arena has code based on RTCW for savegames in game and ui. No engine changes are needed.
 
 ====New game to server calls====
 * G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
@@ -178,7 +180,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERCOUNT
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERADDRESSSTRING
 * NOTSPEARMINT: UI_CL_GETLIMBOSTRING
-** ZTM: get text from client (that cgame give to client using CG_LIMBOSTRING). Just add a ui console comment instead?
+** ZTM: get text from client (that cgame give to client using CG_LIMBOSTRING). Just add a ui console comment instead? Really won't be needed after merging cgame and ui VMs.
 * UI_CL_TRANSLATE_STRING
 * UI_CHECKAUTOUPDATE
 * UI_GET_AUTOUPDATE
@@ -216,7 +218,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 ** ZTM: used for setting player origin to be used by client to make other players be NODRAW if not visible. I assume this is for anti-wallhack, which is pointless with open source client.
 
 * NOTSPEARMINT: CG_SENDMOVESPEEDSTOGAME
-** ZTM: useless for non RTCW-SP?
+** ZTM: ugly hack, based on idea that game and cgame will both run on same computer. (no dedicated servers.) useless for non RTCW-SP? I'd rather not support stuff that doesn't work in network games.
 
 * CG_LOADCAMERA (note: commented out in q3 source)
 * CG_STARTCAMERA (note: commented out in q3 source)
@@ -256,7 +258,7 @@ ZTM: They're not worth adding to Spearmint.
 * SPEARMINT: G_FS_WRITE (returns bytes written)
 * SPEARMINT: G_FS_RENAME
 * NOTSPEARMINT: G_GETTAG
-** ZTM: This just calls CG_GET_TAG to get info from cgame, which doesn't work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using.. but will work as listen and dedicated server.
+** ZTM: This just calls CG_GET_TAG to get info from cgame, which doesn't work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using... but will work as listen and dedicated server.
 
 * removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
 * removed:	BOTLIB_AAS_BBOX_AREAS (it's back in WolfET)
@@ -275,8 +277,9 @@ ZTM: They're not worth adding to Spearmint.
 ** ZTM: Get nearest hide position. Calls AAS_NearestHideArea, can it be ported to game VM? looks complicated to port... though not used by BSPC, so it "could be" ported (though probably need more new system calls).
 * BOTLIB_AAS_FINDATTACKSPOTWITHINRANGE
 ** ZTM: Get (nearest?) attack position. Copy-paste edit of AAS_NearestHideArea.
-* NOTSPEARMINT: BOTLIB_AAS_SETAASBLOCKINGENTITY
+* BOTLIB_AAS_SETAASBLOCKINGENTITY
 ** ZTM: Add absmin and absmax for blocking aas routing. This can be done in game VM using Q3's BOTLIB_AAS_BBOX_AREAS and BOTLIB_AAS_ENABLE_ROUTING_AREA, though would need RTCW's BOTLIB_AAS_SETCURRENTWORLD to fully remake BOTLIB_AAS_SETAASBLOCKINGENTITY in game VM.
+** ZTM: this (one) syscall is probably faster than making all the other syscalls though.
 *** ut-oh, they pass blocking -1 to reset but it's a boolean... and looks sort of broke.
 **** AAS_SetAASBlockingEntity( vec3_t absmin, vec3_t absmax, qboolean blocking )
 
