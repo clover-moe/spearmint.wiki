@@ -22,10 +22,10 @@ I need to review these more to find all the changes...
 - Done: Improve mod API handling.
 - Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
 - Done: Add API version to game and cgame.
-- Done: Add major and minor numbers for API. Major changes when API compatiblity to broken, minor is increased when API is extended in ways able to still run previous minor versions.
+- Done: Add major and minor numbers for API. Major changes when API compatibility to broken, minor is increased when API is extended in ways able to still run previous minor versions.
 - Done: Move game-specific cvars out of client into cgame/ui.
-- Done: Make playerState_t and entityState_t modable
-- Merge cgame and ui VMs
+- Done: Make playerState_t and entityState_t modable.
+- Done: Merge cgame and ui VMs.
 
 ## Improve Handling Multiple Separate Games
 
@@ -50,7 +50,7 @@ Possibly:
 
 ## Input
 
-- Possibly: Touch-screen controls (added in cgame or ui so mods can control them).
+- Possibly: Touch-screen controls (added in cgame/ui VM so mods can control them).
 
 ## Sound
 
@@ -62,7 +62,7 @@ Possibly:
 
 ## Video
 
-- Possibly: Add support for Ogg Theora playback.
+- Possibly: Add support for Ogg Theora video playback.
 
 ## Models
 
