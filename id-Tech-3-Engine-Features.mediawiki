@@ -1208,26 +1208,32 @@ URL: https://github.com/Unvanquished/Unvanquished
 TODO: Review what's new in the engine.
 
 = Close Source =
-Could play, check SDKs, and look through data.
+Could play, check SDKs, dump EXE/DLL strings, and look through pk3s.
 
 == Elite Force Single Player ==
 * IOQ3: Add MDR model format.
 * TURTLEARENA: Animations.cfg supports using animation keywords for defining animations (Example: BOTH_DEATH 0 5 0 0)
 
 == Heavy Metal: F.A.K.K.² ==
-A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools or something like that.
+TODO: review this more.
+
+A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools. http://www.ritualistic.com/content.php/games/uber/features.php (Note: describes features that aren't present/used in FAKK from what I can tell, maybe in EF2 though?)
+
+* SPEARMINT: Adds new texture format (FTX) similar to uncompressed TGA.
+** ZTM: I love this format. It's basically 8RGBA with a 12 byte header (width, height, has transparency).
+* Tiki scripts, model, and animation formats
+* Modified BSP format.
+** ZTM: No open source map compiler as far as I know. SDK has engine headers with lump names though. Haven't look to see if MoHAA uses same format, if it does then OpenMoHAA code could be used to load them.
 
 == Alice ==
-I have no idea if this stuff is new to this engine or from FAKK.
+TODO: review this more. It reuses many features from FAKK, not sure if it has new features.
 
-* Has a new texture format (TFX) similar to uncompressed TGA
-** ZTM: I love this format. It's basically 8RGBA with a 12 byte header (width, height, unknown int --always 0 or 1).
-** ZTM: height and width are equal in all the Alice TFX files, so I don't know which int is width and which is height.
+* SPEARMINT: Uses FTX images.
 
 == Elite Force 2 ==
 I have no idea if this stuff is new to this engine or from FAKK.
 
-* TURTLEARENA: Has new shader stuff allowing for "if novertexlight ... script ... endif"
+* SPEARMINT: Has new shader stuff allowing for "if novertexlight ... script ... endif"
 ** ZTM: I don't know what all the keywords are. Added support in Turtle Arena, though I don't think anything uses it currently. Mostly think it's neat for allowing "if [no]blood ... endif" in Turtle Arena, so could fully support disabling all blood in the game (e.g. on world shaders).
 
 == Medal of Honor ==
