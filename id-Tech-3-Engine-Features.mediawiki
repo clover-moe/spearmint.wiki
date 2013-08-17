@@ -529,7 +529,8 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 
 * MP3 support
 * IOQ3: Add MDR model format.
-* SPEARMINT: Add new shader wave types, noise and random.
+* SPEARMINT: Adds depthfunc disable to [[shaders]].
+* SPEARMINT: Add new wave types noise and random to [[shaders]].
 * TURTLEARENA: Adds a entity renderer flag for forcing alpha, so any model can be made transparent (RF_FORCE_ENT_ALPHA)
 * Adds a entity renderer flag that forces full bright (RF_FULLBRIGHT)
 * Adds new rendering types
