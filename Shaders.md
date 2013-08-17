@@ -227,6 +227,10 @@ Usage: `lightmap <string>`
 - Use image for dynamic lights: `lightmap $dlight`
 - Use white image: `lightmap $whiteimage`
 
+### depthfunc disable (Origin: Elite Force)
+
+depthfunc disable is the same as depthfunc lequal.
+
 
 ## Waveform Types
 
