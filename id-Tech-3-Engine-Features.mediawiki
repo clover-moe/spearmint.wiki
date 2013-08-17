@@ -1220,26 +1220,40 @@ TODO: review this more.
 A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools. http://www.ritualistic.com/content.php/games/uber/features.php (Note: describes features that aren't present/used in FAKK from what I can tell, maybe in EF2 though?)
 
 * SPEARMINT: Adds new texture format (FTX) similar to uncompressed TGA.
-** ZTM: I love this format. It's basically 8RGBA with a 12 byte header (width, height, has transparency).
-* Tiki scripts, model, and animation formats
+** ZTM: I love this format. It's 8RGBA with a 12 byte header (width, height, has transparency).
+* SPEARMINT: Adds if no_mtex .. endif to [[shaders]].
+* Adds "nextbundle" shader stage keyword, allows multi-texturing to be used for things besides lightmaps.
+* Tiki scripts, model, and animation formats.
 * Modified BSP format.
-** ZTM: No open source map compiler as far as I know. SDK has engine headers with lump names though. Haven't look to see if MoHAA uses same format, if it does then OpenMoHAA code could be used to load them.
+** ZTM: No open source map compiler as far as I know. SDK has engine headers with lump names though. I haven't look to see if MoHAA uses same format, if it does then OpenMoHAA code could be used to load them.
 
 == Alice ==
-TODO: review this more. It reuses many features from FAKK, not sure if it has new features.
+TODO: review this more. It reuses many features from FAKK. FTX, TIKI, no_mtex, nextbundle, ...
 
-* SPEARMINT: Uses FTX images.
+UI designed is very similar to FAKK2.
+
+Spearmint Supported FAKK features
+* SPEARMINT: Has support (and uses) for FTX images.
+* SPEARMINT: Adds if no_mtex .. endif to [[shaders]].
+
+New
+* SPEARMINT: Adds if shaderlod > <0.0 to 1.0> .. endif to [[shaders]].
 
 == Elite Force 2 ==
-I have no idea if this stuff is new to this engine or from FAKK.
+TODO: review this more. I haven't looked at it much at all.
 
-* SPEARMINT: Has new shader stuff allowing for "if novertexlight ... script ... endif"
-** ZTM: I don't know what all the keywords are. Added support in Turtle Arena, though I don't think anything uses it currently. Mostly think it's neat for allowing "if [no]blood ... endif" in Turtle Arena, so could fully support disabling all blood in the game (e.g. on world shaders).
+UI designed is very similar to FAKK2.
+
+* SPEARMINT: Adds if [no]vertexlight .. endif to [[shaders]].
+* SPEARMINT: Adds if [no]detail .. endif to [[shaders]].
+* DDS images. (and no FTX images iirc)
 
 == Medal of Honor ==
 There is an incomplete engine recreation project. It has code for ritual fonts and tiki models, so it would be a useful start for any FAKK based engine recreation.
 
 URL: http://sourceforge.net/projects/openmohaa/
+
+* Does not use if ... endif in shaders (a feature that was added to FAKK), it does have a commented #if 0 ... #endif iirc.
 
 == Call of Duty ==
 Based on RTCW engine. Yet another war game.
