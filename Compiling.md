@@ -1,10 +1,10 @@
-Spearmint can be built on Windows, Linux, and Mac in various ways.
+Spearmint can be built on GNU/Linux, Mac OS X, and Windows in various ways.
 
 ##GNU/Linux
 ###Terminal
 Run `make`
 
-###Code::Blocks
+###Code::Blocks (gcc)
 1. Open `misc/code_blocks/spearmint.workspace`
 2. Build Release Linux ARCH or Debug Linux ARCH
 
@@ -29,12 +29,15 @@ Doesn't work. Need to update for cgame-ui VM merger, see issue #115.
 Project directory: `misc/xcode`
 
 ##Windows
-MinGW is the recommended build method.
+MSYS (a command line shell) is the recommended build method.
 
-###MinGW
+###MSYS (MinGW)
 Run `make`
 
-###Code::Blocks
+###Cygwin (MinGW)
+Run `make PLATFORM=mingw32`
+
+###Code::Blocks (MinGW)
 1. Open `misc/code_blocks/spearmint.workspace`
 2. Build Release Win32 or Debug Win32
 
