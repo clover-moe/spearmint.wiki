@@ -1,9 +1,9 @@
 ##GNU/Linux
 ###Terminal
-Run 'make'
+Run `make`
 
 ###Code::Blocks
-1. Open misc/code_blocks/ioq3.workspace
+1. Open `misc/code_blocks/spearmint.workspace`
 2. Build Release Linux ARCH or Debug Linux ARCH
 
 Select build for x86 or x86_64 based on system arch. Building for different arch is not supported.
@@ -24,7 +24,7 @@ Unpackaged (run using Terminal.app)
 ###Xcode
 Doesn't work. Need to update for cgame-ui VM merger, see issue #115.
 
-Project directory: misc/xcode
+Project directory: `misc/xcode`
 
 ##Windows
 MinGW is the recommended build method.
@@ -33,7 +33,7 @@ MinGW is the recommended build method.
 Run `make`
 
 ###Code::Blocks
-1. Open misc/code_blocks/ioq3.workspace
+1. Open `misc/code_blocks/spearmint.workspace`
 2. Build Release Win32 or Debug Win32
 
 ###Visual C++ (2008)
@@ -41,9 +41,9 @@ Doesn't work.
 * SDL lib needs updating?
 * Need to update for cgame-ui VM merger.
 
-Project directory: misc/msvc/
+Project directory: `misc/msvc/`
 
 ###Visual C++ (2010)
 Doesn't work. There are project files from ioq3 that could be updated for Spearmint though.
 
-Project directory: misc/msvc10/
+Project directory: `misc/msvc10/`
