@@ -1,3 +1,5 @@
+Spearmint can be built on Windows, Linux, and Mac in various ways.
+
 ##GNU/Linux
 ###Terminal
 Run `make`
@@ -10,13 +12,13 @@ Select build for x86 or x86_64 based on system arch. Building for different arch
 
 ##Mac OS X
 ###Terminal
-Build UB: *Recommend to build on Max OS X 10.6 or later with 10.5 SDK installed.*
+Build Universal Bundle: *Recommend to build on Max OS X 10.6 or later with 10.5 SDK installed.*
 * Run `./make-macosx-ub.sh`
 
-Build single arch .APP:
-* Run `./make-macosx-ub.sh x86_64`
-* Run `./make-macosx-ub.sh ppc`
-* Run `./make-macosx-ub.sh x86`
+Build single platform .app bundle:
+* Run `./make-macosx.sh x86_64`
+* Run `./make-macosx.sh ppc`
+* Run `./make-macosx.sh x86`
 
 Unpackaged (run using Terminal.app)
 * Run `make`
