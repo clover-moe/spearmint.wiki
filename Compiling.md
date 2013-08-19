@@ -10,9 +10,16 @@ Select build for x86 or x86_64 based on system arch. Building for different arch
 
 ##Mac OSX
 ###Terminal
-Run 'make'
+Build UB: *Recommend to build on 10.6 or later with 10.5 SDK installed.*
+* Run `./make-macosx-ub.sh`
 
-TODO: Fix running './make-macosx.sh' to build .app bundle.
+Build single arch .APP:
+* Run `./make-macosx-ub.sh x86_64`
+* Run `./make-macosx-ub.sh ppc`
+* Run `./make-macosx-ub.sh x86`
+
+Unpackaged (run using Terminal.app)
+* Run `make`
 
 ###Xcode
 Doesn't work. Need to update for cgame-ui VM merger, see issue #115.
@@ -23,7 +30,7 @@ Project directory: misc/xcode
 MinGW is the recommended build method.
 
 ###MinGW
-Run 'make'
+Run `make`
 
 ###Code::Blocks
 1. Open misc/code_blocks/ioq3.workspace
