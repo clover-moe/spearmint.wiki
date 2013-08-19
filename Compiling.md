@@ -8,9 +8,9 @@ Run `make`
 
 Select build for x86 or x86_64 based on system arch. Building for different arch is not supported.
 
-##Mac OSX
+##Mac OS X
 ###Terminal
-Build UB: *Recommend to build on 10.6 or later with 10.5 SDK installed.*
+Build UB: *Recommend to build on Max OS X 10.6 or later with 10.5 SDK installed.*
 * Run `./make-macosx-ub.sh`
 
 Build single arch .APP:
