@@ -3,8 +3,6 @@
 Run 'make'
 
 ###Code::Blocks
-Doesn't work. Need to update for cgame-ui VM merger.
-
 1. Open misc/code_blocks/ioq3.workspace
 2. Build Release Linux ARCH or Debug Linux ARCH
 
@@ -17,7 +15,7 @@ Run 'make'
 TODO: Fix running './make-macosx.sh' to build .app bundle.
 
 ###Xcode
-Doesn't work. Need to update for cgame-ui VM merger.
+Doesn't work. Need to update for cgame-ui VM merger, see issue #115.
 
 Project directory: misc/xcode
 
@@ -28,8 +26,6 @@ MinGW is the recommended build method.
 Run 'make'
 
 ###Code::Blocks
-Doesn't work. Need to update for cgame-ui VM merger.
-
 1. Open misc/code_blocks/ioq3.workspace
 2. Build Release Win32 or Debug Win32
 
