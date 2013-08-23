@@ -10,19 +10,24 @@ Some cvars were moved from client to cgame, but haven't been renamed to keep Tea
 * cl_freelook -> cg_freelook
 * cl_run -> cg_run
 
+# Window branding
+
+The engine loads the window title from `description.txt` in the fs_game directory. Defaults to fs_game value (example: `baseq3`) if `description.txt` file is not found.
+
+The engine loads the window icon from either windowicon32.png (32x32, Windows) or windowicon.png (1024x1024, GNU/Linux or other non-Windows). For testing you enable/disable using windowicon32 using `r_forceWindowIcon32 1` or `r_forceWindowIcon32 0`.
+
 # Auto load your game
 
-Want to ship your game without having to add ```+set fs_game mygame``` to command line via shortcuts, bat files, or shell scripts?
+Want to ship your game without having to add `+set fs_game mygame` to command line via shortcuts, bat files, or shell scripts?
 
-You can change ```BASEGAME``` in Makefile and code/qcommon/q_shared.h from ```baseq3``` to ```mygame```. It will be fully network compatible with Spearmint.
+You can change `BASEGAME` in Makefile and code/qcommon/q_shared.h from `baseq3` to `mygame`. It will be fully network compatible with Spearmint.
 
-You may also want to replace the Windows EXE icon ```misc/quake3.ico``` with a icon for your game.
-
-The game window icon is located at ```code/sdl/sdl_icon.h```. You can replace it using GIMP. Export a 32x32 RGBA image to **sdl_icon.c**, not **.h**, and then rename it to sdl_icon.h. I'm planned to add support for load an icon from fs_game directory in the future, making this unnecessary.
+You may also want to replace the Windows EXE icon `misc/quake3.ico` with a icon for your game.
 
 # Rebrand Engine
+Rebranding the engine is optional, you can release a standalone game by just using the "auto load" method described above.
 
-If you change parts of the engine (not only game, cgame, and ui), you should probably rebrand the engine and/or submit your changes for inclusion in Spearmint.
+If you modify parts of the engine (not only game and cgame VMs), you should rebrand the engine to avoid confusion with Spearmint.
 
 - Change settings in Makefile. (BASEGAME, VERSION, CLIENT, SERVER, etc)
 - Change defines at the top of code/qcommon/q_shared.h
@@ -40,12 +45,15 @@ In code/qcommon/q_shared.h, near the top of the file is the following:
 #endif
 
 #ifndef PRODUCT_VERSION
-	#define PRODUCT_VERSION "1.36"
+	#define PRODUCT_VERSION "Alpha"
 #endif
 ```
 
-Changing GAMENAME_FOR_MASTER will make your game is separated from other Spearmint games in the server browser. You should change it if your engine cannot run Spearmint games.
+If your engine cannot run Spearmint games;
+  * Change PRODUCT_NAME to avoid confusion. It's used in various version strings.
+  * Change HOMEPATH_NAME*. It will keep settings and games files separate from Spearmint-compatible games.
+  * Change GAMENAME_FOR_MASTER. It will make your game is separated from other Spearmint games in the server browser.
 
-BASEGAME is the default loaded game. It only affects the default value for the fs_game console variable. You should keep it in sync with BASEGAME in Makefile.
+BASEGAME is the default loaded game. It only affects the default value for the fs_game console variable. You should keep it in sync with BASEGAME in Makefile. Changing it doesn't break Spearmint compatibility.
 
-PRODUCT_VERSION in q_shared.h is only used by Code::Blocks and MSVC projects. You should keep it in sync with PRODUCT_VERSION in Makefile.
+PRODUCT_VERSION in q_shared.h is used by Code::Blocks and MSVC projects. You should keep it in sync with PRODUCT_VERSION in Makefile.
