@@ -32,7 +32,7 @@ I need to review these more to find all the changes...
 Allow changing window icon/title and proper networking with varying BASEGAME.
 
 - Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
-- Add support for games to set window icon.
+- Done: Load window icon from windowicon32.imageext (Windows) or windowicon.ext (other platforms) from game search paths.
 - Done: Get base game(s) from [gameconfig.txt](https://github.com/zturtleman/spearmint/wiki/Gameconfig.txt) in fs_game directory.
 
 ## Extend Base Game (Q3A)
