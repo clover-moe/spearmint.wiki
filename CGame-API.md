@@ -4,4 +4,4 @@ For now see [code/cgame/cg_public.h](https://github.com/zturtleman/spearmint/tre
 
 # Cinematics
 
-Note: trap_CIN_PlayCinematic and trap_CIN_SetExtents in Spearmint expect x, y, width, and height to be in window coords (like all other draw system calls), Q3 expects virtual 640x480 coords. Changed in commit 62f36a684d8293bb046c94719716d6c34db6ff79.
+Note: trap_CIN_PlayCinematic and trap_CIN_SetExtents in Spearmint expect x, y, width, and height to be in window coords (like all other draw system calls), Q3 expects virtual 640x480 coords. Changed in commit [62f36a](https://github.com/zturtleman/spearmint/commit/62f36a684d8293bb046c94719716d6c34db6ff79).
