@@ -180,20 +180,25 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERCOUNT
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERADDRESSSTRING
 * NOTSPEARMINT: UI_CL_GETLIMBOSTRING
-** ZTM: get text from client (that cgame give to client using CG_LIMBOSTRING). Just add a ui console comment instead? Really won't be needed after merging cgame and ui VMs.
+** ZTM-NEW: Spearmint merged cgame/ui VMs, so UI can directly access strings in cgame now.
+** ZTM-OLD: Get text from client (that cgame give to client using CG_LIMBOSTRING). Just add a ui console comment instead?
 * UI_CL_TRANSLATE_STRING
+** ZTM: I'd rather support "gettext" like Unvanquished instead. I don't want to support all the different translation systems in various id Tech 3 games. It may be possible to support RTCW-style translation in cgame/ui VM anyway though.
 * UI_CHECKAUTOUPDATE
 * UI_GET_AUTOUPDATE
+** ZTM: Currently not planning to support updates via client, could add post-1.0 if I change my mind.
 * UI_OPENURL
+** ZTM: I'd rather not add this, could add post-1.0 if I change my mind.
 * NOTSPEARMINT: UI_SET_PBCLSTATUS
 * NOTSPEARMINT: UI_SET_PBSVSTATUS
 
 
 ====New client to UI calls====
 * NOTSPEARMINT: UI_GET_ACTIVE_MENU
-** ZTM: can duplicate the behavior in CL_KeyEvent in the UI VM using trap_Key_GetBindingBuf.
+** ZTM: can duplicate the behavior in CL_KeyEvent in the cgame/ui VM using trap_Key_GetBindingBuf.
 * UI_CHECKEXECKEY
 ** ZTM: part of system for allowing a menu to open and do something when a key is pressed, without interfering other mouse movement and other binds. also see cl_bypassMouseInput.
+*** ZTM: I've added a system call trap_Mouse_SetState() to replace need for cl_bypassMouseInput in CL_MouseEvent (can set if should update viewangles and/or call CG_MOUSE_EVENT). If add bind parsing code to cgame/ui vm for unhandled keys in CG_KEY_EVENT, I think you can have non-interfering popup menus. Needs testing and such though.
 
 
 ====New cgame to client calls====
@@ -225,11 +230,14 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * CG_GETCAMERAINFO (note: commented out in q3 source)
 
 * NOTSPEARMINT: CG_INGAME_POPUP
-** ZTM: Can replace with a ui console command.
+** ZTM-NEW: Spearmint merged cgame/ui, so can call UI function directly now.
+** ZTM-OLD: Can replace with a ui console command.
 * NOTSPEARMINT: CG_INGAME_CLOSEPOPUP
-** ZTM: Can replace with a ui console command.
+** ZTM-NEW: Spearmint merged cgame/ui, so can call UI function directly now.
+** ZTM-OLD: Can replace with a ui console command.
 * NOTSPEARMINT: CG_LIMBOCHAT
-** ZTM: pass text to client so UI can fetch using UI_CL_GETLIMBOSTRING. Just add a ui console comment instead?
+** ZTM-NEW: Spearmint merged cgame/ui, so UI can directly access now.
+** ZTM-OLD: Pass text to client so UI can fetch using UI_CL_GETLIMBOSTRING. Just add a ui console comment instead?
 
 * SPEARMINT: CG_R_DRAWROTATEDPIC
 
