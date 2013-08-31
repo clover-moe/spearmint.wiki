@@ -24,8 +24,6 @@ Unpackaged (run using Terminal.app)
 * Run `make`
 
 ###Xcode
-Doesn't work. Need to update for cgame-ui VM merger, see issue #115.
-
 Project directory: `misc/xcode`
 
 ##Windows
