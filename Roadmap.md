@@ -19,7 +19,6 @@ I need to review these more to find all the changes...
 
 ## Improve Mod Support
 
-- Done: Improve mod API handling.
 - Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
 - Done: Add API version to game and cgame.
 - Done: Add major and minor numbers for API. Major changes when API compatibility to broken, minor is increased when API is extended in ways able to still run previous minor versions.
