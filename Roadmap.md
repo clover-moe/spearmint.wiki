@@ -19,37 +19,36 @@ I need to review these more to find all the changes...
 
 ## Improve Mod Support
 
-- Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
-- Done: Add API version to game and cgame.
-- Done: Add major and minor numbers for API. Major changes when API compatibility to broken, minor is increased when API is extended in ways able to still run previous minor versions.
-- Done: Move game-specific cvars out of client into cgame/ui.
 - Done: Make playerState_t and entityState_t modable.
 - Done: Merge cgame and ui VMs.
+- Done: Move game-specific cvars out of client into cgame.
+- Done: Add API major and minor version to game and cgame. Major changes when API compatibility to broken, minor is increased when new API functions are added.
+- Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
 
 ## Improve Handling Multiple Separate Games
 
 Allow changing window icon/title and proper networking with varying BASEGAME.
 
-- Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
-- Done: Load window icon from windowicon32.imageext (Windows) or windowicon.ext (other platforms) from game search paths.
 - Done: Get base game(s) from [gameconfig.txt](https://github.com/zturtleman/spearmint/wiki/Gameconfig.txt) in fs_game directory.
+- Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
+- Done: Load window icon from windowicon32.png (Windows) or windowicon.png (GNU/Linux, other platforms) from game search paths. (This doesn't work on OS X though, icon from App Bundle is always used.)
 
 ## Extend Base Game (Q3A)
 
 As all games have to be ported to Spearmint, it's definitely worth improving the central core they share.
 
-- Done: Use clip region feature added from Tremulous.
+- Done: Use clip region feature from Tremulous for clipping scrolling text in Team Arena UI and scoreboard.
 - Done: Added "addbot random" to add a random bot. Also added to bot select in UI.
 - Done: Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
 
 Possibly, only benefits new maps:
 - Make more entity sounds configurable, based on code in Turtle Arena.
-- Ladder support, mainly so rtcw/et maps are navigable in Q3A. (Quake3 players lack animations for climbing ladders).
 - Fix func_train to be able to play sounds.
+- Ladder support, mainly so rtcw/et maps are navigable in Q3A. (Quake3 players lack animations for climbing ladders).
 
 ## Input
 
-- Possibly: Touch-screen controls (added in cgame/ui VM so mods can control them).
+- Possibly: Add touch-screen event API for cgame/ui VM.
 
 ## Sound
 
