@@ -2,7 +2,7 @@
 
 Roadmap subject to change. Spearmint 1.0 ETA Jan 2014. (It was June 2013, but was pushed back to add RTCW-MP and ET features.)
 
-The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make Spearmint as complete/flexible as I reasonably can make it.
+The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make all the large compatibility breaking changes now.
 
 ## Support More Engine Features (VM API calls, shaders, ...)
 Spearmint 1.0 may only have partial support for features from some of the listed game engine. The plan would be to add missing things later without breaking mod compatibility with 1.0.
@@ -37,15 +37,15 @@ Allow changing window icon/title and proper networking with varying BASEGAME.
 
 ## Extend Base Game (Q3A)
 
-As all games have to be ported to Spearmint, it's diffidently worth improving the central core they share.
+As all games have to be ported to Spearmint, it's definitely worth improving the central core they share.
 
 - Done: Use clip region feature added from Tremulous.
 - Done: Added "addbot random" to add a random bot. Also added to bot select in UI.
 - Done: Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
-- Make more entity sounds configurable, based on code in Turtle Arena.
 
-Possibly:
-- Ladder support (though, quake3 players lack animations for climbing ladders).
+Possibly, only benefits new maps:
+- Make more entity sounds configurable, based on code in Turtle Arena.
+- Ladder support, mainly so rtcw/et maps are navigable in Q3A. (Quake3 players lack animations for climbing ladders).
 - Fix func_train to be able to play sounds.
 
 ## Input
@@ -54,10 +54,10 @@ Possibly:
 
 ## Sound
 
-- Add support multiple listeners, mainly for splitscreen.
-  - SDL sound code supports this, but OpenAL sound code does not.
+- Add support for multiple listeners, mainly for splitscreen.
+  - Currently the internal sound mixer code supports this, but the OpenAL sound code does not.
 - Done: Add support for playing Ogg Opus sounds.
-- Use Opus, instead of Speex, for VOIP.
+- Possibly: Use Opus, instead of Speex, for VOIP.
 
 ## Video
 
@@ -66,18 +66,16 @@ Possibly:
 ## Models
 
 - Done: Add support for loading models in game to get tag locations.
-- Add support for modifying IQM skeletons in cgame, ui, and game for rendering / getting tags.
+- Possibly: Add support for modifying IQM skeletons in cgame/ui and game for rendering / getting tags.
 
 ## i10n
 
-- Add support for UTF-8 in game chat messages, only usable with games that use TrueType fonts.
+- Possibly: Add support for UTF-8 in game chat messages, only usable with games that use TrueType fonts.
 - Possibly: Support for translating server/client/game/cgame/ui using textget will be considered.
 
 ## Platforms
 
-- Add support for running client on Android.
-- Add support for running client on Ouya.
-- Add support for running client on GameStick.
+- Possibly: Add support for running client on Android, Ouya, and GameStick.
 
 ## Documentation
 
