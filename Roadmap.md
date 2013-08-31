@@ -56,7 +56,6 @@ Possibly:
 
 - Add support multiple listeners, mainly for splitscreen.
   - SDL sound code supports this, but OpenAL sound code does not.
-- Possibly: Add support for sound shaders similar to Doom 3 to cgame/ui vm.
 - Done: Add support for playing Ogg Opus sounds.
 - Use Opus, instead of Speex, for VOIP.
 
@@ -86,5 +85,4 @@ Possibly:
 - Document new/changed mod API functions (might try to document them all).
 - Exists: Document new entity types and new entity keys.
 - Exists: Document new shader stuff, like the new waveform types noise and random.
-- Document (yet-to-be-made) sound shader system.
 - Exists: Create credits list.
