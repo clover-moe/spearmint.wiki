@@ -1,13 +1,13 @@
 What's new in the different id Tech 3 engines? (And how they relate to Spearmint as I try to make an engine to run all the games.)
 
 Lines that start with...
-* Just a bullet aren't true of Spearmint.
-* SPEARMINT apply to Spearmint as well, and probably games using Spearmint.
-* NOTSPEARMINT does not and will not apply to Spearmint, for features decided not to be supported.
-* TURTLEARENA apply to Turtle Arena as well, but not Spearmint. (This means I'll probably merge it into Spearmint at some point.)
-* NOTIMPLEMENTED: Client/server for whatever game doesn't handle this system call (unusable) or just returns 0.
+* Just a bullet, does not apply to Spearmint.
+* SPEARMINT: feature exists in Spearmint.
+* NOTSPEARMINT: feature decided not to be supported in Spearmint.
+* TURTLEARENA: feature exists in Turtle Arena, but not Spearmint. (This means I'll probably merge it into Spearmint at some point.)
+* NOTIMPLEMENTED: Client/server for whatever game does not handle this system call (unusable) or just returns 0.
 
-This documentation is mainly focused on VM APIs, yet lacks notes of syscalls with modified arguments. tr_types.h and shaders for most games haven't been not documented here yet.
+This documentation is mainly focused on VM APIs, yet lacks notes of syscalls with modified arguments. tr_types.h and shaders for most games have not been not documented here yet.
 
 = Open Source =
 == ioquake3 ==
@@ -16,7 +16,7 @@ Way to much stuff to list. Some of it like off-server downloads had already been
 (Also, I'm less interested in the fixes and features I already have in Spearmint...)
 
 == Tremulous ==
-Status: I haven't review the game/cgame/ui outside of API.
+Status: I have not reviewed the game/cgame/ui outside of API.
 
 As far as I know, Tremulous was the first standalone open source id Tech 3 game.
 
@@ -68,7 +68,7 @@ Added client to cgame commands
 
 * Added support for showing news in the client (UI_GETNEWS)
 ** Uses cURL to get http://tremulous.net/clientnews.txt and put in cvar cl_newsString
-** ZTM: I'd want to makes the URL be set by UI (for mod support), but don't feel safe doing it. :-/
+** ZTM: I'd want to makes the URL be set by UI (for mod support), but I do not feel safe doing it. :-/
 **** Maybe if only allow UI to fetch a single URL per-load, it would be safer?
 * SPEARMINT: Added UI_R_SETCLIPREGION
 
@@ -88,7 +88,7 @@ Reviewed Debian's ioquake3 engine which supports running Open Arena.
 Engine has some small patches, game can run on unmodified ioq3?
 
 == Q3Rally ==
-Currently the engine doesn't add anything as far as I remember, unless it's ported from Turtle Arena. I'd really like to port Q3Rally to Spearmint someday, either as Q3Rally or a new game.
+Only things in the engine were ported from Turtle Arena iirc. I'd really like to port Q3Rally to Spearmint someday, either as Q3Rally or a new game.
 
 * SPEARMINT: Added trap call for Q_acos to game and ui
 * SPEARMINT: Added trap call for Q_asin to cgame, game, and ui
@@ -132,13 +132,13 @@ Review status: There are changes to the music command, and maybe some other stuf
 
 * SPEARMINT: Increased SDL sound freq to 44100.
 
-* HACK: There is a hack to avoid not having FS_GetFileList in cgame for spray logos, they put list in cvar in ui... (FS_GetFileList was added to Spearmint, so wouldn't need hack using it.)
+* HACK: There is a hack to avoid not having FS_GetFileList in cgame for spray logos, they put list in cvar in ui... (FS_GetFileList was added to Spearmint, so would not need hack.)
 
 * Notes that trap_addCommand is only available in cgame, they want to game.
 
 
 == Xreal ==
-I haven't reviewed Xreal much at all.
+I have not reviewed Xreal much at all.
 
 * Support for MD5 and Unreal Tournament 3 models.
 * Graphics enhancements.
@@ -183,7 +183,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 ** ZTM-NEW: Spearmint merged cgame/ui VMs, so UI can directly access strings in cgame now.
 ** ZTM-OLD: Get text from client (that cgame give to client using CG_LIMBOSTRING). Just add a ui console comment instead?
 * UI_CL_TRANSLATE_STRING
-** ZTM: I'd rather support "gettext" like Unvanquished instead. I don't want to support all the different translation systems in various id Tech 3 games. It may be possible to support RTCW-style translation in cgame/ui VM anyway though.
+** ZTM: I'd rather support "gettext" like Unvanquished instead. I do not want to support all the different translation systems in various id Tech 3 games. It may be possible to support RTCW-style translation in cgame/ui VM anyway though.
 * UI_CHECKAUTOUPDATE
 * UI_GET_AUTOUPDATE
 ** ZTM: Currently not planning to support updates via client, could add post-1.0 if I change my mind.
@@ -223,7 +223,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 ** ZTM: used for setting player origin to be used by client to make other players be NODRAW if not visible. I assume this is for anti-wallhack, which is pointless with open source client.
 
 * NOTSPEARMINT: CG_SENDMOVESPEEDSTOGAME
-** ZTM: ugly hack, based on idea that game and cgame will both run on same computer. (no dedicated servers.) useless for non RTCW-SP? I'd rather not support stuff that doesn't work in network games.
+** ZTM: ugly hack, based on idea that game and cgame will both run on same computer. (no dedicated servers.) Useless for non RTCW-SP? I'd rather not add support for stuff that does not work in network games.
 
 * CG_LOADCAMERA (note: commented out in q3 source)
 * CG_STARTCAMERA (note: commented out in q3 source)
@@ -253,7 +253,7 @@ ZTM: They're not worth adding to Spearmint.
 
 * NOTSPEARMINT: CG_GET_TAG
 	//	qboolean CG_GetTag( int clientNum, char *tagname, orientation_t *or );
-** ZTM: G_GETTAG -> client (CG_GET_TAG) -> cgame (doesn't work with dedicated server)
+** ZTM: G_GETTAG -> client (CG_GET_TAG) -> cgame (does not work with dedicated server)
 ** ZTM: Some usage of G_GETTAG is NPCs, but also used for headshots (has fallback for G_GETTAG returning false, so code works with dedicated servers).
 
 * NOTSPEARMINT: CG_CHECKCENTERVIEW
@@ -266,7 +266,7 @@ ZTM: They're not worth adding to Spearmint.
 * SPEARMINT: G_FS_WRITE (returns bytes written)
 * SPEARMINT: G_FS_RENAME
 * NOTSPEARMINT: G_GETTAG
-** ZTM: This just calls CG_GET_TAG to get info from cgame, which doesn't work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using... but will work as listen and dedicated server.
+** ZTM: This just calls CG_GET_TAG to get info from cgame, which does not work using dedicated server. It's a single player left over. Use Spearmint's game VM's trap_R_RegisterModel and trap_R_LerpTag instead? Requires more work server side, to know what frames client model is using... but will work as listen and dedicated server.
 
 * removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
 * removed:	BOTLIB_AAS_BBOX_AREAS (it's back in WolfET)
@@ -316,7 +316,7 @@ ZTM: They're not worth adding to Spearmint.
 == Wolf ET ==
 Wolf ET is a multiplayer only game built on-top of what seems to be a merger of RTCW SP and MP.
 
-WolfET didn't have bots enabled in released version, so bot code might be broke or maybe just couldn't get them to work for the game modes?
+WolfET does not have bots enabled in released version. Bot code might be broke, only intended for unfinished SP, or could not get them to work for the game modes?
 
 * Adds MDX and MDM formats
 * Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
@@ -339,7 +339,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * UI_S_FADESTREAMINGSOUND (also in RTCW SP)
 * UI_S_FADEALLSOUNDS (also in RTCW SP)
 * NOTSPEARMINT: UI_KEY_BINDINGTOKEYS (const char *binding, int *key1, int *key2);
-** ZTM: This isn't needed in Spearmint, the modified Key_GetKey allows doing this, plus allows more than two keys. So can easily do without this now.
+** ZTM: This is not needed in Spearmint, the modified Key_GetKey allows doing this, plus allows more than two keys. So can easily do without this now.
 ** ZTM: NOTE: WolfET creates hashes of all binds to it's faster to find them.
 * NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERCOUNT (also in RTCW SP/MP)
 * NOTIMPLEMENTED:UI_LAN_GETLOCALSERVERADDRESSSTRING (also in RTCWSP/MP)
@@ -469,7 +469,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 
 * NOTSPEARMINT: G_REGISTERSOUND,    // xkan, 10/28/2002 - register the sound
 * NOTSPEARMINT: G_GET_SOUND_LENGTH, // xkan, 10/28/2002 - get the length of the sound
-** ZTM: These are unused and I don't really want to add them...
+** ZTM: These are unused and I do not want to add them...
 
 * removed:	BOTLIB_AAS_ENABLE_ROUTING_AREA = 300,
 * removed:	BOTLIB_AAS_AREA_INFO,
@@ -493,7 +493,7 @@ WolfET didn't have bots enabled in released version, so bot code might be broke 
 * BOTLIB_AAS_LISTAREASINRANGE (hmm, sort of looks like another edit of AAS_NearestHideArea?)
 * BOTLIB_AAS_AVOIDDANGERAREA (...and another edit of AAS_NearestHideArea?)
 * BOTLIB_AAS_RETREAT (...and another edit of AAS_NearestHideArea?)
-** ZTM: not used in game, not sure what that means considering bot code wasn't enabled at release anyway.
+** ZTM: not used in game, not sure what that means considering bot code was not enabled at release anyway.
 * SPEARMINT(modified): BOTLIB_AAS_ALTROUTEGOALS
 ** ZTM: Calls same function as Q3's BOTLIB_AAS_ALTERNATIVE_ROUTE_GOAL, but takes less args. Q3's has better API imo.
 * NOTSPEARMINT: BOTLIB_AAS_SETAASBLOCKINGENTITY (also in RTCW SP/MP)
@@ -544,7 +544,7 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 * Adds new rendering types
 * TURTLEARENA: Add new animations.cfg option "soundpath", allows setting directory name for "sounds/players/MODELNAME/"
 ** ZTM: Added in Turtle Arena (but changed many data structs for holding/loading animations.cfg so not really easy to share between Speamint and Turtle Arena at the moment).
-* NOTSPEARMINT: SVF_SHIELD_BBOX -- changes how what bounds are bit packed in entityState_t::int solid and sets EF_SHIELD_BOX_X or EF_SHIELD_BOX_Y. (Spearmint sends all bounds, so this isn't needed.)
+* NOTSPEARMINT: SVF_SHIELD_BBOX -- changes how what bounds are bit packed in entityState_t::int solid and sets EF_SHIELD_BOX_X or EF_SHIELD_BOX_Y. (Spearmint sends all bounds, so this is not needed.)
 
 ====New cgame to client calls====
 
@@ -720,7 +720,7 @@ New client to UI menu commands
 
 * CG_R_DRAWROTATEPIC, // ZTM: Rotated at upper right
 * SPEARMINT(modified): CG_R_DRAWROTATEPIC2, // ZTM: Rotated at center
-** ZTM: Spearmint has RTCW's CG_R_DRAWROTATEDPIC which is center rotated, last 2 args are different order. I don't know this they rotate the same direction.
+** ZTM: Spearmint has RTCW's CG_R_DRAWROTATEDPIC which is center rotated, last 2 args are different order. I do not know if they rotate the same direction.
 
 * NOTSPEARMINT: CG_R_SETRANGEFOG, //linear fogging, with settable range -rww
 ** ZTM: Spearmint's view fog in refdef should handle use case for this. Though code might be useful for fixing GL fog mode, though RTCW might still be useful for that too.
@@ -731,7 +731,7 @@ New client to UI menu commands
 * CG_R_GET_BMODEL_VERTS,
 
 * NOTSPEARMINT: CG_R_GETDISTANCECULL,
-** ZTM: gets "distanceCull" from worldspawn, which cgame can access and get directly in cg_spawn.c. Though I haven't fully looked at usage in renderer and cgame. The renderer code distance limiting/culling looks similar to how rtcw and/or et handled global fog (and merged in Spearmint).
+** ZTM: gets "distanceCull" from worldspawn, which cgame can access and get directly in cg_spawn.c. Though I have not fully looked at usage in renderer and cgame. The renderer code distance limiting/culling looks similar to how rtcw and/or et handled global fog (and merged in Spearmint).
 
 * NOTSPEARMINT: CG_R_GETREALRES,
 ** ZTM: Can get it from glconfig instead.
@@ -786,7 +786,7 @@ New client to UI menu commands
 //rww - dynamic vm memory allocation!
 * CG_TRUEMALLOC,
 * CG_TRUEFREE,
-** ZTM: These aren't qvm compatible, so not planning to add at the moment.
+** ZTM: JA code for these is not qvm compatible. I've added my own trap_Alloc that works for qvms. No free yet though.
 
 // Ghoul2 API
 * CG_G2_LISTSURFACES,
@@ -1120,7 +1120,7 @@ New client to UI menu commands
 * GAME_NAV_FINDCOMBATPOINTWAYPOINTS,
 
 * NOTSPEARMINT: GAME_GETITEMINDEXBYTAG
-** ZTM: Unused and I don't have a use for it.
+** ZTM: Unused and I do not see a use for it.
 
 
 === JAMP (Xbox) ===
@@ -1226,7 +1226,7 @@ Could play, check SDKs, dump EXE/DLL strings, and look through pk3s.
 == Heavy Metal: F.A.K.K.² ==
 TODO: review this more.
 
-A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools. http://www.ritualistic.com/content.php/games/uber/features.php (Note: describes features that aren't present/used in FAKK from what I can tell, maybe in EF2 though?)
+A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools. http://www.ritualistic.com/content.php/games/uber/features.php (Note: describes features that are not present/used in FAKK from what I can tell, maybe in EF2 though?)
 
 * SPEARMINT: Adds new texture format (FTX) similar to uncompressed TGA.
 ** ZTM: I love this format. It's 8RGBA with a 12 byte header (width, height, has transparency).
@@ -1234,7 +1234,7 @@ A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. 
 * Adds "nextbundle" shader stage keyword, allows multi-texturing to be used for things besides lightmaps.
 * Tiki scripts, model, and animation formats.
 * Modified BSP format.
-** ZTM: No open source map compiler as far as I know. SDK has engine headers with lump names though. I haven't look to see if MoHAA uses same format, if it does then OpenMoHAA code could be used to load them.
+** ZTM: No open source map compiler as far as I know. SDK has engine headers with lump names though. I have not look to see if MoHAA uses same format, if it does then OpenMoHAA code could be used to load them.
 
 == Alice ==
 TODO: review this more. It reuses many features from FAKK. FTX, TIKI, no_mtex, nextbundle, ...
@@ -1249,7 +1249,7 @@ New
 * SPEARMINT: Adds if shaderlod > <0.0 to 1.0> .. endif to [[shaders]].
 
 == Elite Force 2 ==
-TODO: review this more. I haven't looked at it much at all.
+TODO: review this more. I have not looked at it much at all.
 
 UI designed is very similar to FAKK2.
 
