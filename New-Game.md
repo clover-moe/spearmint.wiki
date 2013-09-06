@@ -6,7 +6,7 @@ There is essentially no difference between a game and a mod.
 
 You may want to add new CTF/1FCTF/Overload sounds for splitscreen, see [[New Sounds]] page.
 
-Some cvars were moved from client to cgame, but haven't been renamed to keep Team Arena menu compatibility. (If you rename them, update q3_ui too).
+Some cvars that were moved from client to cgame have not been renamed to keep Team Arena menu compatibility. If you rename them, update q3_ui too.
 * cl_freelook -> cg_freelook
 * cl_run -> cg_run
 
@@ -54,6 +54,6 @@ If your engine cannot run Spearmint games;
   * Change HOMEPATH_NAME*. It will keep settings and games files separate from Spearmint-compatible games.
   * Change GAMENAME_FOR_MASTER. It will make your game is separated from other Spearmint games in the server browser.
 
-BASEGAME is the default loaded game. It only affects the default value for the fs_game console variable. You should keep it in sync with BASEGAME in Makefile. Changing it doesn't break Spearmint compatibility.
+BASEGAME is the default loaded game. It only affects the default value for the fs_game console variable. You should keep it in sync with BASEGAME in Makefile. Changing it does not affect compatibility with Spearmint.
 
 PRODUCT_VERSION in q_shared.h is used by Code::Blocks and MSVC projects. You should keep it in sync with PRODUCT_VERSION in Makefile.
