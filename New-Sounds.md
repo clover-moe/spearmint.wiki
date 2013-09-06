@@ -21,7 +21,7 @@ The flag return sound effects are played under the announcer saying "red flag re
 
 # Major
 
-These aren't "might be confusing". The announcer is non-specific/lies or silent. However they cannot be fixed without adding new sounds. How they are fixed is up to you.
+These are confusing. The announcer is non-specific/lies or silent. However they cannot be fixed without adding new sounds. How they are fixed is up to you.
 
 ## CTF / 1FCTF
 
@@ -124,7 +124,7 @@ CG_AddBufferedSound( cgs.media.redTeamTookBlueFlagSound );
 					}
 ```
 
-If you don't care to continue to use the "your team" and "enemy team" sounds (which might seem inconsistent with per-team sounds):  ***I think this is the best option, though it does change the game for non-splitscreen.***
+If you do not want to continue to use the "your team" and "enemy team" sounds (which might seem inconsistent with per-team sounds):  ***I think this is the best option, though it does change the game for non-splitscreen.***
 ```c
 				case GTS_RED_TAKEN: // CTF: red team took blue flag, 1FCTF: blue team took the neutral flag
 					/** if this player picked up the flag then a sound is played in CG_CheckLocalSounds **/
@@ -157,7 +157,7 @@ There are many ways to do it, feel free to do it however or leave it as is, at l
 
 Feel free to remove the "ZTM: NOTE:" comments about the sound issues after you fix them.
 
-If you don't use yourTeamTookEnemyFlagSound, enemyTookYourFlagSound, yourTeamTookTheFlagSound, or enemyTookTheFlagSound feel free to remove them from cg_local.h and cg_main.c.
+If you do not use yourTeamTookEnemyFlagSound, enemyTookYourFlagSound, yourTeamTookTheFlagSound, or enemyTookTheFlagSound feel free to remove them from cg_local.h and cg_main.c.
 
 ## You Have The Flag
 
@@ -335,7 +335,7 @@ You could opt to always play the red and blue versions even if no local player i
 					break;
 ```
 
-If you still want to use yourBaseIsUnderAttackSound, see below. Though it might be strange to use "your team" and whatever the color of the other team is. Could add an additional "enemy base under attack" for when don't have any local players on that team but have some on the other team...
+If you still want to use yourBaseIsUnderAttackSound, see below. Though it might be strange to use "your team" and whatever the color of the other team is. You could add an additional "enemy base under attack" for when there are no local players on that team but have some on the other team...
 ```c
 				case GTS_REDOBELISK_ATTACKED: // Overload: red obelisk is being attacked
 					if (redTeam && !blueTeam) {
@@ -363,4 +363,4 @@ There are many ways to do it, feel free to do it however or leave it as is, at l
 
 Feel free to remove the "ZTM: NOTE:" comments about the sound issues after you fix them.
 
-If you don't use yourBaseIsUnderAttackSound, feel free to remove it from cg_local.h and cg_main.c.
+If you do not use yourBaseIsUnderAttackSound, feel free to remove it from cg_local.h and cg_main.c.
