@@ -38,11 +38,11 @@ textures/name
 `mtex`, `vertexlight`, and `detail` also support `!` prefix in Spearmint that works the same as `no` prefix.
 
 #### Cvars
-If the token after the `if` isn't a recognized keyword, Spearmint assumes it's a console variable name. If console variable doesn't exist, uses value of 0.
+If the token after the `if` is not a recognized keyword, Spearmint assumes it's a console variable name.
 
 Examples:
-* `if com_blood` -- check if cvar is not 0.
-* `if !com_blood`, `if nocom_blood` -- check if cvar is 0 or does not exist.
+* `if com_blood` -- check if cvar exists and is not 0.
+* `if !com_blood`, `if nocom_blood` -- check if cvar does not exist or is 0.
 
 There is currently no way to compare cvars to values besides 0.
 
@@ -71,7 +71,7 @@ RTCW / ET | 1.0
 
 ### noFog (Origin: RTCW)
 
-Don't apply fog effect to shader.
+Do not apply fog effect to shader.
 
 Usage: `noFog`
 
@@ -93,7 +93,7 @@ Usage: `linearFogParms ( <red> <green> <blue> ) <depthForOpaque>`
 
 red/green/blue should be in range of 0.0 to 1.0.
 
-Added because WolfET changed fogParms to use linear fog, which doesn't look good using shaders with depthForOpaque meant for exp (e.g. Q3A, RTCW).
+Added because WolfET changed fogParms to use linear fog, which does not look good using shaders with depthForOpaque meant for exp (e.g. Q3A, RTCW).
 
 FIXME: This will not work when compiling new maps. q3map2 needs to be modified so it makes a fog volume in the map BSP for linearFogParms. As a work around could have a fogParms line followed by a linearFogParms line (q3map2 should add fog volume to BSP and Spearmint should use linear fog).
 
@@ -109,7 +109,7 @@ If the last value is less than or equal to 1, it is the density for exponential 
 
 Note: Another option for adding global fog is to use "_fog" or "fog" key set to a global fog shader name in worldspawn which q3map2 turns into global fog in the BSP. Fogvars seems simpler to use, ET style global fog is fully supported for ET map compatibility however.
 
-You may be asking yourself: why wouldn't I use ET style global fog since it's newer and better, right? Apparently it was easier to add global fog in q3map2 than in the engine. Spearmint adds a fake global fog for maps using fogvars, so the result is the same. (fogvars in RTCW/ET use OpenGL fogging, whereas in ET style global fog was software. Both are software in Spearmint, using the ET code.)
+As far as I know, there are no benefits for using ET style global fog in Spearmint. Apparently it was easier to add global fog for ET in q3map2 than in the engine. Spearmint adds a fake global fog for maps using fogvars, so the result is the same. fogvars in RTCW/ET use OpenGL fogging, whereas in ET style global fog was software. Both are software in Spearmint, using the ET code.
 
 ### viewfogvars
 
@@ -135,7 +135,7 @@ New in Spearmint (there are TODOs for this in RTCW): If the last value is 0, the
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
-Note: You cannot just change waterfogvars to viewfogvars in a shader. RTCW/ET didn't require water to be a separate brush (only supported one water fog per-map) so maps probably require changes to use viewfogvars.
+Note: You cannot just change waterfogvars to viewfogvars in a shader. RTCW/ET did not require water to be a separate brush (only supported one water fog per-map) so maps probably require changes to use viewfogvars.
 
 ### skyfogvars (Origin: RTCW)
 Sets the sky fog.
@@ -178,8 +178,8 @@ Common usage for map textures: (should probably delete the comments if you use t
 textures/path/to/coolness
 {
 	cull twosided // render front and back of image (implied by implicitMask in engine, but I think it's still needed for q3map2)
-	nomipmaps // don't make image blurry, may or may not look good depending on the image. Usually map textures have mipmaps enabled
-	surfaceparm nomarks // no bullet marks, useful if you want to give the illusion that the invisible part of the image "doesn't exist" in the world
+	nomipmaps // do not blur image, may or may not look good depending on the image. Usually map textures have mipmaps enabled
+	surfaceparm nomarks // no bullet marks, useful if you want to give the illusion that the invisible part of the image "does not exist" in the world
 	surfaceparm alphashadow // tell q3map2 to cast alpha-blend shadows
 	surfaceparm pointlight // tell q3map2 to make this vertex lit instead of lightmapped, quite a few WolfET masked shaders use this
 	surfaceparm trans // tell q3map2 to compute visibility through this image.
@@ -192,7 +192,7 @@ Common usage for other shaders
 ```
 textures/path/to/coolness
 {
-	nomipmaps // don't make image blurry, may or may not look good depending on the image. Usually map textures have mipmaps enabled
+	nomipmaps // blur image, may or may not look good depending on the image. Usually map textures have mipmaps enabled
 	implicitMask -
 }
 ```
