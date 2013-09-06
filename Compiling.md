@@ -40,13 +40,13 @@ Run `make PLATFORM=mingw32`
 2. Build Release Win32 or Debug Win32
 
 ###Visual C++ (2008)
-Doesn't work.
+Building does not work.
 * SDL lib needs updating?
 * Need to update for cgame-ui VM merger.
 
 Project directory: `misc/msvc/`
 
 ###Visual C++ (2010)
-Doesn't work. There are project files from ioq3 that could be updated for Spearmint though.
+Building does not work. There are project files from ioq3 that could be updated for Spearmint though.
 
 Project directory: `misc/msvc10/`
