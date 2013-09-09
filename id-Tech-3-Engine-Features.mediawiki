@@ -174,7 +174,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * SPEARMINT: UI_FS_DELETEFILE
 **ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * SPEARMINT: UI_R_ADDPOLYSTOSCENE
-* UI_R_ADDCORONATOSCENE
+* SPEARMINT: UI_R_ADDCORONATOSCENE
 * NOTIMPLEMENTED: UI_LAN_GETLOCALSERVERCOUNT
 * NOTIMPLEMENTED: UI_LAN_GETLOCALSERVERADDRESSSTRING
 * NOTIMPLEMENTED: UI_LAN_GETGLOBALSERVERCOUNT
@@ -212,7 +212,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * SPEARMINT: CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
 ** ZTM: Neat, I've wanted this. Well, this is much more limited than I wanted.. so I also added surfaceNum from trace_t, for use with trap_R_GetSurfaceShader.
 
-* CG_R_ADDCORONATOSCENE
+* SPEARMINT: CG_R_ADDCORONATOSCENE
 
 * NOTSPEARMINT: CG_R_SETFOG
 ** ZTM: Not needed in Spearmint, fog is set in refdef_t with get syscalls for global and water fog values.
@@ -334,7 +334,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 ** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * NOTIMPLEMENTED: UI_FS_COPYFILE
 * SPEARMINT: UI_R_ADDPOLYSTOSCENE (also in RTCW SP/MP)
-* UI_R_ADDCORONATOSCENE (also in RTCW SP/MP)
+* SPEARMINT: UI_R_ADDCORONATOSCENE (also in RTCW SP/MP)
 * SPEARMINT: UI_R_DRAW2DPOLYS
 * UI_S_FADESTREAMINGSOUND (also in RTCW SP)
 * UI_S_FADEALLSOUNDS (also in RTCW SP)
@@ -392,7 +392,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 ** ZTM: see note for RTCW MP.
 * SPEARMINT: CG_R_ADDPOLYBUFFERTOSCENE
 
-* CG_R_ADDCORONATOSCENE (also in RTCW SP/MP)
+* SPEARMINT: CG_R_ADDCORONATOSCENE (also in RTCW SP/MP)
 
 * NOTSPEARMINT: CG_R_SETFOG (also in RTCW SP/MP)
 * NOTSPEARMINT: CG_R_SETGLOBALFOG
