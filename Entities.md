@@ -40,7 +40,7 @@ Model placed in the game at runtime (rather than in the bsp).
 Note: Currently it is just loaded by cgame, like static misc_gamemodels in ET.
 
 ## corona (Origin: RTCW)
-Adds corona (aka flare) at a given point.
+Add a corona at a given point. Corona rendering is essentially the same as BSP flares.
 
 * `targetname` `<name>` Triggering the entity will toggle it on and off.
 * If `spawnflags` is 1, it starts off.
@@ -48,6 +48,8 @@ Adds corona (aka flare) at a given point.
 * `color` or `_color` `<r> <g> <b>` sets the corona color. RGB should be in range 0.0 to 1.0. (Note: `0.0 0.0 0.0` will be forced to white instead of black.)
 
 ## dlight (Origin: RTCW)
+
+Add a real-time dynamic light at a given point. Useful for turning lights on and off in real-time or changing/flickering light effect.
 
 ```c
 /*QUAKED dlight (0 1 0) (-12 -12 -12) (12 12 12) FORCEACTIVE STARTOFF ONETIME
