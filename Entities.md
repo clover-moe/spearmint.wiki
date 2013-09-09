@@ -23,7 +23,7 @@ If this entity is "visible" (in player's PVS) then it's target is forced to be a
 You should have each dummy only point at one entity (however, it's okay to have many dummies pointing at one entity).
 
 ## misc_vis_dummy_multiple (Origin: WolfET)
-Point target_speaker entities to this. See target_speaker for more info.
+Used on target_speaker entities. See target_speaker for more info.
 
 ## misc_gamemodel (Origin: RTCW)
 Model placed in the game at runtime (rather than in the bsp).
@@ -41,5 +41,9 @@ Note: Currently it is just loaded by cgame, like static misc_gamemodels in ET.
 
 # New Entity Settings
 ## target_speaker
-### spawnflags & 16 (Origin: WolfET)
-spawnflags & 16 now targets misc_vis_dummy_multiple, so that if the vis dummy is in players vis speaker will be sent.
+### spawnflags 16 (Origin: WolfET)
+spawnflags bit 16 is used for allow one misc_vis_dummy_multiple entity to cause multiple target_speaker entities to be sent to client.
+
+If a misc_vis_dummy_multiple entity is in players PVS, all the speakers targeting it with spawmflags bit 16 set will be sent.
+
+On each target_speaker set `spawnflags 16` and `target <some name>`. On one misc_vis_dummy_multiple set `targetname <the same name>`.
