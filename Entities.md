@@ -2,7 +2,7 @@ New entities and entity settings not found in Quake III Arena 1.32b or ioquake3.
 
 # New General Entity Keys
 ## !gametypes (Origin: Open Arena)
-Similar to "gamtypes", it contain list of game types to NOT spawn the entity in. Gametype names should be separated with a comma or space.
+Similar to "gametypes", it contain list of game types to NOT spawn the entity in. Gametype names should be separated with a comma or space.
 
 Example: "!gametype" "ctf,ffa"
 
@@ -38,6 +38,53 @@ Model placed in the game at runtime (rather than in the bsp).
 ```
 
 Note: Currently it is just loaded by cgame, like static misc_gamemodels in ET.
+
+## corona (Origin: RTCW)
+Adds corona (aka flare) at a given point.
+
+* `targetname` `<name>` Triggering the entity will toggle it on and off.
+* If `spawnflags` is 1, it starts off.
+* `scale` sets _scale_ of the corona (it's multiplied times r_flareSize at run time).
+* `color` or `_color` `<r> <g> <b>` sets the corona color. RGB should be in range 0.0 to 1.0. (Note: `0.0 0.0 0.0` will be forced to white instead of black.)
+
+## dlight (Origin: RTCW)
+
+```c
+/*QUAKED dlight (0 1 0) (-12 -12 -12) (12 12 12) FORCEACTIVE STARTOFF ONETIME
+"style": value is an int from 1-19 that contains a pre-defined 'flicker' string.
+"stylestring": set your own 'flicker' string.  (ex. "klmnmlk"). NOTE: this should be all lowercase
+Stylestring characters run at 10 cps in the game. (meaning the alphabet, at 24 characters, would take 2.4 seconds to cycle)
+"offset": change the initial index in a style string.  So val of 3 in the above example would start this light at 'N'.  (used to get dlights using the same style out of sync).
+"atten": offset from the alpha values of the stylestring.  stylestring of "ddeeffzz" with an atten of -1 would result in "ccddeeyy"
+Use color picker to set color or key "color".  values are 0.0-1.0 for each color (rgb).
+FORCEACTIVE     - toggle makes sure this light stays alive in a map even if the user has r_dynamiclight set to 0.
+STARTOFF        - means the dlight doesn't spawn in until ent is triggered
+ONETIME         - when the dlight is triggered, it will play through it's cycle once, then shut down until triggered again
+"shader" name of shader to apply
+"sound" sound to loop every cycle (this actually just plays the sound at the beginning of each cycle)
+
+styles:
+1 - "mmnmmommommnonmmonqnmmo"
+2 - "abcdefghijklmnopqrstuvwxyzyxwvutsrqponmlkjihgfedcba"
+3 - "mmmmmaaaaammmmmaaaaaabcdefgabcdefg"
+4 - "ma"
+5 - "jklmnopqrstuvwxyzyxwvutsrqponmlkj"
+6 - "nmonqnmomnmomomono"
+7 - "mmmaaaabcdefgmmmmaaaammmaamm"
+8 - "aaaaaaaazzzzzzzz"
+9 - "mmamammmmammamamaaamammma"
+10 - "abcdefghijklmnopqrrqponmlkjihgfedcba"
+11 - "mmnommomhkmmomnonmmonqnmmo"
+12 - "kmamaamakmmmaakmamakmakmmmma"
+13 - "kmmmakakmmaaamammamkmamakmmmma"
+14 - "mmnnoonnmmmmmmmmmnmmmmnonmmmmmmm"
+15 - "mmmmnonmmmmnmmmmmnonmmmmmnmmmmmmm"
+16 - "zzzzzzzzaaaaaaaa"
+17 - "zzzzzzzzaaaaaaaaaaaaaaaa"
+18 - "aaaaaaaazzzzzzzzaaaaaaaa"
+19 - "aaaaaaaaaaaaaaaazzzzzzzz"
+*/
+```
 
 # New Entity Settings
 ## target_speaker
