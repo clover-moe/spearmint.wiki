@@ -4,10 +4,10 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 
 ## Features
 - Four player splitscreen, offline and in network games.
-- Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, and World of Padman.
+- Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, World of Padman, and Turtle Arena.
 - Additional [[shader|Shaders]] settings.
-- Moved a lot of the bot AI from server to Game VM, gives games/mods more control.
-- Modified pure pk3 system, [[PAKSUMS]].
+- Merged UI VM into CGame VM, easier to modify and uses less resources.
+- Moved a lot of code from server and client to Game and CGame VMs; including [console](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/zturtleman/spearmint/tree/master/code/game).
 - Removed code not needed for standalone games (CD Key handling, authentication server code, sending pk3 checksums to server, and PunkBuster UI code).
 - Ogg Opus, Ogg Vorbis, FreeType support enabled by default. Source and headers included in local source tree for easy compiling.
 
