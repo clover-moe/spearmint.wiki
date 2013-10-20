@@ -158,13 +158,17 @@ I have not reviewed Xreal much at all.
 
 === RTCW-SP ===
 
-I've hardly reviewed SP, this section will note additions/changes from RTCW MP.
+I've hardly reviewed SP, this section will only note additions/changes from RTCW MP!
 
 * Savegames (loadgame and savegame commands in server, Turtle Arena moved them to game and ui VM.)
 ** ZTM: Turtle Arena has code based on RTCW for savegames in game and ui. No engine changes are needed.
 
 ====New game to server calls====
 * G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
+
+====New server to game calls====
+* NOTSPEARMINT: GAME_GETMODELINFO
+** ZTM: Takes pointers from cgame and set them to point at memory in game (so avoid duplicate loading and memory for model text files). Not demo or QVM friendly. For demos, no game VM is loaded. So you have to put fallback loading code in cgame to support demos. QVMs can use fallback code for demos. (I added fallback code to iortcw SP for demos/QVMs.)
 
 === RTCW-MP ===
 
