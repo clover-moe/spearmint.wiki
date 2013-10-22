@@ -73,7 +73,7 @@ Return to Castle Wolfenstien (MP) | no | renderer, cgame, ui (maybe others) | Wo
 Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
 World of Padman       | no | need to fully review the client/server code | Added new WoP vm API calls, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
-Elite Force (MP)      | no  | renderer (maybe others) | Added new shader waveforms, noise and random. Probably not going to be fully compatible, because mod code SDK license forbids using with different game or whatever | no
+[[Elite Force (MP)|EliteForce]]      | no  | mp3, renderer (maybe others) | Added new shader waveforms, noise and random. May not be fully compatible, because mod code SDK license forbids using with different game or whatever | no
 Jedi Outcast (MP)     | no | all | It's not clear if code is GPLv2 or GPLv2+ (Spearmint is GPLv3+), might not be able to include code from it. Though it's unlikely I would want to add all the required features at this point anyway. | no
 Jedi Academy (MP)     | no | all | Same status as Jedi Outcast | no
 
