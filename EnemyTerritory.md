@@ -24,3 +24,5 @@ EnemyTerritory is a union of RTCW SP/MP. See stuff for [[RTCW-MP]].
 ## Renderer
 * MDX (skeleton), MDM (mesh)
 * Project Decals
+* Vertexlight ball dlight support -- the way ET does dlights.
+
