@@ -68,9 +68,9 @@ Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Need system traps for getting news (ui) and sending game stats to master server (game) | Not started
 Turtle Arena / Extraordinary Beat X | no  | unsure | Working on it, hopefully done before end of 2013 | Native
-Return to Castle Wolfenstien (SP) | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
-Return to Castle Wolfenstien (MP) | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
-Wolfenstien: Enemy Territory | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
+[[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
+[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
+[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
 World of Padman       | no | need to fully review the client/server code | Added new WoP vm API calls, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
 [[Elite Force (MP)|EliteForce]]      | no  | mp3, renderer (maybe others) | Added new shader waveforms, noise and random. May not be fully compatible, because mod code SDK license forbids using with different game or whatever | no
