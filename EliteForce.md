@@ -1,6 +1,6 @@
 Elite Force Multiplayer Engine notes (based on Thilo's stvef holomatch patch for ioquake3).
 
-The EF MP game logic / UI code currently is only available under an EULA that cannot be used with Spearmint. So even if EF MP was fulled supported by the Spearmint engine, *one cannot release a port of EF MP for Spearmint*.
+The EF MP game logic / UI code currently is only available under an EULA that cannot be used with Spearmint which is GPLv3+ (with additional terms from RTCW/ET).
 
 ## Missing from Spearmint Engine
 
@@ -12,7 +12,7 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 * Added RF_FULLBRIGHT
 * Added RF_FORCE_ENT_ALPHA
 
-* ZTM: Q3 has 256, ET (and Spearmint) have 512. All the EF MP maps load in Spearmint with current settings. I haven't checked EF SP maps, I suppose user EF MP maps could have more. :unsure:
+* ZTM: Q3 has 256, ET (and Spearmint) have 512. All the EF MP maps load in Spearmint with current settings. I haven't checked EF SP maps. I suppose user EF MP maps could have more. Unsure what to do with this.
 ```
 +	#define	MAX_SUBMODELS			8192
 +	#define	BOX_MODEL_HANDLE		MAX_SUBMODELS-1
