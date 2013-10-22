@@ -5,12 +5,12 @@ RTCW-MP engine features missing from Spearmint.
 * auto update
 * open URL
 
-## ZTM: Does MP need these API calls?
+## Missing CGame API calls
 * trap_S_StartSoundEx
-* trap_S_GetVoiceAmplitude (not used in MP, used in SP)
-* trap_S_StartStreamingSound
+* trap_S_StartStreamingSound (not sure if it's used by MP, I know SP does.)
 
-## Only used by SP?
+## Missing API calls that are only used by SP?
+* trap_S_GetVoiceAmplitude (not used in MP, used in SP)
 * spline camera support (only needed for SP afaik)
 * get tag (only needed for SP, plus I want to redo the VM code so it isn't needed)
 * missing some bot system calls (only needed for SP, MP doesn't have bots)
@@ -21,5 +21,5 @@ RTCW-MP engine features missing from Spearmint.
 * some stuff from tr_types.h
 * unknown other things?
 
-## port notes
-* Console background should be changed for RTCW-MP in CGame VM.
+## Port notes
+* Console background needs to be changed for RTCW-MP in CGame VM.
