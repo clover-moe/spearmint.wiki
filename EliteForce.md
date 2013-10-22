@@ -12,7 +12,9 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 * Added RF_FULLBRIGHT
 * Added RF_FORCE_ENT_ALPHA
 
-* ZTM: Q3 has 256, ET (and Spearmint) have 512. All the EF MP maps load in Spearmint with current settings. I haven't checked EF SP maps. I suppose user EF MP maps could have more. Unsure what to do with this.
+* ZTM: Q3 has 256, JK2/JA/ET/Spearmint have 512. All the EF MP maps load in Spearmint with current settings. I haven't checked EF SP maps. I suppose user EF MP maps could have more. Unsure what to do with this.
+  * Hmm, sounds like it was 256 in EF. :unsure if SP or MP or both: http://www.ritualistic.com/forums/showthread.php?t=10908
+  * Ah, it doesn't directly cause more memory usage. It's safe to increase. q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).
 ```
 +	#define	MAX_SUBMODELS			8192
 +	#define	BOX_MODEL_HANDLE		MAX_SUBMODELS-1
