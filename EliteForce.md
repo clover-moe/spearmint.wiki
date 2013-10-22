@@ -1,0 +1,167 @@
+Elite Force Multiplayer Engine notes (based on Thilo's stvef holomatch patch for ioquake3).
+
+The EF MP game logic / UI code currently is only available under an EULA that cannot be used with Spearmint. So even if EF MP was fulled supported by the Spearmint engine, *one cannot release a port of EF MP for Spearmint*.
+
+## Missing from Spearmint Engine
+
+* MP3 support.
+  * There is an ioq3 patch for libmad support. Not planning to add before MP3 is free to use. Maybe in 2017?
+
+* Quite a few new refent types.
+
+* Added RF_FULLBRIGHT
+* Added RF_FORCE_ENT_ALPHA
+
+* ZTM: Q3 has 256, ET (and Spearmint) have 512. All the EF MP maps load in Spearmint with current settings. I haven't checked EF SP maps, I suppose user EF MP maps could have more. :unsure:
+```
++	#define	MAX_SUBMODELS			8192
++	#define	BOX_MODEL_HANDLE		MAX_SUBMODELS-1
++	#define CAPSULE_MODEL_HANDLE		BOX_MODEL_HANDLE-2
+```
+
+* ZTM: I need to find out what these do.
+```
+-#define	MAX_FACETS			1024
+-#define	MAX_PATCH_PLANES	2048
++#define	MAX_FACETS			4096
++#define	MAX_PATCH_PLANES	8192
+```
+
+* ZTM: New system call for registering shader to use on world model (for ctf flags iirc)
+```
++        CG_R_REGISTERSHADER3D,  //59
++        CG_CVAR_SET_NO_MODIFY,  // 60 // ZTM: just returns 0 in iostvef
+...
++	case CG_R_REGISTERSHADER3D:
++		return re.RegisterShader3D( VMA(1) );
++	case CG_CVAR_SET_NO_MODIFY:
++		return qfalse;
+```
+
+* ZTM: hmm, what exactly does this do? should I change it in Spearmint? could set in EF CGame VM, wouldn't reset correctly using cvar_restart though.
+```
++#ifdef ELITEFORCE
++	cl_maxpackets = Cvar_Get ("cl_maxpackets", "43", CVAR_ARCHIVE );
++#else
+ 	cl_maxpackets = Cvar_Get ("cl_maxpackets", "30", CVAR_ARCHIVE );
++#endif
+```
+
+## Porting Notes
+These don't require changes to the Spearmint Engine.
+
+* ZTM: Q3 uses com_errorMessage cvar for this. EF CGame will need to check if com_errorMessage cvar is set and run err_dialog itself. May want to remove "Server disconnected - " from com_errorMessage.
+```
+ 		// https://zerowing.idsoftware.com/bugzilla/show_bug.cgi?id=552
+ 		// allow server to indicate why they were disconnected
+ 		if ( argc >= 2 )
++		{
++			#ifdef ELITEFORCE
++			Cbuf_AddText(va("err_dialog \"%s\"", Cmd_Argv(1)));
++			#endif
+ 			Com_Error( ERR_SERVERDISCONNECT, "Server disconnected - %s", Cmd_Argv( 1 ) );
++		}
+ 		else
++		{
++			#ifdef ELITEFORCE
++			Cbuf_AddText(va("err_dialog \"%s\"", Cmd_Argv(1)));
++			#endif
+ 			Com_Error( ERR_SERVERDISCONNECT, "Server disconnected" );
++		}
+```
+
+* ZTM: Can make EF use indexes like Q3. It might be nice to get strings (i.e. UDP) from Spearmint engine, but not sure duplicate them for each server is a great idea.
+```
++#ifdef ELITEFORCE
++			Info_SetValueForKey( cl_pinglist[i].info, "nettype", str);
++#else
++			Info_SetValueForKey( cl_pinglist[i].info, "nettype", va("%d", type));
++#endif
+```
+
+* ZTM: Can do in CGame VM.
+```
+ 	case CG_S_STARTBACKGROUNDTRACK:
+-		S_StartBackgroundTrack( VMA(1), VMA(2) );
++#ifdef ELITEFORCE
++		if(!VMA(1) || !*((char *) VMA(1)))
++			S_StopBackgroundTrack();
++		else
++#endif
++			S_StartBackgroundTrack(VMA(1), VMA(2));
+```
+
+* Missing DEUTSCH sound support. Possible to do in CGame VM though.
+```
++#ifdef ELITEFORCE
++int sem = qtrue;
++#define VOXDIR "sound/voice"
++
++void *S_MangleNameEF(char *filename, snd_info_t *info)
++{
++	char localName[MAX_QPATH];
++
++	if(
++	    !Q_strncmp(filename, VOXDIR, ARRAY_LEN(VOXDIR) - 1) &&
++	    !Q_stricmp(Cvar_VariableString("s_language"), "DEUTSCH")
++	  )
++	{
++		Q_strncpyz(localName, filename, MAX_QPATH - 10);
++	
++		localName[8] = 'x';
++		localName[9] = '_';
++		localName[10] = 'd';
++	
++		return S_CodecGetSound(localName, info);
++	}
++
++	return NULL;
++}
++#endif
++
+```
+
+* ZTM: Add wrapper in gamecode since we won't run original qvms
+```
++#ifdef ELITEFORCE
++	// obviously Raven fucked this up. They seem to expect a SURF_NOIMPACT flag if the trace
++	// went through to the end, or the game will crash when firing the dreadnought weapon and
++	// it doesn't hit anything.
++	tw.trace.surfaceFlags = SURF_NOIMPACT;
++#endif
+```
+
+* ZTM: Console changes, can do in CGame VM (now that console has been moved there).
+```
++#ifdef ELITEFORCE
++	cls.charSetShader = re.RegisterShaderNoMip( "gfx/2d/charsgrid_med" );
++#else
+ 	cls.charSetShader = re.RegisterShader( "gfx/2d/bigchars" );
++#endif
+...
++		#ifdef ELITEFORCE
++		color[0] = 0;
++		color[1] = 0;
++		color[2] = 0;
++		color[3] = 0.85;
++		re.SetColor(color);
++		#endif
+ 		SCR_DrawPic( 0, 0, SCREEN_WIDTH, y, cls.consoleShader );
+```
+
+* ZTM: Dummy sound. Set in Spearmint's gameconfig.txt.
+```
++#ifdef ELITEFORCE
++		S_Base_RegisterSound("sound/null.wav", qfalse); // Eliteforce specific sound.
++#else
+ 		S_Base_RegisterSound("sound/feedback/hit.wav", qfalse);		// changed to a sound in baseq3
++#endif
+
++#ifdef ELITEFORCE
++	default_sfx = S_AL_BufferFind("sound/null.wav");
++#else
+ 	default_sfx = S_AL_BufferFind("sound/feedback/hit.wav");
++#endif
+```
+
+* Game VM has old BotSetChatName code, would need to update using newer Q3 code.
