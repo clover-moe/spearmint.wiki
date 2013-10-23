@@ -161,7 +161,7 @@ These don't require changes to the Spearmint Engine.
 
 ## iostvef Difference Note
 
-* ZTM: MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities. B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255). I increased to MAX_SUBMODELS to 1024 and fixed cgame/network issues. See d1c612ee3623a6b25050f0c913a713184f7cf859.
+* ZTM: MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities. B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so won't work correct in cgame. I increased MAX_SUBMODELS to 1024 and fixed cgame/network issues. See d1c612ee3623a6b25050f0c913a713184f7cf859.
   * All the EF MP maps load in Spearmint with MAX_SUBMODELS 512. I haven't checked EF SP maps. I suppose user EF MP maps could have more.
   * Sounds like it was 256 in EF. :unsure if SP or MP or both: http://www.ritualistic.com/forums/showthread.php?t=10908
   * q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).
