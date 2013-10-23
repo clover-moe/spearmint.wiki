@@ -12,15 +12,6 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 * Added RF_FULLBRIGHT
 * Added RF_FORCE_ENT_ALPHA
 
-* ZTM: Q3 has 256, JK2/JA/ET/Spearmint have 512. All the EF MP maps load in Spearmint with current settings. I haven't checked EF SP maps. I suppose user EF MP maps could have more. Unsure what to do with this.
-  * Hmm, sounds like it was 256 in EF. :unsure if SP or MP or both: http://www.ritualistic.com/forums/showthread.php?t=10908
-  * Ah, it doesn't directly cause more memory usage. It's safe to increase. q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).
-```
-+	#define	MAX_SUBMODELS			8192
-+	#define	BOX_MODEL_HANDLE		MAX_SUBMODELS-1
-+	#define CAPSULE_MODEL_HANDLE		BOX_MODEL_HANDLE-2
-```
-
 * ZTM: I need to find out what these do.
 ```
 -#define	MAX_FACETS			1024
@@ -167,3 +158,15 @@ These don't require changes to the Spearmint Engine.
 ```
 
 * Game VM has old BotSetChatName code, would need to update using newer Q3 code.
+
+## iostvef Difference Note
+
+* ZTM: MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities. B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255). I increased to MAX_SUBMODELS to 1024 and fixed cgame/network issues. See d1c612ee3623a6b25050f0c913a713184f7cf859.
+  * All the EF MP maps load in Spearmint with MAX_SUBMODELS 512. I haven't checked EF SP maps. I suppose user EF MP maps could have more.
+  * Sounds like it was 256 in EF. :unsure if SP or MP or both: http://www.ritualistic.com/forums/showthread.php?t=10908
+  * q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).
+```
++	#define	MAX_SUBMODELS			8192
++	#define	BOX_MODEL_HANDLE		MAX_SUBMODELS-1
++	#define CAPSULE_MODEL_HANDLE		BOX_MODEL_HANDLE-2
+```
