@@ -1,6 +1,6 @@
-RTCW-SP engine features missing from Spearmint.
+RTCW-SP engine features missing from Spearmint. Probably incomplete.
 
-See [[RTCW-MP]].
+See [[RTCW-MP]] and [[EnemyTerritory]].
 
 ## Additional API calls
 * More sound VM API calls.
