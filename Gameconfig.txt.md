@@ -13,3 +13,19 @@ Example for mod using content from Quake III and Team Arena:
 addGameDir missionpack
 addGameDir baseq3
 ```
+
+# addLoadingScreen
+Adds a loading screen for the client to display at startup and vid_restart. The image will always be drawn aspect correct and entirely on the screen. You set the background color that is seen when image is different aspect than window.
+
+You can add 200 different ones. Each time loading screen is shown the next one is used. You can control the next displayed loading screen by setting the cl_loadingScreenIndex cvar (starts at 0). CGame could cause it to reset when it gets to a certain value, allowing more screen to be available over time. CGame could set it to a random value opposed to letting client loop though them in order (though you'll need to hardcode the maximum).
+
+Usage:
+```c
+addLoadingScreen <shader name> ( R G B ) <aspect>
+```
+R, G, B are in the range of 0.0 to 1.0. Aspect is width divided by height so for a 4:3 image use 1.333333.
+
+Example:
+```c
+addLoadingScreen menuback ( 0 0 0 ) 1.333333
+```
