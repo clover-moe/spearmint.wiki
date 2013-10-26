@@ -14,15 +14,15 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated October 11 2013
+Updated October 26 2013
 
   * Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
-    * Add renderer features and move console to cgame.
+    * Down to renderer features and few changes in cl_main.c!
 
 Recent focus, probably get back to soon-ish
   * Add/fix rendering features for RTCW (MP) and ET maps
   * Add engine features (VM system calls) required for RTCW (MP) and ET
-  * Improve/finish supporting multiple games on a single id Tech 3 engine. (Move messagemode and console to cgame. Customize loading screen via gameconfig.txt. Etc.)
+  * Improve/finish supporting multiple games on a single id Tech 3 engine. (Move messagemode and console to cgame. Customize loading screen via gameconfig.txt. Etc.) --ZTM: hmm, everything besides "etc" is done now.
 
 ## Documentation
 * [[Compiling]]
