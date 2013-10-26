@@ -24,6 +24,7 @@ I need to review these more to find all the changes...
 - Done: Move game-specific cvars out of client into cgame.
 - Done: Add API major and minor version to game and cgame. Major changes when API compatibility to broken, minor is increased when new API functions are added.
 - Done: Don't allow vms to make syscalls when engine asks for API version. (Engine don't know if it's compatible yet.)
+- Done: Move console and message mode from client to cgame.
 
 ## Improve Handling Multiple Separate Games
 
