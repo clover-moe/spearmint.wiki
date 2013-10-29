@@ -67,7 +67,7 @@ Quake III Arena       | yes | none | Complete | In Spearmint code repo
 Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
-Turtle Arena / Extraordinary Beat X | no  | unsure | Working on it, hopefully done before end of 2013 | Native
+Turtle Arena / Extraordinary Beat X | no  | renderer | Working on it, hopefully done before end of 2013 | Native
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
