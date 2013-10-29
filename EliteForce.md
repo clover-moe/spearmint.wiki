@@ -10,7 +10,6 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 * Quite a few new refent types.
 
 * Added RF_FULLBRIGHT
-* Added RF_FORCE_ENT_ALPHA
 
 * ZTM: I need to find out what these do.
 ```
