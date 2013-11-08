@@ -231,6 +231,33 @@ Usage: `lightmap <string>`
 
 depthfunc disable is the same as depthfunc lequal.
 
+### tcGen cel (Origin: ZEQ2-Lite)
+
+Used to create a cel shading (also called toon shading) effect.
+
+Add an extra stage with `tcGen cel` using an image such as [this one](https://github.com/Turtle-Arena/turtle-arena-data/blob/master/textures/sfx/celshader.png).
+
+The cel shading images are usually 1 pixel tall. Left will be used at darkest lighting on model, moving toward right as gets lighter. The cel shading images can have any number of colors, not limited to gray/white like the linked image above.
+
+```
+models/players/doom/doom
+{
+	{
+		map models/players/doom/doom.tga
+		rgbGen identityLighting
+	}
+	{
+		map textures/sfx/celshader.png
+		blendfunc blend
+		rgbGen identityLighting
+		tcGen cel
+	}
+}
+```
+
+ZEQ2-Lite uses cel shader images which are full alpha with `blend filter`. Turtle Arena uses transparency and `blendfunc blend`.
+
+ZEQ2-Lite uses `rgbGen lightingUniform` for the cel stage, which hasn't been added to Spearmint (yet, anyway).
 
 ## Waveform Types
 
