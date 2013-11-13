@@ -32,7 +32,7 @@ Allow changing window icon/title and proper networking with varying BASEGAME.
 
 - Done: Get base game(s) from [gameconfig.txt](https://github.com/zturtleman/spearmint/wiki/Gameconfig.txt) in fs_game directory.
 - Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
-- Done: Load window icon from windowicon32.png (Windows) or windowicon.png (GNU/Linux, other platforms) from game search paths. (This doesn't work on OS X though, icon from App Bundle is always used.)
+- Done: Load window icon from windowicon32.png (Windows) or windowicon.png (GNU/Linux, OS X, other platforms) from game search paths.
 
 ## Extend Base Game (Q3A)
 
