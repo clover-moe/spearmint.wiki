@@ -25,7 +25,7 @@ Recent focus, probably get back to soon-ish
   * Improve/finish supporting multiple games on a single id Tech 3 engine. (Move messagemode and console to cgame. Customize loading screen via gameconfig.txt. Etc.) --ZTM: hmm, everything besides "etc" is done now.
 
 ## Documentation
-* [[Compiling]]
+* [[Compiling and running|Compiling]]
 
 ### Features
 * [[gameconfig.txt]]
