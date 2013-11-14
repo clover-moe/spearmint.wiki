@@ -3,11 +3,11 @@ Spearmint can be built on GNU/Linux, Mac OS X, and Windows in various ways.
 ##General
 * Get the source
 * Compile (using guides below)
-* Copy data files into subdirectories of the "binaries" or OS X app directory listed for each compile method.
+* Copy data files into subdirectories of the *binaries directory listed for each compile method*.
   * Copy your Quake III Arena data files (baseq3/pak[0-8].pk3) to baseq3 subdirectory.
   * Optionally copy Quake III: Team Arena data files (missionpack/pak[0-4].pk3) to missionpack subdirectory.
   * Download and copy the [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data) for Quake  III Arena and optionally Quake III: Team Arena to baseq3 and missionpack subdirectories.
-* Run spearmint binary in "binaries" or OS X app directory listed for each compile method.
+* Run spearmint binary in *binaries directory listed for each compile method*.
 
 ##GNU/Linux
 Install the libsdl 1.2 dev and runtime packages for your distro.
@@ -76,13 +76,13 @@ Binaries will be in `build/release-codeblocks-ARCHNAME/`.
 You'll need to download [SDL 1.2.15 runtime DLL](http://libsdl.org/download-1.2.php) and copy into the `build/release-codeblocks-*/` directory. The x64 runtime must be renamed to SDL64.dll.
 
 ###Visual C++ (2008)
-Building does not work.
+Unsupported. Building does not work.
 * SDL lib needs updating?
 * Need to update for cgame-ui VM merger.
 
 Project directory: `misc/msvc/`
 
 ###Visual C++ (2010)
-Building does not work. There are project files from ioq3 that could be updated for Spearmint though.
+Unsupported. Building does not work. There are project files from ioq3 that could be updated for Spearmint though.
 
 Project directory: `misc/msvc10/`
