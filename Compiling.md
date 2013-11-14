@@ -1,13 +1,15 @@
 Spearmint can be built on GNU/Linux, Mac OS X, and Windows in various ways.
 
 ##General
-* Get the source
-* Compile (using guides below)
-* Copy data files into subdirectories of the *binaries directory listed for each compile method*.
+* Get the source using git (see [main page right column](https://github.com/zturtleman/spearmint)) or download a [zip](https://github.com/zturtleman/spearmint/zipball/master) or [tar](https://github.com/zturtleman/spearmint/tarball/master).
+* Compile (using guides below).
+* Copy data files into subdirectories of the *binaries directory listed* for the compile method you used.
   * Copy your Quake III Arena data files (baseq3/pak[0-8].pk3) to baseq3 subdirectory.
   * Optionally copy Quake III: Team Arena data files (missionpack/pak[0-3].pk3) to missionpack subdirectory.
-  * Download and copy the [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data) for Quake  III Arena and optionally Quake III: Team Arena to baseq3 and missionpack subdirectories.
-* Run spearmint binary in *binaries directory listed for each compile method*.
+  * Download the [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data) (direct download: [zip](https://github.com/zturtleman/spearmint-patch-data/zipball/master) or [tar](https://github.com/zturtleman/spearmint-patch-data/tarball/master)) and copy the Quake III Arena and optionally Quake III: Team Arena data files to baseq3 and missionpack subdirectories.
+* Run spearmint binary in the *binaries directory listed* for the compile method you used.
+
+If you don't own Quake III Arena or Quake III: Team Arena you can buy them on [Steam](http://store.steampowered.com/sub/433/), Amazon, eBay, etc.
 
 ##GNU/Linux
 Install the libsdl 1.2 dev and runtime packages for your distro.
