@@ -5,7 +5,7 @@ Spearmint can be built on GNU/Linux, Mac OS X, and Windows in various ways.
 * Compile (using guides below)
 * Copy data files into subdirectories of the *binaries directory listed for each compile method*.
   * Copy your Quake III Arena data files (baseq3/pak[0-8].pk3) to baseq3 subdirectory.
-  * Optionally copy Quake III: Team Arena data files (missionpack/pak[0-4].pk3) to missionpack subdirectory.
+  * Optionally copy Quake III: Team Arena data files (missionpack/pak[0-3].pk3) to missionpack subdirectory.
   * Download and copy the [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data) for Quake  III Arena and optionally Quake III: Team Arena to baseq3 and missionpack subdirectories.
 * Run spearmint binary in *binaries directory listed for each compile method*.
 
