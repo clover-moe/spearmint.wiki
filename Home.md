@@ -70,11 +70,14 @@ Turtle Arena / Extraordinary Beat X | no  | renderer | Working on it, hopefully 
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
-World of Padman       | no | need to fully review the client/server code | Added new WoP vm API calls, missing Ogg Theora playback | Not started
+World of Padman       | no | need to fully review the client/server code | Added new WoP VM API calls for VoIP, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
-[[Elite Force (MP)|EliteForce]]      | no  | mp3, renderer (maybe others) | Added new shader waveforms, noise and random. May not be fully compatible, because mod code SDK license forbids using with different game or whatever | no
-Jedi Outcast (MP)     | no | all | It's not clear if code is GPLv2 or GPLv2+ (Spearmint is GPLv3+), might not be able to include code from it. Though it's unlikely I would want to add all the required features at this point anyway. | no
+[[Elite Force (MP)|EliteForce]] | no  | mp3, renderer (maybe others) | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Low priority because gamecode is under SDK license and cannot be legally ported to Spearmint. | no
+Jedi Outcast (MP)     | no | all | It's not clear if code is GPLv2 or GPLv2+ (Spearmint is GPLv3+), might not be able to include code from it. Full support for it is a low priority right now. | no
 Jedi Academy (MP)     | no | all | Same status as Jedi Outcast | no
+Heavy Metal: F.A.K.K.2 | no | unsure | Added a few shader related things. Low priority. | no
+American McGee's Alice | no | unsure | Added a few shader related things. Low priority. | no
+Star Trek: Elite Force 2 | no | unsure | Added a few shader related things. Low priority. | no
 
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
 
