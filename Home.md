@@ -73,17 +73,15 @@ Turtle Arena / Extraordinary Beat X | no  | renderer | Working on it, hopefully 
 World of Padman       | no | need to fully review the client/server code | Added new WoP VM API calls for VoIP, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer (maybe others) | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Low priority because gamecode is under SDK license and cannot be legally ported to Spearmint. | no
-Jedi Outcast (MP)     | no | all | It's not clear if code is GPLv2 or GPLv2+ (Spearmint is GPLv3+), might not be able to include code from it. Full support for it is a low priority right now. | no
-Jedi Academy (MP)     | no | all | Same status as Jedi Outcast | no
-Heavy Metal: F.A.K.K.2 | no | unsure | Added a few shader related things. Low priority. | no
+Jedi Outcast (MP)     | no | all | As far as I know, the code is GPLv2 (not GPLv2+) (Spearmint is GPLv3+), so currently I will not include any code from it. Full support for JK2/JKA is a low priority right now. | no
+Jedi Academy (MP)     | no | all | Same status as Jedi Outcast. | no
+Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things. Low priority. | no
 American McGee's Alice | no | unsure | Added a few shader related things. Low priority. | no
-Star Trek: Elite Force 2 | no | unsure | Added a few shader related things. Low priority. | no
+Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority. | no
 
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
 
-If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not effect general usage (for example Tremulous' UI system call trap_GetNews).
-
-"All Needed Features" and "Lacking Areas" apply to mods for each game as well.
+If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not affect general usage (for example Tremulous' UI system call trap_GetNews).
 
 ## Spearmint is used by
 
