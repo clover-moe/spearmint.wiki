@@ -2,7 +2,7 @@ Spearmint aims to support running multiple games without modifying the engine. T
 
 There is essentially no difference between a game and a mod.
 
-# CGame
+# CGame improvements
 
 You may want to add new CTF/1FCTF/Overload sounds for splitscreen, see [[New Sounds]] page.
 
@@ -12,9 +12,9 @@ Some cvars that were moved from client to cgame have not been renamed to keep Te
 
 # Window branding
 
-The engine loads the window title from `description.txt` in the fs_game directory. Defaults to fs_game value (example: `baseq3`) if `description.txt` file is not found.
+The engine loads the window title from `description.txt` in the game directory. Defaults to fs_game value (example: `baseq3`) if `description.txt` file is not found.
 
-The engine loads the window icon from either windowicon32.png (32x32, Windows) or windowicon.png (1024x1024, GNU/Linux or other non-Windows). For testing you enable/disable using windowicon32 using `r_forceWindowIcon32 1` or `r_forceWindowIcon32 0`.
+The engine loads the window icon from either windowicon32.png (32x32; Windows) or windowicon.png (1024x1024; GNU/Linux, OS X, or other platforms). For testing you enable/disable using windowicon32 using `r_forceWindowIcon32 1` or `r_forceWindowIcon32 0`.
 
 # Auto load your game
 
