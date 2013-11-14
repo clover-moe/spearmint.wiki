@@ -6,7 +6,7 @@ Install the libsdl 1.2 dev and runtime packages for your distro.
 ###Terminal
 Run `make`.
 
-Binaries will be in `build/release-linux-$ARCH/`.
+Binaries will be in `build/release-linux-ARCHNAME/`.
 
 ###Code::Blocks (gcc)
 1. Open `misc/code_blocks/spearmint.workspace`
