@@ -22,7 +22,6 @@ Updated October 28 2013
 Recent focus, probably get back to soon-ish
   * Add/fix rendering features for RTCW (MP) and ET maps
   * Add engine features (VM system calls) required for RTCW (MP) and ET
-  * Improve/finish supporting multiple games on a single id Tech 3 engine. (Move messagemode and console to cgame. Customize loading screen via gameconfig.txt. Etc.) --ZTM: hmm, everything besides "etc" is done now.
 
 ## Documentation
 * [[Compiling and running|Compiling]]
