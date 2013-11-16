@@ -12,9 +12,9 @@ Hmm, it's probably good to support SBSP extension in a separate file. That way y
 
 Actually it's debatable whether internal SBSP extension is worth having at all.
 
-Idea: Support loading SBSP from .sbsp extension. Add support for a lump to specific checksum and filename of legacy BSP file. If file doesn't exist or checksums mismatch, fallback to loading .bsp extension.
+Idea: Support loading SBSP from .sbsp extension. Add support for a lump to specific checksum, length and filename of legacy BSP file. If file doesn't exist or checksums/length mismatch, fallback to loading .bsp extension.
 
-TODO: We'll need a way to know which lumps are in the legacy file and which are in the .sbsp file. I don't think this is a reason to support having lumps in more than two BSPs, so a single bit flag for each lump would work.
+TODO: We'll need a way to know which lumps are in the legacy file and which are in the .sbsp file. I don't think there is a reason to support having lumps in more than two BSPs, so a single bit flag for each lump would work.
 
 NOTE: I only had this idea after writing most of the article, so it doesn't reflect this idea yet.
 
@@ -39,7 +39,7 @@ lump_t lumps[unknownNumberOfLump];
 
 EDIT: Per the above external compat support, the file extension could be .sbsp or .bsp.
 
-## Locate Spearmint BSP info lump
+## Locate Spearmint BSP info lump (for internal compat)
 BSPs do not include the number of lumps in the file. We could use ident and version to guess how many there are, which may be incorrect (ET vs QL; plus recent GtkRadiant puts extra QL lump in ET BSPs?), or we could check if all possible lumps are the Spearmint BSP info lump.
 
 For known formats (such as loading Q3 IBSP in a Q3 based engine) we could start as end of lumps, to save some time.
@@ -95,7 +95,9 @@ int numLumps;
 
 ### Lumps
 Lump definitions will be a flexible size. `sizeof (int) * 2 + strlen(lump->filename) + 1`
+
 Lumps will be identified by filename rather than number.
+
 Lump fileofs will be based on the overall file, allowing referencing legacy lumps in backward compatible BSPs.
 
 ```c
@@ -119,7 +121,14 @@ The SBSP format itself can have lumps with any name that are any format. It's up
 
 ## New lumps for cross-game compatibility
 
-### legacy_bitflags lump (name subject to change)
+### bsp_external (name subject to change)
+Set external bsp to load data from. All lumps after bsp_external are assumed to be in the external bsp.
+
+TODO: Should there be support for multiple bsp_external lumps?
+
+This could be used for referencing data in a legacy BSP or another SBSP. The header doesn't need to be read from the referenced BSP. The main SBSP file has the lump info.
+
+### legacy_bitflags (name subject to change)
 Define strings for surface flags and content flags, allowing engine to identify and convert bit flags to it's own internal bits. Might get a little complicated supporting SOF2/JK2/JA material bits.
 
 The BSP itself is likely dependent on external textures and/or game entities. It would be useful for the Spearmint Engine as it attempts to load BSPs/gamelogic for multiple games.
