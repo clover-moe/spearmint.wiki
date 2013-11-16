@@ -1,11 +1,6 @@
 *This is a work-in-progress specification/idea, no software actually supports this format. Format name subject to change, like everything else.*
 
-Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow abstracting the differences in BSP formats and allow optional new data to be added.
-
-## Compatibility (internal)
-BSP files have a 4 byte identifier and 4 byte version number. Unfortunately some games (such as ET and QuakeLive have the same ident and version with incompatible BSP formats; QL has advertisements lump plus incompatible contents/surface flags?). There may be other cases that even more incompatible.
-
-We can add additional lumps and then when loading look for new Spearmint BSP info lump; allowing any BSP to support it's original game and the Spearmint BSP format. This also allows loading any BSP that has the SBSP info lump, even if we don't know what the original game is.
+Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow identify the data in BSP files and allow optional new data to be added.
 
 ## Compatibility (external)
 Hmm, it's probably good to support SBSP extension in a separate file. That way you could have "SBSP" patch data for a game, without say modifying all of the BSPs and redistributing them (which is probably copyright infringement and a waste of bandwidth/space).
@@ -38,47 +33,6 @@ lump_t lumps[unknownNumberOfLump];
 ```
 
 EDIT: Per the above external compat support, the file extension could be .sbsp or .bsp.
-
-## Locate Spearmint BSP info lump (for internal compat)
-BSPs do not include the number of lumps in the file. We could use ident and version to guess how many there are, which may be incorrect (ET vs QL; plus recent GtkRadiant puts extra QL lump in ET BSPs?), or we could check if all possible lumps are the Spearmint BSP info lump.
-
-For known formats (such as loading Q3 IBSP in a Q3 based engine) we could start as end of lumps, to save some time.
-
-Example:
-```c
-int bspMinHeaderSize = sizeof ( int ) * 4; // ident, version, lump file fileofs and filelen
-int SBSP_INFO_MIN_SIZE = sizeof ( int ) * 5 + 2; // must be five ints plus a null terminated string
-int filelen; // set to length of BSP file
-
-// Assume no BSP has more than 72 lumps.. we could go forever
-// but I'm not sure how long it would take to find invalid lump.
-// Needs testing. Reason for 72 is Value BSPs have 64 lumps.
-for (i = 0; lump = lumps; i < 72; i++, lump++)
-{
-if ( lump->fileofs < bspMinHeaderSize || lump->filelen < 0 || lump->fileofs+lump->filelen > filelen )
-break; // this is either a broken lump or we read past number of real lumps.
-
-// TODO: pick max size.
-if ( lump->filelen < SBSP_INFO_MIN_SIZE || lump->filelen > SBSP_INFO_MAX_SIZE )
-continue;
-
-// TODO: might want to check more than 8 bytes to avoid false positives?
-// I wouldn't mind having a 12 character string or something,
-// so could check which BSPs support Spearmint BSP format using grep...
-// (This probably isn't valid C code. I haven't tried to compile it.)
-if ((int)*(byte*)(header+lump->fileofs) != SBSP_IDENT)
-continue;
-if ((int)*(byte*)(header+lump->fileofs+sizeof(int)) != SBSP_VERSION)
-continue;
-
-// found SBSP info lump
-break;
-}
-```
-
-Issue: Call of Duty BSPs switch the lump fileofs and filelen order in the BSP. So probably need to detect BSPs with switched lumps by ident/version.
-
-EDIT: External SBSP wouldn't read legacy BSP's header, so wouldn't have to worry about CoD BSP lump offset or len order.
 
 ## Spearmint BSP info lump
 
