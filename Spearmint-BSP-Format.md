@@ -57,3 +57,38 @@ Define strings for surface flags and content flags, allowing engine to identify 
 The BSP itself is likely dependent on external textures and/or game entities. It would be useful for the Spearmint Engine as it attempts to load BSPs/gamelogic for multiple games.
 
 Not sure you could make a BSP that was fully useable in both Q3 and RTCW-MP, due to different items and weapons names etc. Could add "notRtcw" key to rtcw-mp (so vanilla rtcw-mp would just spam about some missing entity classes. (Q3 and Team Arena already have notq3 and notta entity keys.)
+
+
+##Load concept
+```c
+
+open file
+
+check ident and version
+
+for lumpinfo in lumpinfolist
+    lumpinfo->lump = NULL;
+
+for lump in lumplist
+{
+if lump->name == "bsp_external"
+    externalBsp[file].name = readString
+    externalBsp[file].length = readInt
+    externalBsp[file].checksum = readInt
+    file++;
+    continue;
+
+for lumpinfo in lumpinfolist
+    if lumpinfo->name == lump->name
+         lumpinfo->lump = lump;
+         lumpinfo->file = file;
+         break;
+if not found lumpinfo for lump and cvar for showing unknown lumps is true
+    Com_Printf("Unknown lump '%s' in '%s'\n", lump->name, bspname);
+}
+
+// Now we know which lumps are referenced and what files they're in.
+// So check if have enough ones to load a level.
+// Convert lumps into the format we want (change contents and surface bit flags, etc).
+
+```
