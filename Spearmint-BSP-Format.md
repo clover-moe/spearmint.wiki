@@ -78,6 +78,8 @@ break;
 
 Issue: Call of Duty BSPs switch the lump fileofs and filelen order in the BSP. So probably need to detect BSPs with switched lumps by ident/version.
 
+EDIT: External SBSP wouldn't read legacy BSP's header, so wouldn't have to worry about CoD BSP lump size/len order.
+
 ## Spearmint BSP info lump
 
 The info lump acts as an identifier for existing lumps in backward compatible BSPs as well as identifying new lumps.
