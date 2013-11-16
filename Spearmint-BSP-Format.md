@@ -61,6 +61,16 @@ Not sure you could make a BSP that was fully useable in both Q3 and RTCW-MP, due
 
 ##Load concept
 ```c
+#define LUMP_BLAH 0
+#define LUMP_RBSP_BLAH 1
+struct {
+    string name;
+    pointer lump;
+    int file; // external bsp file index
+} lumpinfolist = {
+{ "q3_blah", NULL, -1 },
+{ "rbsp_blah", NULL, -1 },
+};
 
 open file
 
@@ -68,14 +78,17 @@ check ident and version
 
 for lumpinfo in lumpinfolist
     lumpinfo->lump = NULL;
+    lumpinfo->file = -1;
+
+file = -1;
 
 for lump in lumplist
 {
 if lump->name == "bsp_external"
+    file++;
     externalBsp[file].name = readString
     externalBsp[file].length = readInt
     externalBsp[file].checksum = readInt
-    file++;
     continue;
 
 for lumpinfo in lumpinfolist
