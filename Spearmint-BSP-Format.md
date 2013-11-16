@@ -115,8 +115,8 @@ The SBSP format itself can have lumps with any name that are any format. It's up
 
 * q3_* will be the Quake 3 / Team Arena / RTCW / ET / Elite Force format lumps.
 * rbsp_* will be used the two lumps that Raven changed from q3 format in SoF2/JK2/JA (brush sides and draw surfaces)
-  * could include both q3_* and rbsp_* brush sides and draw surfaces in the same BSP (incase loader only supports one or the other).
-  * might want to create new lumps that contain *only* the new stuff added to rbsp? doesn't help compat though.
+  * Could include both q3_* and rbsp_* brush sides and draw surfaces in the same BSP (incase loader only supports/wants one or the other).
+  * Might want to create new lumps that contain *only* the new stuff added to rbsp? Doesn't help compat with Revan engines, it would save space in q3-compatible BSPs though. I want all maps to have brushside draw surface indexes (for cool point as surface get shader name {Spearmint's cg_drawShaderInfo}, if nothing else).
 * ql_ads will be the QuakeLive advertisements lump format.
 
 ## New lumps for cross-game compatibility
