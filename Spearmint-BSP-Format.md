@@ -2,43 +2,10 @@
 
 Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow identify the data in BSP files and allow optional new data to be added.
 
-## Compatibility (external)
-Hmm, it's probably good to support SBSP extension in a separate file. That way you could have "SBSP" patch data for a game, without say modifying all of the BSPs and redistributing them (which is probably copyright infringement and a waste of bandwidth/space).
-
-Actually it's debatable whether internal SBSP extension is worth having at all.
-
-Idea: Support loading SBSP from .sbsp extension. Add support for a lump to specific checksum, length and filename of legacy BSP file. If file doesn't exist or checksums/length mismatch, fallback to loading .bsp extension.
-
-TODO: We'll need a way to know which lumps are in the legacy file and which are in the .sbsp file. I don't think there is a reason to support having lumps in more than two BSPs, so a single bit flag for each lump would work.
-
-NOTE: I only had this idea after writing most of the article, so it doesn't reflect this idea yet.
-
-## Non-compat
-For regular (non-backward compatible) BSPs, can use the same header style as id Tech BSPs, with the first lump being Spearmint BSP info lump. This will allow loading all BSPs that contain "Spearmint BSP" the same way, looking through all lumps until find SBSP info lump.
-
-For sanity, it will have a different ident and version than existing games.
-
-```
-typedef struct {
-int fileofs;
-int filelen;
-} lump_t;
-
-typedef struct {
-int ident;
-int version;
-
-lump_t lumps[unknownNumberOfLump];
-} header_t;
-```
-
-EDIT: Per the above external compat support, the file extension could be .sbsp or .bsp.
-
-## Spearmint BSP info lump
-
-The info lump acts as an identifier for existing lumps in backward compatible BSPs as well as identifying new lumps.
-
+## SBSP file
 ### Header
+It will have a different ident and version than existing games. And include number of lumps!
+
 ```c
 int ident;
 int version;
@@ -48,17 +15,19 @@ int numLumps;
 ```
 
 ### Lumps
-Lump definitions will be a flexible size. `sizeof (int) * 2 + strlen(lump->filename) + 1`
+Lump definitions will be a flexible size. `sizeof (int) * 2 + strlen(lump->name) + 1`
 
-Lumps will be identified by filename rather than number.
-
-Lump fileofs will be based on the overall file, allowing referencing legacy lumps in backward compatible BSPs.
+Lumps will be identified by name rather than number.
 
 ```c
 int filelen;
 int fileofs;
-char *filename;
+char *name;
 ```
+
+## Compatibility
+
+Support loading .sbsp files that contain it's own lump list (that is labeled) and support referencing data for lumps internally or from external files (read: legacy BSP files). That way you could have "SBSP" patch data for a game, without having to modifying all of the BSPs and redistributing them (which is probably copyright infringement and a waste of bandwidth/space).
 
 ## Lumps
 
@@ -78,12 +47,12 @@ The SBSP format itself can have lumps with any name that are any format. It's up
 ### bsp_external (name subject to change)
 Set external bsp to load data from. All lumps after bsp_external are assumed to be in the external bsp.
 
-TODO: Should there be support for multiple bsp_external lumps?
+TODO: Should there be support for multiple bsp_external lumps? Might be nice to have a single file containing legacy_bitflags for each game?
 
 This could be used for referencing data in a legacy BSP or another SBSP. The header doesn't need to be read from the referenced BSP. The main SBSP file has the lump info.
 
 ### legacy_bitflags (name subject to change)
-Define strings for surface flags and content flags, allowing engine to identify and convert bit flags to it's own internal bits. Might get a little complicated supporting SOF2/JK2/JA material bits.
+Define strings for surface flags and content flags, allowing engine to identify and convert bit flags to it's own internal bits. Might get a little complicated supporting SOF2/JK2/JA material bits, should be possible.
 
 The BSP itself is likely dependent on external textures and/or game entities. It would be useful for the Spearmint Engine as it attempts to load BSPs/gamelogic for multiple games.
 
