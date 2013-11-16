@@ -1,6 +1,6 @@
 *This is a work-in-progress specification/idea, no software actually supports this format. Format name subject to change, like everything else.*
 
-Many of id Tech based games use similar but incompatible BSP map formats. I propose creating a new extendable backward compatible format.
+Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow abstracting the differences in BSP formats and allow optional new data to be added.
 
 ## Compatibility (internal)
 BSP files have a 4 byte identifier and 4 byte version number. Unfortunately some games (such as ET and QuakeLive have the same ident and version with incompatible BSP formats; QL has advertisements lump plus incompatible contents/surface flags?). There may be other cases that even more incompatible.
