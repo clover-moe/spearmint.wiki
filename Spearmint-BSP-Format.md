@@ -1,6 +1,6 @@
 *This is a work-in-progress specification/idea, no software actually supports this format. Format name subject to change, like everything else.*
 
-Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow identify the data in BSP files and allow optional new data to be added.
+Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow identifying the data in BSP files and allow optional new data to be added.
 
 ## SBSP file
 ### Header
