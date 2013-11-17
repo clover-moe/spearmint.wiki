@@ -2,6 +2,40 @@
 
 Many of id Tech 3 based games use similar but incompatible BSP map formats. The goal of Spearmint BSP format is to allow identifying the data in BSP files and allow optional new data to be added.
 
+## Follow up
+I realized I'm reinventing the Doom WAD format. WADs have list of lumps with offsets and size at end of file. Seems like it would be easier to write. The other difference between *SBSP* and *WAD* formats is lump filename length (SBSP, variable; WAD, fixed length of 8 characters).
+
+BSP files are specialized WAD files for fast loading (no string reading to find lumps, no number of lumps in header because it's not needed), but I want to generalize them like WADs.
+
+This leaves me thinking about just replacing the BSP/WAD format with a (zipped) directory containing files. (A separate zip, not zip in zip.) BSP/WAD is just a directory really. BSP has the benefit of reading into memory all at once, but my generalized way would not (don't know if all lumps would be used, so it would be a waste of memory).
+
+Doom 3 uses multiple files instead of a BSP file ([source](http://www.iddevnet.com/doom3/maps.php)). I think I read that Rage and Doom 3 BFG Edition have each level in it's own archive with all of it's textures, models, and whatnot.
+
+----
+
+This leads to the idea of requiring each map to be a separate zip file (with a special filename "map-*.pk3" and possibly different extension for legacy map compatibility). Allow textures, models, shaders, and sounds to be added; but only accessible when the map is loaded. We need to be able to get levelshot and some info (name, gametypes supported, etc) even when if the map isn't loaded.
+
+The reason for only one map per-zip is it makes it easier to decide if "map zip" has current map (look at filename), which will be used to decide what parts of the zip will be accessible. Plus might be better for joining servers (only download current map). I'm pretty sure one map per-zip is already fairly common for games.
+
+To reduce duplicate textures, shaders, etc; add support for content packages, zip files that only loaded when  current map references them. They will only be able to add new content, not replace things, so can use multiple content packages without conflict. The map compiler could create the list of required content packages automatically.
+
+(Pk3 dependencies has been brought up by Unvanquished developers to be used for map dependencies.)
+
+Map zip structure
+```
+map/MAPNAME/*
+```
+
+Content pack zip structure
+```
+res/PACKNAME/shaders/*.shader
+res/PACKNAME/* (textures, sounds, models, and whatever else)
+```
+
+May want to actually virtually mount the zips at "map/MAPNAME/" or "res/PACKNAME/" to be sure files are located there. So that "shader/*.shader" in zip would be "res/PACKNAME/shaders/*.shader" in virtual file system.
+
+`*.pk3dir` directories could be used for development.
+
 ## SBSP file
 ### Header
 It will have a different ident and version than existing games. And include number of lumps!
