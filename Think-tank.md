@@ -18,7 +18,18 @@ I'm not overly fond of letting each game set homepath, but it's probably the onl
 
 Could let gameconfig.txt set string "MyApp" to use for both gamename for master and homepath, since they should always to paired together.
 
-## Mods menu displays all games/mods
-The homepath separation discussed above would have the 'benefit' of separating mods for different games and standalone games (in the UI).
+Oh. Right. The issue with loading homepath from fs_game. Is that it is loaded from fs_game. If game/mod is installed in Spearmint/MyApp/base4really, how do we find it?... Search all directories in main Spearmint homepath?...
 
-I'm not overly fond of having an external launcher, but probably shouldn't use games as the game launcher / selector. Currently Spearmint requires everyone to have and install Q3 or use command line to run another game. Not ideal at all. Creating a launcher that runs as a cgame VM is appealing to me, I like living in my CGame VM sandbox. It will work on every platform supported by Spearmint and doesn't require learning how to create and ship Qt5 application on Win, OS X, Linux, etc. I really like the idea, however I'm not sure about integrated update system and other issues. UI won't match OS, but neither does Steam or other 'cool kids'.
+## Mods menu displays all games/mods
+The homepath separation discussed above would have the 'benefit' of separating mods for different games and standalone games (in the UI). But then there should really be a launcher because you could download a standalone game...
+
+## Launcher
+I'm not overly fond of making an external launcher. I don't want to create and maintain a Qt (or similar) program on multiple platforms. Probably shouldn't use games as the game launcher / selector though. Currently Spearmint requires everyone to have and install Q3 or use command line to run another game. Not ideal at all.
+
+New games will probably want to ship the engine with the game because who wants to ask people to jump through a extra step of installing something (Spearmint) they could include? It would be nice if a person could use Spearmint (in a single location) to run all Spearmint games without hassle (terminal, .bat files, etc).
+
+Creating a launcher that runs as a CGame VM is appealing to me, I like living in my VM sandbox. It will work on every platform supported by Spearmint and doesn't require learning how to create and ship a Qt5 application on Win, OS X, GNU/Linux, Haiku, Android, iOS, etc. I really like the idea, however I'm not sure about integrated update system and other issues (not sure what the other issues are right now).
+
+Ideally the launcher would have a server browser built-in. Easy with CGame-based launcher, already exists and will continue to (can't move out to only launcher). I probably wouldn't add it to external launcher. I don't want to maintain a second copy of all of it.
+
+Having the launcher UI be a custom OpenGL window does not seems idea. Not resizeable (without restarting the CGame VM; I should probably fix this), uses more resources to run?, etc. The UI won't match the OS, but neither does Steam, Google Chrome, WoW/LoL launcher, or other 'cool apps'. Steam Big Picture mode is probably a OpenGL context anyway. So whatever. I think making a launcher using Qt or other external GUI library will just mean that I make a less featureful launcher that runs on less platforms. So custom UI/OpenGL works for me.
