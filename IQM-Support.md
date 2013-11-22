@@ -9,4 +9,4 @@ IQM support is somewhat under tested, so if your IQM renderers incorrectly it ma
 If you want an unanimated model, leave animations box blank I guess? Skeleton is optional for unanimated models, though if you want to get joints (aka tags) like "tag_head", "tag_weapon", "tag_torso", etc you need to export a skeleton.
 
 ## Noesis
-It's been reported that Noesis exported IQMs work too. I think the main page for Noesis is [url]http://oasis.xentax.com/index.php?content=downloads[/url].
+It's been reported that Noesis exported IQMs work too. I think the main page for Noesis is http://oasis.xentax.com/index.php?content=downloads .
