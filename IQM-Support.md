@@ -4,7 +4,7 @@ IQM support is somewhat under tested, so if your IQM renderers incorrectly it ma
 [Blender IQM export](http://sauerbraten.org/iqm/) notes based on an email from [exidl](https://github.com/exidl);
   * Select armature and object/mesh in outliner. (I think iqm exporter was updated to auto find armature.)
   * Then export it under the IQM format, don't forget to check "Meshes" "Skeleton" and "Bounding boxes".
-  * Add animations to textbox in export window in the order you want them: "IdleBase,IdleTop,RunBase,RunTop" (these are just whatever names you used in Blender, nothing special.)
+  * Add animations to textbox in export window in the order you want them separated by commas: "IdleBase,IdleTop,RunBase,RunTop" (these are just whatever names you used for animations in Blender, nothing special.)
 
 If you want an unanimated model, leave animations box blank I guess? Skeleton is optional for unanimated models, though if you want to get joints (aka tags) like "tag_head", "tag_weapon", "tag_torso", etc you need to export a skeleton.
 
