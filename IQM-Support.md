@@ -1,4 +1,4 @@
-IQM support is somewhat under tested, so if your IQM renderers incorrectly it may be a bug in ioq3/Spearmint. Though people have successfully gotten animated and unanimated IQMs in-game using Blend and Noesis.
+IQM support is somewhat under tested, so if your IQM renderers incorrectly it may be a bug in ioq3/Spearmint. Though people have successfully gotten animated and unanimated IQMs in-game using Blender and Noesis.
 
 ## Blender
 [Blender IQM export](http://sauerbraten.org/iqm/) notes based on an email from [exidl](https://github.com/exidl);
