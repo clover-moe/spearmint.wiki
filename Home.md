@@ -2,6 +2,8 @@
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
+IRC: #spearmint on chat.freenode.net
+
 ## Features
 - Four player splitscreen, offline and in network games.
 - Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, World of Padman, and Turtle Arena.
