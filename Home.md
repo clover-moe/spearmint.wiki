@@ -70,8 +70,8 @@ Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
 Turtle Arena / Extraordinary Beat X | no  | renderer | Working on it, hopefully done before end of 2013 | Native
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
-[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
-[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2013 | Not started
+[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2014 | Not started
+[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2014 | Not started
 World of Padman       | no | need to fully review the client/server code | Added new WoP VM API calls for VoIP, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer (maybe others) | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Low priority because gamecode is under SDK license and cannot be legally ported to Spearmint. | no
