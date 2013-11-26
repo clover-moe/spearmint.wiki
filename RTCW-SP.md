@@ -1,6 +1,4 @@
-RTCW-SP engine features missing from Spearmint. Probably incomplete.
-
-See [[RTCW-MP]] and [[EnemyTerritory]].
+RTCW-SP engine features missing from Spearmint. A lot of SP engine features are listed on [[RTCW-MP]] and [[EnemyTerritory]] page instead of here. My plan is to port them first and then add whatever is needed for SP. SP notes counting all three pages is still incomplete though.
 
 ## Additional API calls
 * More sound VM API calls.
