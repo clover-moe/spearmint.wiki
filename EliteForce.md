@@ -20,7 +20,7 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 +#define	MAX_PATCH_PLANES	8192
 ```
 
-* ZTM: hmm, what exactly does this do? should I change it in Spearmint? could set in EF CGame VM, wouldn't reset correctly using cvar_restart though.
+* ZTM: hmm, send userCmd_t more often? Could set in EF CGame VM, wouldn't reset correctly using cvar_restart though.
 ```
 +#ifdef ELITEFORCE
 +	cl_maxpackets = Cvar_Get ("cl_maxpackets", "43", CVAR_ARCHIVE );
