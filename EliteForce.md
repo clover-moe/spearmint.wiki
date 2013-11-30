@@ -8,6 +8,7 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
   * There is an ioq3 patch for libmad support. Not planning to add before MP3 is free to use. Maybe in 2017?
 
 * Quite a few new refent types.
+  * ZTM: I'm planning to add support for putting these in cgame. See [issue 135](https://github.com/zturtleman/spearmint/issues/135).
 
 * Added RF_FULLBRIGHT
 
@@ -17,17 +18,6 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 -#define	MAX_PATCH_PLANES	2048
 +#define	MAX_FACETS			4096
 +#define	MAX_PATCH_PLANES	8192
-```
-
-* ZTM: New system call for registering shader to use on world model (for ctf flags iirc)
-```
-+        CG_R_REGISTERSHADER3D,  //59
-+        CG_CVAR_SET_NO_MODIFY,  // 60 // ZTM: just returns 0 in iostvef
-...
-+	case CG_R_REGISTERSHADER3D:
-+		return re.RegisterShader3D( VMA(1) );
-+	case CG_CVAR_SET_NO_MODIFY:
-+		return qfalse;
 ```
 
 * ZTM: hmm, what exactly does this do? should I change it in Spearmint? could set in EF CGame VM, wouldn't reset correctly using cvar_restart though.
@@ -71,6 +61,16 @@ These don't require changes to the Spearmint Engine.
 +#endif
 ```
 
+* ZTM: RegisterShader3D(name) is the same as trap_R_RegisterShaderEx(name, LIGHTMAP_NONE, qtrue/*mipmap*/); in Spearmint. CG_CVAR_SET_NO_MODIFY just returns 0, so just remove or add dummy function.
+```
++        CG_R_REGISTERSHADER3D,  //59
++        CG_CVAR_SET_NO_MODIFY,  // 60 // ZTM: just returns 0 in iostvef
+...
++	case CG_R_REGISTERSHADER3D:
++		return re.RegisterShader3D( VMA(1) );
++	case CG_CVAR_SET_NO_MODIFY:
++		return qfalse;
+```
 * ZTM: Can do in CGame VM.
 ```
  	case CG_S_STARTBACKGROUNDTRACK:
