@@ -156,6 +156,8 @@ I have not reviewed Xreal much at all.
 ** Each map_b#.aas file can have a map_b#.rcd (route cache dump), to speed load time?
 * The engine will loaded 2 aas files (mapname_b0.aas and mapname_b1.aas), for each of the bounding box sizes. (b0 is the one used for player and some NPCs, b1 is used by larger NPCs)
 
+Note: RF_HILIGHT bit for refEntity_t::renderfx is unimplemented in RTCW-SP/MP/ET. Instead "float hilightIntensity;" in refEntity_t is used.
+
 === RTCW-SP ===
 
 I've hardly reviewed SP, this section will only note additions/changes from RTCW MP!
