@@ -10,8 +10,6 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 * Quite a few new refent types.
   * ZTM: I'm planning to add support for putting these in cgame. See [issue 135](https://github.com/zturtleman/spearmint/issues/135).
 
-* Added RF_FULLBRIGHT
-
 * ZTM: I need to find out what these do.
 ```
 -#define	MAX_FACETS			1024
@@ -31,6 +29,20 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 
 ## Porting Notes
 These don't require changes to the Spearmint Engine.
+
+* Replaced RF_FULLBRIGHT, which used fixed ambient light value of 0x7F and disabled directed light. It's used by the holodeck door at level load. Example of how to replace RF_FULLBRIGHT below:
+```c
+refEntity_t doorbox;
+...
+// use fixed ambient light and disabled directed light
+doorbox.renderfx |= ( RF_CONST_AMBIENT | RF_NO_DIRECTED_LIGHT );
+// RGB ambient light values
+doorbox.ambientLight[0] = 0x7F;
+doorbox.ambientLight[1] = 0x7F;
+doorbox.ambientLight[2] = 0x7F;
+// add ent
+trap_R_AddRefEntityToScene( &doorbox );
+```
 
 * ZTM: Q3 uses com_errorMessage cvar for this. EF CGame will need to check if com_errorMessage cvar is set and run err_dialog itself. May want to remove "Server disconnected - " from com_errorMessage.
 ```
