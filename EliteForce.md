@@ -44,7 +44,7 @@ doorbox.ambientLight[2] = 0x7F;
 trap_R_AddRefEntityToScene( &doorbox );
 ```
 
-* ZTM: Q3 uses com_errorMessage cvar for this. EF CGame will need to check if com_errorMessage cvar is set and run err_dialog itself. May want to remove "Server disconnected - " from com_errorMessage.
+* Q3 uses com_errorMessage cvar for this. EF CGame will need to check if com_errorMessage cvar is set and run err_dialog itself. May want to remove "Server disconnected - " from com_errorMessage.
 ```
  		// https://zerowing.idsoftware.com/bugzilla/show_bug.cgi?id=552
  		// allow server to indicate why they were disconnected
@@ -64,7 +64,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +		}
 ```
 
-* ZTM: Can make EF use indexes like Q3. It might be nice to get strings (i.e. UDP) from Spearmint engine, but not sure duplicate them for each server is a great idea.
+* Can make EF use indexes like Q3. It might be nice to get strings (i.e. UDP) from Spearmint engine, but not sure duplicate them for each server is a great idea.
 ```
 +#ifdef ELITEFORCE
 +			Info_SetValueForKey( cl_pinglist[i].info, "nettype", str);
@@ -73,7 +73,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +#endif
 ```
 
-* ZTM: RegisterShader3D(name) is the same as trap_R_RegisterShaderEx(name, LIGHTMAP_NONE, qtrue/*mipmap*/); in Spearmint. CG_CVAR_SET_NO_MODIFY just returns 0, so just remove or add dummy function.
+* RegisterShader3D(name) is the same as trap_R_RegisterShaderEx(name, LIGHTMAP_NONE, qtrue/*mipmap*/); in Spearmint. CG_CVAR_SET_NO_MODIFY just returns 0, so just remove or add dummy function.
 ```
 +        CG_R_REGISTERSHADER3D,  //59
 +        CG_CVAR_SET_NO_MODIFY,  // 60 // ZTM: just returns 0 in iostvef
@@ -83,7 +83,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +	case CG_CVAR_SET_NO_MODIFY:
 +		return qfalse;
 ```
-* ZTM: Can do in CGame VM.
+* Can do in CGame VM.
 ```
  	case CG_S_STARTBACKGROUNDTRACK:
 -		S_StartBackgroundTrack( VMA(1), VMA(2) );
@@ -125,7 +125,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +
 ```
 
-* ZTM: Add wrapper in gamecode since we won't run original qvms
+* Add wrapper in gamecode or fix code depending on this, since we won't run original qvms
 ```
 +#ifdef ELITEFORCE
 +	// obviously Raven fucked this up. They seem to expect a SURF_NOIMPACT flag if the trace
@@ -135,7 +135,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +#endif
 ```
 
-* ZTM: Console changes, can do in CGame VM (now that console has been moved there).
+* Console changes, can do in CGame VM (now that console has been moved there).
 ```
 +#ifdef ELITEFORCE
 +	cls.charSetShader = re.RegisterShaderNoMip( "gfx/2d/charsgrid_med" );
@@ -153,7 +153,7 @@ trap_R_AddRefEntityToScene( &doorbox );
  		SCR_DrawPic( 0, 0, SCREEN_WIDTH, y, cls.consoleShader );
 ```
 
-* ZTM: Dummy sound. Set in Spearmint's gameconfig.txt.
+* Dummy sound. Set in Spearmint's gameconfig.txt.
 ```
 +#ifdef ELITEFORCE
 +		S_Base_RegisterSound("sound/null.wav", qfalse); // Eliteforce specific sound.
@@ -172,7 +172,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 
 ## iostvef Difference Note
 
-* ZTM: MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities. B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so won't work correct in cgame. I increased MAX_SUBMODELS to 1024 and fixed cgame/network issues. See d1c612ee3623a6b25050f0c913a713184f7cf859.
+* MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities. B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so won't work correct in cgame. I increased MAX_SUBMODELS to 1024 and fixed cgame/network issues. See d1c612ee3623a6b25050f0c913a713184f7cf859.
   * All the EF MP maps load in Spearmint with MAX_SUBMODELS 512. I haven't checked EF SP maps. I suppose user EF MP maps could have more.
   * Sounds like it was 256 in EF. :unsure if SP or MP or both: http://www.ritualistic.com/forums/showthread.php?t=10908
   * q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).
