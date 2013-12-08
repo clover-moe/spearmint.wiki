@@ -16,11 +16,10 @@ IRC: #spearmint on chat.freenode.net
 See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated November 29 2013
+Updated December 8 2013
 
   * Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
     * Need to move setting up vertices for rail trail, lightning, and other `RT_*` effect to cgame! (also benefits EF and RTCW support?)
-    * Need to be able to set default for overbright bits cvars (also needed for ET).
 
 Recent focus, probably get back to soon-ish
   * Add/fix rendering features for RTCW (MP) and ET maps
