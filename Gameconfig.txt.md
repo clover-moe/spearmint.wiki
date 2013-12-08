@@ -29,3 +29,17 @@ Example:
 ```c
 addLoadingScreen menuback ( 0 0 0 ) 1.333333
 ```
+
+# cvarDefault
+
+Change cvar default value.
+
+Usage:
+```c
+cvarDefault <cvar name> <value>
+```
+
+Example:
+```c
+cvarDefault r_flares 0
+```
