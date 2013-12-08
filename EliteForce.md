@@ -18,7 +18,10 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 +#define	MAX_PATCH_PLANES	8192
 ```
 
-* ZTM: hmm, send userCmd_t more often? Could set in EF CGame VM, wouldn't reset correctly using cvar_restart though.
+## Porting Notes
+These don't require changes to the Spearmint Engine.
+
+* Can change default value using [[gameconfig.txt]]
 ```
 +#ifdef ELITEFORCE
 +	cl_maxpackets = Cvar_Get ("cl_maxpackets", "43", CVAR_ARCHIVE );
@@ -26,9 +29,6 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
  	cl_maxpackets = Cvar_Get ("cl_maxpackets", "30", CVAR_ARCHIVE );
 +#endif
 ```
-
-## Porting Notes
-These don't require changes to the Spearmint Engine.
 
 * Replaced RF_FULLBRIGHT, which used fixed ambient light value of 0x7F and disabled directed light. It's used by the holodeck door at level load. Example of how to replace RF_FULLBRIGHT below:
 ```c
