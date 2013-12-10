@@ -7,7 +7,7 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 * MP3 support.
   * There is an ioq3 patch for libmad support. Not planning to add before MP3 is free to use. Maybe in 2017?
 
-* Quite a few new refent types.
+* Quite a few new refEntity_t types (RT_*), see tr_surface.c in iostvef patch.
   * ZTM: I'm planning to add support for putting these in cgame. See [issue 135](https://github.com/zturtleman/spearmint/issues/135).
 
 ## Porting Notes
