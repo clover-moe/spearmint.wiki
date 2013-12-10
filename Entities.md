@@ -31,7 +31,7 @@ Model placed in the game at runtime (rather than in the bsp).
 ```
 "origin"		origin of the model
 "model"			arbitrary .md3 file to display
-"skin"			skin file to use to remap shaders
+"skin"			skin file to use to remap shaders (note: skin was added in ET)
 "modelscale"		scale multiplier (defaults to 1x, and scales uniformly)
 "modelscale_vec"	scale multiplier (defaults to 1 1 1, scales each axis as requested), overrides "modelscale"
 "angle"			set yaw angle
