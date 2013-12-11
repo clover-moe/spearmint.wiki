@@ -8,10 +8,11 @@ The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make 
 Spearmint 1.0 may only have partial support for features from some of the listed game engine. The plan would be to add missing things later without breaking mod compatibility with 1.0.
 
 - Done (full): Quake 3, Team Arena
-- Almost done: Tremulous
+- Basically done: Tremulous (missing two system calls for get news and send game stats)
+- Almost done: Elite Force
+- Almost done: Turtle Arena
 - Partial: RTCW-MP
 - Partial: WolfET
-- Partial: Turtle Arena
 
 I need to review these more to find all the changes...
 - Partial: World of Padman
