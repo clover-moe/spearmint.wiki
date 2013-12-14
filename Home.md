@@ -1,17 +1,20 @@
-**Spearmint** is a fork of ioquake3 that was created to be a base engine for developing new standalone id Tech 3 games. Spearmint is not compatible with Quake III Arena mods (the QVM/DLL files) or demos. Spearmint can be used with the Quake III Arena (and optionally its expansion Quake III: Team Arena) or compatible replacement data.
+**Spearmint** is a fork of ioquake3 with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
+
+Spearmint can be used to play Quake III Arena and Quake III: Team Arena. Progress is being made toward running Return to Castle Wolfenstein (MP), Wolfenstein: Enemy Territory, and Turtle Arena. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos for any game.
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
 IRC: #spearmint on chat.freenode.net
 
-## Features
-- Four player splitscreen, offline and in network games.
-- Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from RTCW, WolfET, Tremulous, World of Padman, and Turtle Arena.
-- Additional [[shader|Shaders]] settings.
-- Merged UI VM into CGame VM, easier to modify as a whole / more flexible.
-- Moved a lot of code from server and client to Game and CGame VMs; including [console](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/zturtleman/spearmint/tree/master/code/game).
-- Removed code not needed for standalone games (CD Key handling, authentication server code, sending pk3 checksums to server, and PunkBuster UI code).
-- Ogg Opus, Ogg Vorbis, FreeType support enabled by default. Source and headers included in local source tree for easy compiling.
+## Major Features
+  * Four player splitscreen
+  * Moved a lot of code from server and client to Game and CGame VMs;
+    * including [console](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/zturtleman/spearmint/tree/master/code/game).
+  * Allow games to modify `entityState_t` and `playerState_t` without changing the engine.
+  * Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from;
+    * RTCW, WolfET, Tremulous, Turtle Arena, and World of Padman
+  * Merged UI VM into CGame VM, easier to modify as a whole / more flexible.
+  * Additional [[shader|Shaders]] keywords.
 
 See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
