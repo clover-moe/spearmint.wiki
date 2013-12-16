@@ -76,15 +76,3 @@ You'll need to download [SDL 1.2.15 runtime DLL](http://libsdl.org/download-1.2.
 Binaries will be in `build/release-codeblocks-ARCHNAME/`.
 
 You'll need to download [SDL 1.2.15 runtime DLL](http://libsdl.org/download-1.2.php) and copy into the `build/release-codeblocks-*/` directory. The x64 runtime must be renamed to SDL64.dll.
-
-###Visual C++ (2008)
-Unsupported. Building does not work.
-* SDL lib needs updating?
-* Need to update for cgame-ui VM merger.
-
-Project directory: `misc/msvc/`
-
-###Visual C++ (2010)
-Unsupported. Building does not work. There are project files from ioq3 that could be updated for Spearmint though.
-
-Project directory: `misc/msvc10/`
