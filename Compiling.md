@@ -49,9 +49,6 @@ Binaries will be in `build/release-darwin-x86/` (x86 or x86_64 Mac) or `build/re
 
 You'll need to copy `code/libs/macosx/libSDL-1.2.0.dylib` to `build/release-darwin-*/`.
 
-###Xcode
-Project directory: `misc/xcode`
-
 ##Windows
 MSYS (a command line shell) is the recommended build method.
 
