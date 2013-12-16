@@ -19,14 +19,6 @@ Run `make`.
 
 Binaries will be in `build/release-linux-ARCHNAME/`.
 
-###Code::Blocks (gcc)
-1. Open `misc/code_blocks/spearmint.workspace`
-2. Build Release Linux ARCH or Debug Linux ARCH
-
-Select build for x86 or x86_64 based on system arch. Building for different arch is not supported.
-
-Binaries will be in `build/release-codeblocks-ARCHNAME/`.
-
 ##Mac OS X
 ###Terminal
 ####App Bundle
@@ -65,11 +57,3 @@ Run `make PLATFORM=mingw32`
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
 You'll need to download [SDL 1.2.15 runtime DLL](http://libsdl.org/download-1.2.php) and copy into the `build/release-mingw-*/` directory. The x64 runtime must be renamed to SDL64.dll.
-
-###Code::Blocks (MinGW)
-1. Open `misc/code_blocks/spearmint.workspace`
-2. Build Release Win32 or Debug Win32
-
-Binaries will be in `build/release-codeblocks-ARCHNAME/`.
-
-You'll need to download [SDL 1.2.15 runtime DLL](http://libsdl.org/download-1.2.php) and copy into the `build/release-codeblocks-*/` directory. The x64 runtime must be renamed to SDL64.dll.
