@@ -22,7 +22,7 @@ Binaries will be in `build/release-linux-ARCHNAME/`.
 ##Mac OS X
 ###Terminal
 ####App Bundle
-Build Universal Bundle: *Recommend to build on Max OS X 10.6 or later with 10.5 SDK installed.*
+Build Universal Bundle: *Recommend to build on Mac OS X 10.6 with 10.5 SDK installed.*
 * Run `./make-macosx-ub.sh`
 
 App will be in `build/release-darwin-ub/`
