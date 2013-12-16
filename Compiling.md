@@ -1,4 +1,4 @@
-Spearmint can be built on GNU/Linux, Mac OS X, and Windows in various ways.
+Spearmint can be built on GNU/Linux, Mac OS X, and Windows.
 
 ##General
 * Get the source using git (see [main page right column](https://github.com/zturtleman/spearmint)) or download a [zip](https://github.com/zturtleman/spearmint/zipball/master) or [tar](https://github.com/zturtleman/spearmint/tarball/master).
