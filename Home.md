@@ -43,7 +43,7 @@ Recent focus, probably get back to soon-ish
 ### Tutorials
 - [[New Game]] -- Information about changing the engine game, data paths, etc.
 - [[New Sounds]] -- Information about sounds new games might want to add.
-- <http://www.mecwerks.com/tutorials> -- A few programming tutorials for Spearmint by mecenefeaa.
+- <http://www.mecwerks.com/tutorials> -- A few programming tutorials for Spearmint by mecenefeaa. (Out of date and website down.)
 
 ## License
 Spearmint is licensed under a [modified version of the GNU GPLv3](https://github.com/zturtleman/spearmint/blob/master/COPYING.txt#L625) (or at your option, any later version), the license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
