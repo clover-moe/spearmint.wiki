@@ -67,8 +67,9 @@ Built on the shoulders of giants.
 ## Engine Feature Support
 Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 --- | --- | --- | --- | ---
-Quake III Arena       | yes | none | Complete | In Spearmint code repo
-Quake III: Team Arena | yes | none | Complete | In Spearmint code repo
+Quake III Arena       | yes | none | Complete (inherited from ioquake3) | In Spearmint code repo
+Quake III: Team Arena | yes | none | Complete (inherited from ioquake3) | In Spearmint code repo
+OpenArena             | yes | none | Complete (inherited from ioquake3) | Not started
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
 Turtle Arena / Extraordinary Beat X | no  | renderer | Working on it, hopefully done before end of 2013 | Native
