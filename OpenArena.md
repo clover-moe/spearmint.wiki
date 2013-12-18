@@ -1,0 +1,2 @@
+## Porting Notes
+OpenArena's sv_dorestart cvar in engine has been replaced with a VM Call (and more specifically `g_doFullMapRestart` qboolean). See G_MapRestart function in [g_main.c](https://github.com/zturtleman/spearmint/blob/master/code/game/g_main.c).
