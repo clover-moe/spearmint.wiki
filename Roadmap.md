@@ -4,6 +4,11 @@ Roadmap subject to change. Spearmint 1.0 ETA Jan 2014. (It was June 2013, but wa
 
 The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make all the large compatibility breaking changes now.
 
+## Future Compatible
+- Make demo format / network protocol more explicit of what all the data is? (I want Spearmint to be compatible with all Spearmint 1.0 or later demos in the future.)
+- Generalize VM system call arguments. [issue 158](https://github.com/zturtleman/spearmint/issues/158)
+- Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
+
 ## Support More Engine Features (VM API calls, shaders, ...)
 Spearmint 1.0 may only have partial support for features from some of the listed game engine. The plan would be to add missing things later without breaking mod compatibility with 1.0.
 
