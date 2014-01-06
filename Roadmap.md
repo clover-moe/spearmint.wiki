@@ -5,7 +5,7 @@ Roadmap subject to change. Spearmint 1.0 ETA Jan 2014. (It was June 2013, but wa
 The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make all the large compatibility breaking changes now.
 
 ## Future Compatible
-- Make demo format / network protocol more explicit of what all the data is? (I want Spearmint to be compatible with all Spearmint 1.0 or later demos in the future.)
+- Make demo format / network protocol more explicit of what all the data is? [issue 159](https://github.com/zturtleman/spearmint/issues/159)
 - Generalize VM system call arguments. [issue 158](https://github.com/zturtleman/spearmint/issues/158)
 - Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
 
