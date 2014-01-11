@@ -19,8 +19,9 @@ IRC: #spearmint on chat.freenode.net
 See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated December 8 2013
+Updated January 10 2014
 
+  * Finalize VM API, demo format, shader parsing, etc for future backward compatibility.
   * Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
     * Need to move setting up vertices for rail trail, lightning, and other `RT_*` effect to cgame! (also benefits EF and RTCW support?)
 
@@ -72,7 +73,7 @@ Quake III: Team Arena | yes | none | Complete (inherited from ioquake3) | In Spe
 [[OpenArena]]         | yes | none | Complete | Not started
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
-Turtle Arena / Extraordinary Beat X | no  | renderer | Working on it, hopefully done before end of 2013 | Native
+Turtle Arena / Extraordinary Beat X | no  | renderer | Very close to complete, see [issue 135](https://github.com/zturtleman/spearmint/issues/135) | Native
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2014 | Not started
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Working on it, hopefully done before end of 2014 | Not started
