@@ -262,7 +262,7 @@ Usage: `lightmap <string>`
 
 ### depthfunc disable (Origin: Elite Force)
 
-depthfunc disable is the same as depthfunc lequal.
+`depthfunc disable` is the same as `depthfunc lequal`.
 
 ### tcGen cel (Origin: ZEQ2-Lite)
 
