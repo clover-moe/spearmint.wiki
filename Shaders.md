@@ -53,6 +53,10 @@ See `if`.
 
 These are useable outside shader stages.
 
+### nomipmap (Origin: RTCW MP)
+
+It's the same as `nomipmaps` keyword.
+
 ### sunShader (Origin: RTCW)
 
 Set sun shader and (new in Spearmint) optionally set sun shader scale.
@@ -85,7 +89,7 @@ red/green/blue should be in range of 0.0 to 1.0.
 
 Note: fogParms was changed from exponential fog to linear fog in Wolfenstein Enemy Territory. Spearmint adds linearFogParms for linear fog, keeping fogParms as exp fog. Wolf ET shaders should be changed to use linearFogParms to have the same visual effect.
 
-### linearFogParms
+### linearFogParms (Origin: Spearmint)
 
 Fog volume using linear fog.
 
@@ -111,7 +115,7 @@ Note: Another option for adding global fog is to use "_fog" or "fog" key set to 
 
 As far as I know, there are no benefits for using ET style global fog in Spearmint. Apparently it was easier to add global fog for ET in q3map2 than in the engine. Spearmint adds a fake global fog for maps using fogvars, so the result is the same. fogvars in RTCW/ET use OpenGL fogging, whereas in ET style global fog was software. Both are software in Spearmint, using the ET code.
 
-### viewfogvars
+### viewfogvars (Origin: Spearmint)
 
 Override global fog and water fog when view point is inside brush this shader is applied to. This only works if applied to a separate brush entity, such as func_static, not when used on a worldspawn brush.
 
@@ -218,6 +222,14 @@ Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
 These are useable inside shader stages.
 
+### map (Origin: Q3)
+
+Usage: `map <string>`
+
+- Custom image: `map path/to/image`
+- Use image for dynamic lights: `map $dlight` (Origin: RTCW)
+- Use white image: `map $whiteimage`, or `map *white` (Origin: RTCW)
+
 ### lightmap (Origin: WolfET)
 
 Usage: `lightmap <string>`
@@ -225,7 +237,7 @@ Usage: `lightmap <string>`
 - Custom lightmap: `lightmap path/to/image`
 - Use lightmap set in map BSP: `lightmap $lightmap`
 - Use image for dynamic lights: `lightmap $dlight`
-- Use white image: `lightmap $whiteimage`
+- Use white image: `lightmap $whiteimage` or `lightmap *white`
 
 ### depthfunc disable (Origin: Elite Force)
 
