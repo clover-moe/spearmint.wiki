@@ -196,7 +196,7 @@ Common usage for other shaders
 ```
 textures/path/to/coolness
 {
-	nomipmaps // blur image, may or may not look good depending on the image. Usually map textures have mipmaps enabled
+	nomipmaps // do not blur image, may or may not look good depending on the image. Usually map textures have mipmaps enabled
 	implicitMask -
 }
 ```
