@@ -288,7 +288,7 @@ models/players/doom/doom
 }
 ```
 
-ZEQ2-Lite uses cel shader images which are full alpha with `blend filter`. Turtle Arena uses transparency and `blendfunc blend`.
+ZEQ2-Lite uses cel shader images which are opaque with `blend filter`. Turtle Arena uses transparency and `blendfunc blend`.
 
 ZEQ2-Lite uses `rgbGen lightingUniform` for the cel stage, which hasn't been added to Spearmint (yet, anyway).
 
