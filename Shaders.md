@@ -230,6 +230,27 @@ Usage: `map <string>`
 - Use image for dynamic lights: `map $dlight` (Origin: RTCW)
 - Use white image: `map $whiteimage`, or `map *white` (Origin: RTCW)
 
+### map16/map32, mapcomp/mapnocomp, animmapcomp/animmapnocomp (Origin: RTCW)
+
+RTCW adds 3 pairs of keywords to allow using different image depending on color bit depth (map16, map32), whether texture compression is available and enabled for 'map' and 'animmap' (mapcomp, mapnocomp, animmapcomp, animmapnocomp).
+
+They are are treated as 'map' and 'animmap' after determining whether to use them.
+
+```c
+map16 path/to/image_16
+map32 path/to/image_32
+```
+
+```c
+mapcomp path/to/image_comp
+mapnocomp path/to/image_nocomp
+```
+
+```c
+animmapcomp <speed> path/to/image_1c path/to/image_2c path/to/image_3c
+animmapnocomp <speed> path/to/image_1 path/to/image_2 path/to/image_3
+```
+
 ### lightmap (Origin: WolfET)
 
 Usage: `lightmap <string>`
