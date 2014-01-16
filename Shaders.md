@@ -57,6 +57,10 @@ These are useable outside shader stages.
 
 It's the same as `nomipmaps` keyword.
 
+### picmip2 (Origin: RTCW SP)
+
+Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar.
+
 ### sunShader (Origin: RTCW)
 
 Set sun shader and (new in Spearmint) optionally set sun shader scale.
