@@ -4,7 +4,8 @@ Spearmint can be used to play Quake III Arena and Quake III: Team Arena. Progres
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
-IRC: #spearmint on chat.freenode.net
+IRC: #spearmint on irc://irc.freenode.net
+Forum: https://groups.google.com/forum/#!forum/spearmint-engine
 
 ## Major Features
   * Four player splitscreen
