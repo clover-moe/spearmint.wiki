@@ -546,8 +546,10 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 * SPEARMINT: Adds depthfunc disable to [[shaders]].
 * SPEARMINT: Add new wave types noise and random to [[shaders]].
 * SPEARMINT: Adds a entity renderer flag for forcing alpha, so any model can be made transparent (RF_FORCE_ENT_ALPHA)
-* Adds a entity renderer flag that forces full bright (RF_FULLBRIGHT)
+* NOTSPEARMINT: Adds a entity renderer flag that forces full bright (RF_FULLBRIGHT)
+  * ZTM: Replaced in Spearmint with RF_CONST_AMBIENT and float ambientLight[3] in refEntity_t
 * Adds new rendering types
+  * ZTM: Planning to allow putting them in the cgame code. See [issue 135](https://github.com/zturtleman/spearmint/issues/135).
 * TURTLEARENA: Add new animations.cfg option "soundpath", allows setting directory name for "sounds/players/MODELNAME/"
 ** ZTM: Added in Turtle Arena (but changed many data structs for holding/loading animations.cfg so not really easy to share between Speamint and Turtle Arena at the moment).
 * NOTSPEARMINT: SVF_SHIELD_BBOX -- changes how what bounds are bit packed in entityState_t::int solid and sets EF_SHIELD_BOX_X or EF_SHIELD_BOX_Y. (Spearmint sends all bounds, so this is not needed.)
@@ -555,7 +557,8 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 ====New cgame to client calls====
 
 * (modifed) CG_S_STARTBACKGROUNDTRACK. if intro is NULL or "", calls S_StopBackgroundTrack
-* CG_R_REGISTERSHADER3D (Register shader using LIGHTMAP_NONE, like R_RegisterSkin. CG_R_REGISTERSHADER uses LIGHTMAP_2D.)
+* NOTSPEARMINT: CG_R_REGISTERSHADER3D (Register shader using LIGHTMAP_NONE, like R_RegisterSkin. CG_R_REGISTERSHADER uses LIGHTMAP_2D.)
+  * ZTM: Added CG_R_REGISTERSHADEREX which takes lightmap index and nomipmaps.
 * NOTIMPLEMENTED: CG_CVAR_SET_NO_MODIFY (just returns qfalse)
 
 == Jedi Knight 2: Jedi Outcast ==
