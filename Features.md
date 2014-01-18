@@ -5,6 +5,7 @@ Incomplete overview of features in Spearmint.
   * Four player splitscreen support.
   * Aspect correct wide screen FOV and HUD in Q3A (possible without engine changes).
   * Fade out explosion lights instead of shrinking them (set `cg_fadeExplosions` cvar to `1`).
+  * PNG screenshots (`screenshot` or `screenshotPNG` command).
 
 ## Game/Mod Developers
 
