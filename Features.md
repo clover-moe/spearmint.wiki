@@ -1,0 +1,26 @@
+Incomplete list of Spearmint features.
+
+## End Users
+
+  * Four player splitscreen support.
+  * Aspect correct wide screen FOV and HUD in Q3A (possible without engine changes).
+  * Fade out explosion lights instead of shrinking them (set `cg_fadeExplosions` cvar to `1`).
+
+## Game/Mod Developers
+
+  * Control drawing everything.
+    * Initial [[loading screen|Gameconfig.txt]], size/placement of videos (you control starting the intro videos!), console, notify text, chat/demo/voip overlay, as well as in-game entities, UI, and HUD.
+  * Make most common changes without needing to change the engine.
+    * Combined with using cross-platform Quake Virtual Machine (QVM) this will eventually allow you to release a game for many platforms easily.
+    * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
+  * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW, ET, and a few keywords from other games. (Note: not all RTCW/ET features are supported yet.)
+  * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in ET and Spearmint).
+
+### Not quite ready for prime time
+
+  * Get shader from map surface using a trace (requires `cm_betterIbspSurfaceNums` cvar to be `1`, which takes a long time to load map). For example; debris models using shader of whatever was shot. Or camouflage pants (remap player model legs to shader they are standing on).
+  * Change shader on a specific map surface (reverse of above, requires `cm_betterIbspSurfaceNums`), you'll likely need to make maps specifically with this in mind after you come up with a reason to do this.
+
+TODO: cache data so only need calculate once (not all surface numbers are correct though) and/or support saving them when compiling map using q3map2 (all surface numbers will be correct!).
+
+  * Capsule collision for players if `g_playerCapsule` cvar is `1` (set before spawning). See [issue](https://github.com/zturtleman/spearmint/issues/6) for info about bugs.
