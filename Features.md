@@ -17,13 +17,16 @@ Incomplete overview of features in Spearmint, features from q3 and ioq3 are not 
   * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/165) [all](https://github.com/zturtleman/spearmint/issues/166) RTCW and ET keywords are supported yet.)
 
 ### data formats
+
   * Support for FAKK2 .ftx images.
 
 ### model info
+
   * Load models and get tags' location/rotation in Game VM (including on dedicated servers)!
   * Get model bounds from any frame or lerp between frames in cgame or game (other games only allow frame 0 and only in cgame).
 
 ### game entities / maps
+
   * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in ET and Spearmint).
   * Increased max game entities to 4096, it's the max used by Doom 3 and max map entities in q3map2. (Q3/RTCW/ET only allow 1024.)
   * Increased max BSP submodels (func_* entities) to 1024, max supported by q3map2. (Q3/RTCW/ET only allow 256.)
@@ -33,7 +36,6 @@ Incomplete overview of features in Spearmint, features from q3 and ioq3 are not 
 
   * Get shader from map surface using a trace (requires `cm_betterIbspSurfaceNums` cvar to be `1`, which takes a long time to load map). For example; debris models using shader of whatever was shot. Or camouflage pants (remap player model legs to shader they are standing on).
   * Change shader on a specific map surface (reverse of above, requires `cm_betterIbspSurfaceNums`), you'll likely need to make maps specifically with this in mind after you come up with a reason to do this.
-
-TODO: cache data so only need calculate once (not all surface numbers are correct though) and/or support saving them when compiling map using q3map2 (all surface numbers will be correct!).
+    * TODO: cache surface numbers so only need calculate once (not all surface numbers are correct though) and/or support saving them when compiling map using q3map2 (all surface numbers will be correct!).
 
   * Capsule collision for players if `g_playerCapsule` cvar is `1` (set before spawning). See [issue](https://github.com/zturtleman/spearmint/issues/6) for info about bugs.
