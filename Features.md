@@ -1,4 +1,4 @@
-Incomplete overview of features in Spearmint.
+Incomplete overview of features in Spearmint, features from q3 and ioq3 are not listed.
 
 ## End Users
 
@@ -16,7 +16,10 @@ Incomplete overview of features in Spearmint.
     * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
   * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/165) [all](https://github.com/zturtleman/spearmint/issues/166) RTCW and ET keywords are supported yet.)
 
-## game entities / maps
+### data formats
+  * Support for FAKK2 .ftx images.
+
+### game entities / maps
   * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in ET and Spearmint).
   * Load models and get tags locations in Game VM (including on dedicated servers)!
   * Get model bounds from any frame or lerp between frames in cgame or game (other games only allow frame 0 and only in cgame).
