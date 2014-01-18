@@ -15,9 +15,11 @@ Incomplete overview of features in Spearmint.
     * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
   * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW, ET, and a few keywords from other games. (Note: not all RTCW/ET features are supported yet.)
   * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in ET and Spearmint).
-  * Increased map limits to highest of Q3, RTCW, ET values (FIXME: don't remember what they were)
-  * Increased max BSP submodels (func_* entities) from 256 to 1024.
+  * Load models and get tags locations in Game VM (including on dedicated servers)!
+  * Get model bounds from any frame or lerp between frames in cgame or game (other games only allow frame 0 and only in cgame).
   * Increased max game entities from 1024 to 4096.
+  * Increased max BSP submodels (func_* entities) from 256 to 1024.
+  * Increased map limits to highest of Q3, RTCW, ET values (FIXME: don't remember what they were).
 
 ### Not quite ready for prime time
 
