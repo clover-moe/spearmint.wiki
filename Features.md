@@ -1,4 +1,4 @@
-Incomplete list of Spearmint features.
+Incomplete overview of features in Spearmint.
 
 ## End Users
 
