@@ -20,7 +20,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 
   * Support for FAKK2 .ftx images.
 
-### model info
+### model info/rendering
 
   * Redesigned skin handling.
     * Skin files are loaded in CGame VM, surface names and shader names are passed to renderer which gives a 'skin surface index' for each pair.
