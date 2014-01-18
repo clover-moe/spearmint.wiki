@@ -549,7 +549,7 @@ Engine created by Thilo is free software, game logic is under a SDK license.
 * NOTSPEARMINT: Adds a entity renderer flag that forces full bright (RF_FULLBRIGHT)
 ** ZTM: Replaced in Spearmint with RF_CONST_AMBIENT and float ambientLight[3] in refEntity_t
 * Adds new rendering types
-** ZTM: Planning to allow putting them in the cgame code. See [issue 135](https://github.com/zturtleman/spearmint/issues/135).
+** ZTM: Planning to allow putting them in the cgame code. See [https://github.com/zturtleman/spearmint/issues/135 issue 135].
 * TURTLEARENA: Add new animations.cfg option "soundpath", allows setting directory name for "sounds/players/MODELNAME/"
 ** ZTM: Added in Turtle Arena (but changed many data structs for holding/loading animations.cfg so not really easy to share between Speamint and Turtle Arena at the moment).
 * NOTSPEARMINT: SVF_SHIELD_BBOX -- changes how what bounds are bit packed in entityState_t::int solid and sets EF_SHIELD_BOX_X or EF_SHIELD_BOX_Y. (Spearmint sends all bounds, so this is not needed.)
