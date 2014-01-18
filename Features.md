@@ -22,6 +22,9 @@ Incomplete overview of features in Spearmint, features from q3 and ioq3 are not 
 
 ### model info
 
+  * Redesigned skin handling.
+    * Skin files are loaded in CGame VM, surface names and shader names are passed to renderer which gives a 'skin surface index' for each pair.
+    * Each frame a list of 'skin surface indexes' are given to renderer which gives a 'skin index' for using with refEntity_t. This allows CGame code to decide what remaps to apply to each model instance, without manually creating many skin files. Also since each 'skins' last only one frame you can use more combinations in total than are allow in Q3 (1024 skins per-level vs 1024 unique skins per-frame).
   * Load models and get tags' location/rotation in Game VM (including on dedicated servers)!
   * Get model bounds from any frame or lerp between frames in cgame or game (other games only allow frame 0 and only in cgame).
 
