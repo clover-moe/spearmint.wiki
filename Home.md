@@ -18,7 +18,7 @@ Changes are still being made that affect the VM APIs and network compatibility. 
   * Merged UI VM into CGame VM, easier to modify as a whole / more flexible.
   * Additional [[shader|Shaders]] keywords.
 
-See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
+Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
 Updated January 10 2014
@@ -35,6 +35,8 @@ Recent focus, probably get back to soon-ish
 * [[Compiling and running|Compiling]]
 
 ### Features
+Also see [[Features Overview|Features]].
+
 * [[gameconfig.txt]]
 * [[PAKSUMS]]
 * [[Game API]]
