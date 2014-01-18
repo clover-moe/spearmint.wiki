@@ -17,9 +17,9 @@ Incomplete overview of features in Spearmint.
   * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in ET and Spearmint).
   * Load models and get tags locations in Game VM (including on dedicated servers)!
   * Get model bounds from any frame or lerp between frames in cgame or game (other games only allow frame 0 and only in cgame).
-  * Increased max game entities from 1024 to 4096.
-  * Increased max BSP submodels (func_* entities) from 256 to 1024.
-  * Increased map limits to highest of Q3, RTCW, ET values (FIXME: don't remember what they were).
+  * Increased max game entities to 4096, it's the max used by Doom 3 and max map entities in q3map2. (Q3/RTCW/ET only allow 1024.)
+  * Increased max BSP submodels (func_* entities) to 1024, max supported by q3map2. (Q3/RTCW/ET only allow 256.)
+  * Increased map limits to highest of Q3, RTCW, ET values (FIXME: don't remember what things these were).
 
 ### Not quite ready for prime time
 
