@@ -15,6 +15,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
     * Combined with using cross-platform Quake Virtual Machine (QVM) this will eventually allow you to release a game for many platforms easily.
     * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
   * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/165) [all](https://github.com/zturtleman/spearmint/issues/166) RTCW and ET keywords are supported yet.)
+  * UI VM merged into CGame VM.
 
 ### data formats
 
