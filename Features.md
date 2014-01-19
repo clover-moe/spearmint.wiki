@@ -14,7 +14,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Make most common changes without needing to change the engine.
     * Combined with using cross-platform Quake Virtual Machine (QVM) this will eventually allow you to release a game for many platforms easily.
     * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
-  * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/165) [all](https://github.com/zturtleman/spearmint/issues/166) RTCW and ET keywords are supported yet.)
+  * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games; and some only supported by Spearmint. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/165) [all](https://github.com/zturtleman/spearmint/issues/166) RTCW and ET keywords are supported yet.)
   * Merged UI VM into CGame VM, easier to modify as a whole / more flexible.
   * Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], adding support for some of the new features in;
     * RTCW, WolfET, Tremulous, Turtle Arena, OpenArena, World of Padman, Elite Force, Jedi Knight 2, and Jedi Academy
