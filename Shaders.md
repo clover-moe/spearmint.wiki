@@ -8,7 +8,7 @@ For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map
 
 These can be used anywhere in a shader (including in shader stages).
 
-### if (Origin: FAKK)
+### if (Origin: FAKK, extended by Alice, EF2, and Spearmint)
 Using `#if` and `#endif` (or `if` and `endif` like in FAKK, Alice, and EF2) you can change what is loaded from a shader.
 
 Note: q3map2 ignores `#if, if, #endif,` and `endif` and reads everything inside them. q3map2 will use the first image it finds specified for map, animmap, clampmap, implicitMap, skyparms (up image), etc for lighting. (if finds implicit* first, uses image from last implicit* for lighting.) You can force light image using qer_editorImage or q3map_lightImage before shader stages if needed.
@@ -61,7 +61,7 @@ It's the same as `nomipmaps` keyword.
 
 Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar.
 
-### sunShader (Origin: RTCW)
+### sunShader (Origin: RTCW, extend by Spearmint)
 
 Set sun shader and (new in Spearmint) optionally set sun shader scale.
 
@@ -83,7 +83,7 @@ Do not apply fog effect to shader.
 
 Usage: `noFog`
 
-### fogParms (Origin: Q3A)
+### fogParms (Origin: Q3A, changed by WolfET)
 
 Fog volume using exponential fog.
 
@@ -105,7 +105,7 @@ Added because WolfET changed fogParms to use linear fog, which does not look goo
 
 FIXME: This will not work when compiling new maps. q3map2 needs to be modified so it makes a fog volume in the map BSP for linearFogParms. As a work around could have a fogParms line followed by a linearFogParms line (q3map2 should add fog volume to BSP and Spearmint should use linear fog).
 
-### fogvars (Origin: RTCW)
+### fogvars (Origin: RTCW, extra info about ET)
 
 Sets the level's global fog. Might be best to put in sky shader as there should only be one 'fogvars' per-map, but you can put it in any shader.
 
@@ -131,7 +131,7 @@ If the last value is 0, the value from the global fog is used (allowing just the
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
-### waterfogvars (Origin: RTCW)
+### waterfogvars (Origin: RTCW, extend by Spearmint)
 
 Sets the default underwater view fog. For per-volume view fog use viewfogvars.
 
@@ -226,7 +226,7 @@ Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
 These are useable inside shader stages.
 
-### map (Origin: Q3)
+### map (Origin: Q3, extended by RTCW)
 
 Usage: `map <string>`
 
