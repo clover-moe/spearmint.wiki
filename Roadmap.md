@@ -13,10 +13,10 @@ The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make 
 ## Support More Engine Features (VM API calls, shaders, ...)
 Spearmint 1.0 may only have partial support for features from some of the listed game engine. The plan would be to add missing things later without breaking mod compatibility with 1.0.
 
-- Done (full): Quake 3, Team Arena
+- Done: Quake 3, Team Arena
+- Done: Turtle Arena
 - Basically done: Tremulous (missing two system calls for get news and send game stats)
-- Almost done: Elite Force
-- Almost done: Turtle Arena
+- Almost done: Elite Force (see [issue 168](https://github.com/zturtleman/spearmint/issues/168).)
 - Partial: RTCW-MP
 - Partial: WolfET
 
