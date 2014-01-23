@@ -21,13 +21,10 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated January 10 2014
-
-  * Finalize VM API, demo format, shader parsing, etc for future backward compatibility.
-  * Merge Turtle Arena's engine with Spearmint so that TA can run on Spearmint.
-    * Need to move setting up vertices for rail trail, lightning, and other `RT_*` effect to cgame! (also benefits EF and RTCW support?)
+Updated January 23 2014
 
 Recent focus, probably get back to soon-ish
+  * Finalize VM API, demo format, shader parsing, etc for future backward compatibility.
   * Add/fix rendering features for RTCW (MP) and ET maps
   * Add engine features (VM system calls) required for RTCW (MP) and ET
 
@@ -77,7 +74,7 @@ Quake III: Team Arena | yes | none | Complete (inherited from ioquake3) | In Spe
 [[OpenArena]]         | yes | none | Complete | Not started
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
-Turtle Arena / Extraordinary Beat X | no  | renderer | Very close to complete, see [issue 135](https://github.com/zturtleman/spearmint/issues/135) | Native
+Turtle Arena / Extraordinary Beat X | yes | none | Complete | [TA](https://github.com/Turtle-Arena/turtle-arena-code), [EBX](https://github.com/Extraordinary-Beat-X/ebx-code)
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Hopefully done before end of 2014 | Not started
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Hopefully done before end of 2014 | Not started
@@ -91,8 +88,6 @@ American McGee's Alice | no | unsure | Added a few shader related things. Low pr
 Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority. | no
 
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
-
-If have all needed features for a game, then it should be possible to port the game to be a mod for Spearmint. Depending on "Lacking Areas", there may be some missing functionality which was determined to not affect general usage (for example Tremulous' UI system call trap_GetNews).
 
 ## Spearmint is used by
 
