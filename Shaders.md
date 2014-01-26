@@ -296,6 +296,12 @@ ZEQ2-Lite uses cel shader images which are opaque with `blend filter`. Turtle Ar
 
 ZEQ2-Lite uses `rgbGen lightingUniform` for the cel stage, which hasn't been added to Spearmint (yet, anyway).
 
+### alphaFunc GE192 (Origin: SoF2)
+
+Only draw pixel if value greater or equal to 192. Similar to GE128, which draws pixel if value greater or equal to 128.
+
+Also supported by JK2 and JA.
+
 ## Waveform Types
 
 ### Noise (Origin: Elite Force)
