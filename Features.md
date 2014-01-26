@@ -35,7 +35,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 ### game entities / maps
 
   * See [[Entities]] for new entities and keys (mainly from RTCW and ET).
-  * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in ET and Spearmint).
+  * Correct collision contents (in vanilla Quake 3, entities always collide with `CONTENTS_BODY` regardless of actual contents. It was independently fixed in RTCW and Spearmint).
   * Increased max game entities to 4096, it's the max used by Doom 3 and max map entities in q3map2. (Q3/RTCW/ET only allow 1024.)
   * Increased max BSP submodels (func_* entities) to 1024, max supported by q3map2. (Q3/RTCW/ET only allow 256.)
   * Increased map limits to highest of Q3, RTCW, ET values (FIXME: don't remember what things these were).
