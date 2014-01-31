@@ -26,10 +26,6 @@ Updated January 30 2014
   * Downloading standalone games from servers.
   * Finalize VM API, demo format, shader parsing, etc for future backward compatibility.
 
-Recent focus, probably get back to soon-ish
-  * Add/fix rendering features for RTCW (MP) and ET maps
-  * Add engine features (VM system calls) required for RTCW (MP) and ET
-
 ## Documentation
 * [[Compiling and running|Compiling]]
 
