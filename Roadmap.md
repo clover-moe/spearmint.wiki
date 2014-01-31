@@ -49,18 +49,17 @@ As all games have to be ported to Spearmint, it's definitely worth improving the
 - Done: Added "addbot random" to add a random bot. Also added to bot select in UI.
 - Done: Add support for "!gametype" entity key for specifying which gametypes to not spawn an entity. (From OpenArena.)
 
-Possibly, only benefits new maps:
+Probably not; only benefits new maps:
 - Make more entity sounds configurable, based on code in Turtle Arena.
 - Fix func_train to be able to play sounds.
-- Ladder support, mainly so rtcw/et maps are navigable in Q3A. (Quake3 players lack animations for climbing ladders).
 
 ## Input
 
-- Possibly: Add touch-screen event API for cgame/ui VM.
+- Post-1.0: Add touch-screen event API for cgame/ui VM.
 
 ## Sound
 
-- Add support for multiple listeners, mainly for splitscreen.
+- Possibly: Add support for multiple listeners, mainly for splitscreen.
   - Currently the internal sound mixer code supports this, but the OpenAL sound code does not.
 - Done: Add support for playing Ogg Opus sounds.
 - Possibly: Use Opus, instead of Speex, for VOIP.
@@ -76,12 +75,12 @@ Possibly, only benefits new maps:
 
 ## i10n
 
-- Possibly: Add support for UTF-8 in game chat messages, only usable with games that use TrueType fonts.
-- Possibly: Support for translating server/client/game/cgame/ui using textget will be considered.
+- Post-1.0: Add support for UTF-8 in game chat messages, only usable with games that use TrueType fonts.
+- Post-1.0: Support for translating server/client/game/cgame/ui using textget will be considered.
 
 ## Platforms
 
-- Possibly: Add support for running client on Android, Ouya, and GameStick.
+- Post-1.0: Add support for running client on Android, Ouya, and GameStick.
 
 ## Documentation
 
