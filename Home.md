@@ -21,10 +21,12 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated January 23 2014
+Updated January 30 2014
+
+  * Downloading standalone games from servers.
+  * Finalize VM API, demo format, shader parsing, etc for future backward compatibility.
 
 Recent focus, probably get back to soon-ish
-  * Finalize VM API, demo format, shader parsing, etc for future backward compatibility.
   * Add/fix rendering features for RTCW (MP) and ET maps
   * Add engine features (VM system calls) required for RTCW (MP) and ET
 
