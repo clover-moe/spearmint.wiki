@@ -1,8 +1,8 @@
 # Spearmint 1.0 Roadmap
 
-Roadmap subject to change. Spearmint 1.0 ETA Jan 2014. (It was June 2013, but was pushed back to add RTCW-MP and ET features.)
+Roadmap subject to change. Spearmint 1.0 ETA June 2014. (It was June 2013, but was pushed back to add RTCW-MP and ET features. And then pushed back another 6 months...)
 
-The plan is to be compatible with Spearmint 1.0 mods forever, so I want to make all the large compatibility breaking changes now.
+The plan is to be compatible with Spearmint 1.0 mods forever. This probably won't happen, but I want to try.
 
 ## Future Compatible
 - Don't have refEntity_t/refdef_t be part of the VM API [issue 161](https://github.com/zturtleman/spearmint/issues/161)
@@ -60,19 +60,18 @@ Probably not; only benefits new maps:
 
 ## Sound
 
-- Possibly: Add support for multiple listeners, mainly for splitscreen.
-  - Currently the internal sound mixer code supports this, but the OpenAL sound code does not.
+- Post-1.0: Add support for multiple listeners using OpenAL sound system, mainly for splitscreen.
 - Done: Add support for playing Ogg Opus sounds.
 - Possibly: Use Opus, instead of Speex, for VOIP.
 
 ## Video
 
-- Possibly: Add support for Ogg Theora video playback.
+- Post-1.0: Add support for Ogg Theora video playback.
 
 ## Models
 
 - Done: Add support for loading models in game to get tag locations.
-- Possibly: Add support for modifying IQM skeletons in cgame/ui and game for rendering / getting tags.
+- Post-1.0: Add support for modifying IQM skeletons in cgame/ui and game for rendering / getting tags.
 
 ## i10n
 
