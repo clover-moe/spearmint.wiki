@@ -1,6 +1,6 @@
 **Spearmint** is a fork of ioquake3 with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
 
-Spearmint can be used to play Quake III Arena and Quake III: Team Arena. Progress is being made toward running Return to Castle Wolfenstein (MP), Wolfenstein: Enemy Territory, and Turtle Arena. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos for any game.
+Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos for any game.
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
@@ -73,9 +73,9 @@ Quake III: Team Arena | yes | none | Complete (inherited from ioquake3) | [mint-
 Q3Rally (Standalone)  | yes | none | Complete | Not started
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
 Turtle Arena / Extraordinary Beat X | yes | none | Complete | [TA](https://github.com/Turtle-Arena/turtle-arena-code), [EBX](https://github.com/Extraordinary-Beat-X/ebx-code)
-[[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP, ET, Turtle Arena support are done. | Not started
-[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | Hopefully done before end of 2014 | Not started
-[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | Hopefully done before end of 2014 | Not started
+[[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP and ET support are done. | Not started
+[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | On hold while I try to prepare for Spearmint 1.0. | Not started
+[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | ^ Ditto | Not started
 World of Padman       | no | need to fully review the client/server code | Added new WoP VM API calls for VoIP, missing Ogg Theora playback | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Gamecode is under SDK license and cannot be legally ported to Spearmint. | no
