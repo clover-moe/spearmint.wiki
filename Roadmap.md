@@ -6,9 +6,7 @@ The plan is to be compatible with Spearmint 1.0 mods forever. This probably won'
 
 ## Future Compatible
 - Don't have refEntity_t/refdef_t be part of the VM API [issue 161](https://github.com/zturtleman/spearmint/issues/161)
-- Make demo format / network protocol more explicit of what all the data is? [issue 159](https://github.com/zturtleman/spearmint/issues/159)
-- Generalize VM system call arguments. [issue 158](https://github.com/zturtleman/spearmint/issues/158)
-- Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
+- Done: Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
 - Plan for adding more collision types. capsule qboolean in entity should be an int and whatnot.
 
 ## Support More Engine Features (VM API calls, shaders, ...)
