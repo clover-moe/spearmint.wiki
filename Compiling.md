@@ -82,8 +82,8 @@ You'll need to copy `code/libs/macosx/libSDL-1.2.0.dylib` or `code/libs/macosx/l
 MSYS (a command line shell) is the recommended build method.
 
 ###mingw-w64
-Using MSYS; Change to the top-directory of the source code, then run `make`
-Using Cygwin; Change to the top-directory of the source code, then run `make PLATFORM=mingw32`
+  * Using MSYS; Change to the top-directory of the source code, then run `make`
+  * Using Cygwin; Change to the top-directory of the source code, then run `make PLATFORM=mingw32`
 
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
