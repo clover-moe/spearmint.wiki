@@ -31,6 +31,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
     * This allows CGame code to decide what remaps to apply to each model instance, without manually creating many skin files. Also since each 'skin' last only one frame you can use more combinations per-level than are allow in Q3 (Q3 1024 skins per-level vs Spearmint 1024 unique skins per-frame).
   * Load models and get tags' location/rotation in Game VM (including on dedicated servers)!
   * Get model bounds from any frame or lerp between frames in CGame or Game VMs (other games only allow frame 0 and only in CGame VM).
+  * Separate IQM model and animation file support, see [[IQM Support]].
 
 ### game entities / maps
 
