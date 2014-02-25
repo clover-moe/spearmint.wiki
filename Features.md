@@ -4,6 +4,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 
   * Four player splitscreen support.
   * Aspect correct wide screen FOV and HUD in Q3A (possible without engine changes).
+  * Improved Bot AI.
   * Fade out explosion lights instead of shrinking them (set `cg_fadeExplosions` cvar to `1`).
   * PNG screenshots (`screenshot` or `screenshotPNG` command).
 
