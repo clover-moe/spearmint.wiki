@@ -11,5 +11,4 @@ RTCW-SP engine features missing from Spearmint. A lot of SP engine features are 
 * Missing support for new AAS version and loading multiple AAS files at once
 
 ## Renderer
-* Need to handle all the new 'map'-like keyword names... compmap (compressed map) and whatnot iirc.
-* I haven't reviewed the SP renderer very much yet.
+* I haven't reviewed the SP renderer very much yet. Most of the shader keywords are supported.
