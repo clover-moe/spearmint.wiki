@@ -188,7 +188,7 @@ If you've added team flag pickup sounds, from farther up on this page, you could
 			(ps->powerups[PW_BLUEFLAG] != ops->powerups[PW_BLUEFLAG] && ps->powerups[PW_BLUEFLAG]) ||
 			(ps->powerups[PW_NEUTRALFLAG] != ops->powerups[PW_NEUTRALFLAG] && ps->powerups[PW_NEUTRALFLAG]) )
 		{
-if (cg.snap->numPSs > 1) {
+if (CG_NumLocalClients() > 1) {
 	if (ps->persistant[PERS_TEAM] == TEAM_BLUE) {
 #ifdef MISSIONPACK
 		if (cgs.gametype == GT_1FCTF)
@@ -224,7 +224,7 @@ Another idea is having "Player # has the flag!" sounds for each local player.
 			(ps->powerups[PW_BLUEFLAG] != ops->powerups[PW_BLUEFLAG] && ps->powerups[PW_BLUEFLAG]) ||
 			(ps->powerups[PW_NEUTRALFLAG] != ops->powerups[PW_NEUTRALFLAG] && ps->powerups[PW_NEUTRALFLAG]) )
 		{
-if (cg.snap->numPSs > 1) {
+if (CG_NumLocalClients() > 1) {
 			trap_S_StartLocalSound( cgs.media.playerHasFlagSound[cg.cur_localClientNum], CHAN_ANNOUNCER );
 }
 else
