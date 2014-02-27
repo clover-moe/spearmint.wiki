@@ -46,6 +46,22 @@ Examples:
 
 There is currently no way to compare cvars to values besides 0.
 
+### else (Origin: Spearmint)
+Using `#else` or `else` you can avoid write opposite `if` statements.
+
+Example: (custom shader stage for r_vertexlight as renderer forces shaders to only 1 shader stage.)
+```c
+textures/name
+{
+  mipmaps // general options
+#if novertexlight
+  ... shader stages
+#else
+  ... shader stage
+#endif
+}
+```
+
 ### endif (Origin: FAKK)
 See `if`.
 
