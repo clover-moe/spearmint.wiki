@@ -99,15 +99,17 @@ Do not apply fog effect to shader.
 
 Usage: `noFog`
 
-### fogParms (Origin: Q3A, changed by WolfET)
+### fogParms (Origin: Q3A, changed by WolfET, extended by Spearmint)
 
-Fog volume using exponential fog.
+Fog volume using exponential or linear fog.
 
-Usage: `fogParms ( <red> <green> <blue> ) <depthForOpaque>`
+Usage: `fogParms ( <red> <green> <blue> ) <depthForOpaque> [fog type]`
 
 red/green/blue should be in range of 0.0 to 1.0.
 
-Note: fogParms was changed from exponential fog to linear fog in Wolfenstein Enemy Territory. Spearmint adds linearFogParms for linear fog, keeping fogParms as exp fog. Wolf ET shaders should be changed to use linearFogParms to have the same visual effect.
+Fog type can be "exp" (used by Q3, RTCW, etc) or "linear" (used by ET). If fog type isn't specified, the type set by r_defaultFogParmsType is used. The Spearmint ET patch data sets r_defaultFogParmsType to linear, allowing fogParms to act the same as in ET.
+
+Note: In Wolfenstein Enemy Territory, fogParms was changed from exponential fog to linear fog. Spearmint allows specifying fog type plus a cvar for legacy fogParms.
 
 ### linearFogParms (Origin: Spearmint)
 
