@@ -1,6 +1,6 @@
 ## General
 
-This is directed at changes included in Spearmint, not compatibility with engine forks that can the APIs.
+This is directed at changes included in Spearmint, not compatibility with engine forks that change the APIs.
 
 ## Common
 
