@@ -16,7 +16,7 @@ Currently VMs using newer API than engine supports will not be loaded. FIXME: Le
 
 It will be possible to add additional arguments at end of list without breaking compatibility. Using the API version the engine will know whether argument exists, if not can use a default value for the argument.
 
-Using the newer API version will require passing the additional arguments. The VM chooses what the max API version is. When updating [cg|g]_public.h / tr_types.h, the [cg|g]_syscalls.[c|h] files will have to be updated too.
+Using the newer API version will require passing the additional arguments. The VM chooses what the max API version is. When updating `[cg|g]_public.h` / `tr_types.h`, the `[cg|g]_syscalls.[c|h]` files will have to be updated too.
 
 There will probably be done using a macro like VM_MINVER( minimum-major-version, minimum-minor-version, data, default ), `VM_ARG( 1, 2, args[5], 0 )`. FIXME: Add support for this.
 
