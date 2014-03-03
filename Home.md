@@ -73,7 +73,7 @@ Turtle Arena / Extraordinary Beat X | yes | none | Complete | [TA](https://githu
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP and ET support are done. | Not started
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | On hold while I try to prepare for Spearmint 1.0. | Not started
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | ^ Ditto | Not started
-World of Padman       | no | need to fully review the client/server code | Added new WoP VM API calls for VoIP, missing Ogg Theora playback | Not started
+World of Padman       | no | botlib, client, server | Added new WoP VM API calls for VoIP, missing Ogg Theora playback, also [#183](https://github.com/zturtleman/spearmint/issues/183) and [#184](https://github.com/zturtleman/spearmint/issues/184). Missing botlib aas debugging changes, not required to play though. | Not started
 Smokin' Guns          | no | need to fully review the code | Not started | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Gamecode is under SDK license and cannot be legally ported to Spearmint. | no
 Jedi Outcast (MP)     | no | all | As far as I know, the code is GPLv2 (not GPLv2+) (Spearmint is GPLv3+), so currently I will not include any code from it. Full support for JK2/JKA is a low priority right now. | no
