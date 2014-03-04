@@ -21,6 +21,14 @@ Not sure if I want to add them. Translation support should use gettext, not lega
 * MDC, compressed version of MD3
 * MDS, skeleton model format. Integrated torso/legs in format. Has dynamic LOD collapse.
 * some stuff from tr_types.h
+  * REFLAG_FORCE_LOD. Use lowest LOD. It's used when entity is on fire, and some other cases?
+  * fireRiseDir used for entity on fire by shader alphagen normalzfade
+  * fadeStartTime and fadeEndTime might be replaceable using RF_FORCE_ENT_ALPHA and shaderRGBA[3]
+  * RDF_SNOOPERVIEW makes lightmaps be replaced with white and disables dlights. Make it RDF_NOLIGHTMAPS and drop dlights in cgame?
+* is dlight overdraw used?
+* is dlight custom shader used?
+* TCGEN_FIRERISEENV_MAPPED ?
+* TMOD_SWAP ?
 * unknown other things?
 
 ## Port notes
