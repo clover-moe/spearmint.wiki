@@ -69,6 +69,35 @@ See `if`.
 
 These are useable outside shader stages.
 
+### aliasShader (Origin: SoF2)
+
+Usage: `aliasShader <shader>`
+
+If r_aliasShaders cvar is 1, the shader listed for aliasShader will be used. This can be used to reduce unique shaders used on a map. Put it first or near the beginning of the shader text.
+
+Example:
+```c
+textures/wall/metal1
+{
+    surfaceParm metalsteps
+    implicitMap -
+}
+
+textures/wall/metal2
+{
+    aliasShader textures/wall/metal1
+    surfaceParm metalsteps
+    implicitMap -
+}
+
+textures/wall/metal3
+{
+    aliasShader textures/wall/metal1
+    surfaceParm metalsteps
+    implicitMap -
+}
+```
+
 ### nomipmap (Origin: RTCW MP)
 
 It's the same as `nomipmaps` keyword.
