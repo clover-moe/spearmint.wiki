@@ -25,7 +25,7 @@ You should have each dummy only point at one entity (however, it's okay to have 
 ## misc_vis_dummy_multiple (Origin: WolfET)
 Used on target_speaker entities. See target_speaker for more info.
 
-## misc_gamemodel (Origin: RTCW)
+## misc_gamemodel (Origin: RTCW, extended by ET)
 Model placed in the game at runtime (rather than in the bsp).
 
 ```
