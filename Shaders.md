@@ -106,6 +106,18 @@ It's the same as `nomipmaps` keyword.
 
 Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar.
 
+### lightgridmulamb (Origin: RTCW SP)
+
+Usage: `lightgridmulamb <multiplier>`
+
+Specify a value to multiple the ambient light used by models. It does not affect lightmaps.
+
+### lightgridmuldir (Origin: RTCW SP)
+
+Usage: `lightgridmuldir <multiplier>`
+
+Specify a value to multiple the directed light used by models. It does not affect lightmaps.
+
 ### sunShader (Origin: RTCW, extend by Spearmint)
 
 Set sun shader and (new in Spearmint) optionally set sun shader scale.
