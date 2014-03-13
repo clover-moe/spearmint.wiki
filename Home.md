@@ -78,6 +78,7 @@ Smokin' Guns          | no | need to fully review the code | Not started | Not s
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Gamecode is under SDK license and cannot be legally ported to Spearmint. | no
 Jedi Outcast (MP)     | no | all | As far as I know, the code is GPLv2 (not GPLv2+) (Spearmint is GPLv3+), so currently I will not include any code from it. Full support for JK2/JKA is a low priority right now. | no
 Jedi Academy (MP)     | no | all | Same status as Jedi Outcast. | no
+Soldier of Fortune II (MP) | no | all | Added a few shader related things. Low priority. | no
 Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things. Low priority. | no
 American McGee's Alice | no | unsure | Added a few shader related things. Low priority. | no
 Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority. | no
