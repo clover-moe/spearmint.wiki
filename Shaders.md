@@ -314,13 +314,13 @@ animmapcomp <speed> path/to/image_1c path/to/image_2c path/to/image_3c
 animmapnocomp <speed> path/to/image_1 path/to/image_2 path/to/image_3
 ```
 
-### animMap (Origin: Q3, extended by RTCW/ET/JA/FAKK/EF2/SOF2)
+### animMap (Origin: Q3, extended by RTCW/ET/JA/FAKK/EF2/SOF2/Spearmint)
 
 Usage: `animMap <speed> <image1> [image2] ... [image64]`
 
 Q3 supported up to 8 images. Various games increased it. RTCW/ET: 16, JA: 32, SOF2: at least 38?, FAKK/EF2: at least 47?. Spearmint supports up to 64.
 
-### clampAnimMap (Origin: SoF2)
+### clampAnimMap (Origin: SoF2, extended by Spearmint)
 
 It's the same as animMap, except it uses GL_CLAMP_TO_EGDE instead of GL_REPEAT.
 
@@ -328,19 +328,23 @@ Usage: `clampAnimMap <speed> <image1> [image2] ... [image64]`
 
 Also supported by JK2 and JA.
 
-### oneshotAnimMap (Origin: JK2)
+SoF2 has a shader with 38 images (which I'm not sure if was actually supported or not). JK2 supported up to 8 images. JA supported up to 32. Spearmint supports 64 images.
+
+### oneshotAnimMap (Origin: JK2, extended by Spearmint)
 
 It's the same as animMap, expect it stays at the last image instead of looping.
 
-Usage: `oneshotAnimMap <speed> <image1> [image2] ...`
+Usage: `oneshotAnimMap <speed> <image1> [image2] ... [image64]`
 
 Also supported by JA.
+
+Max images is 8 in JK2 and 32 in JA. Spearmint supports 64 images.
 
 ### oneshotClampAnimMap (Origin: Spearmint)
 
 It's the same as clampAnimMap, expect it stays at the last image instead of looping.
 
-Usage: `oneshotClampAnimMap <speed> <image1> [image2] ...`
+Usage: `oneshotClampAnimMap <speed> <image1> [image2] ... [image64]`
 
 ### lightmap (Origin: WolfET)
 
