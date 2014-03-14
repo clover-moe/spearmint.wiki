@@ -152,18 +152,6 @@ Fog type can be "exp" (used by Q3, RTCW, etc) or "linear" (used by ET). If fog t
 
 Note: In Wolfenstein Enemy Territory, fogParms was changed from exponential fog to linear fog. Spearmint allows specifying fog type plus a cvar for legacy fogParms.
 
-### linearFogParms (Origin: Spearmint)
-
-Fog volume using linear fog.
-
-Usage: `linearFogParms ( <red> <green> <blue> ) <depthForOpaque>`
-
-red/green/blue should be in range of 0.0 to 1.0.
-
-Added because WolfET changed fogParms to use linear fog, which does not look good using shaders with depthForOpaque meant for exp (e.g. Q3A, RTCW).
-
-FIXME: This will not work when compiling new maps. q3map2 needs to be modified so it makes a fog volume in the map BSP for linearFogParms. As a work around could have a fogParms line followed by a linearFogParms line (q3map2 should add fog volume to BSP and Spearmint should use linear fog).
-
 ### fogvars (Origin: RTCW, extra info about ET)
 
 Sets the level's global fog. Might be best to put in sky shader as there should only be one 'fogvars' per-map, but you can put it in any shader.
