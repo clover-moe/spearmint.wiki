@@ -89,6 +89,19 @@ styles:
 */
 ```
 
+## props_skyportal (Origin: RTCW)
+
+Create a sky scene and place props_skyportal in it to use a skybox portal. Sky surfaces in the world will not be rendered, instead the skybox scene is seen. Users can disable it using `cg_skybox 0`.
+
+To have the portal sky scene fogged, enter any of the following values:
+  * "fogcolor" (r g b) (values 0.0-1.0)
+  * "fogfar" distance from entity that fog is opaque
+
+To have the sky shader in the fog scene fogged, use skyfogvars in a sky shader.
+
+Note: RTCW has a "fov" field, but doesn't actually use it (in MP at least).
+Note: Spearmint does not support RTCW's "fovnear" (distance from entity to start fogging).
+
 # New Entity Settings
 ## target_speaker
 ### spawnflags 16 (Origin: WolfET)
