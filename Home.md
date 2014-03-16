@@ -21,7 +21,11 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated February 18 2014
+Updated March 15 2014
+
+Side-tracked on RTCW/ET/SoF2/JK2/JA/etc support.
+
+I'll probably get back to these soon.
 
   * Finalize VM API for future backward compatibility.
   * Things at https://github.com/zturtleman/spearmint/issues?milestone=5&state=open
