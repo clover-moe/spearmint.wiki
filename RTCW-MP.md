@@ -18,7 +18,7 @@ Not sure if I want to add them. Translation support should use gettext, not lega
 * missing some bot system calls (only needed for SP, MP doesn't have bots)
 
 ## Renderer
-* MDC, compressed version of MD3
+* Added: MDC model format, compressed version of MD3
 * MDS, skeleton model format. Integrated torso/legs in format. Has dynamic LOD collapse.
 * some stuff from tr_types.h
   * REFLAG_FORCE_LOD. Use lowest LOD. It's used when entity is on fire, and some other cases?
