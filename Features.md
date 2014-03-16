@@ -22,6 +22,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 
 ### data formats
 
+  * Support for RTCW/ET MDC models.
   * Support for FAKK2 .ftx images.
 
 ### model info/rendering
