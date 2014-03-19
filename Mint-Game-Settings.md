@@ -1,13 +1,15 @@
-**mint-game.settings** (formerly gameconfig.txt) is a new file loaded by Spearmint's server/client. It allows specifying additional game/mod directories to add to the search path.
-
-ioquake3 uses com_basegame, fs_basegame, and fs_game to add 1 to 3 game directories to the search path. Spearmint has only fs_game and loads up to 16 additional game directories from gameconfig.txt in game directory set by fs_game (either in a pk3 or unzipped).
+**mint-game.settings** (formerly gameconfig.txt) is a new file loaded by Spearmint's server/client.
 
 For full examples of mint-game.settings see [spearmint-patch-data](https://github.com/zturtleman/spearmint-patch-data).
 
 # addGameDir
-Add a game directory to the search path, in paths set by each of following console variables; fs_basepath, fs_homepath, and on Mac OSX fs_apppath.
+ioquake3 uses com_basegame, fs_basegame, and fs_game to add 1 to 3 game directories to the search path. Spearmint has only fs_game and loads up to 16 additional game directories from mint-game.settings in game directory set by fs_game (either in a pk3, .pk3dir, or unzipped).
+
+`addGameDir` adds a game directory to the search path, in paths set by each of following console variables; fs_basepath, fs_homepath, and on Mac OSX fs_apppath.
 
 Game directories are searched in order added. fs_game will be searched before all other game directories.
+
+Paksums are loaded from all mint-game.settings in game directories specified by addGameDir, everything else in their mint-game.settings is ignored.
 
 Example for mod using content from Quake III and Team Arena:
 ```c
@@ -47,9 +49,9 @@ cvarDefault r_flares 0
 ```
 
 # paksums
-The checksums are used to check for missing or modified pk3s, in which case enabling sv_pure is disabled and a warning is shown. Disabling sv_pure is mainly to prevent people from hosting servers that no one can join.
+Pk3 checksums are used to check for missing or modified pk3s, in which case enabling sv_pure is disabled and a warning is shown. Disabling sv_pure is mainly to prevent people from hosting servers that no one can join.
 
-The pk3s listed are loaded in the order they're listed in and all other pk3s are loaded after them. Allows RTCW-MP to load pak0 before mp_pak#. Allows addons to take priority over default pk3s regardless of pk3 names.
+The pk3s listed are loaded in the order they're listed in and all other pk3s are loaded after them. This allows RTCW-MP to load pak0 before mp_pak#. It also causes addons to take priority over default pk3s regardless of pk3 names.
 
 To find out what a pk3 file's checksum is, add the pk3 to PAKSUMS in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X.
 
