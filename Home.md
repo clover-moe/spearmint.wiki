@@ -36,8 +36,7 @@ I'll probably get back to these soon.
 ### Features
 Also see [[Features Overview|Features]].
 
-* [[gameconfig.txt]]
-* [[PAKSUMS]]
+* [[Mint Game Settings]]
 * [[Game API]]
 * [[CGame/UI API|CGame API]]
 * [[Entities]]
