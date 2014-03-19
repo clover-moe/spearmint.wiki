@@ -11,7 +11,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 ## Game/Mod Developers
 
   * Control drawing everything.
-    * Initial [[loading screen|Gameconfig.txt]], size/placement of videos (you control starting the intro videos!), console, notify text, chat/demo/voip overlay, as well as in-game entities, UI, and HUD.
+    * Initial [[loading screen|Mint Game Settings]], size/placement of videos (you control starting the intro videos!), console, notify text, chat/demo/voip overlay, as well as in-game entities, UI, and HUD.
   * Make most common changes without needing to change the engine.
     * Combined with using cross-platform Quake Virtual Machine (QVM) this will eventually allow you to release a game for many platforms easily.
     * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
