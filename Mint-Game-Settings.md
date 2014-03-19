@@ -2,6 +2,8 @@
 
 ioquake3 uses com_basegame, fs_basegame, and fs_game to add 1 to 3 game directories to the search path. Spearmint has only fs_game and loads up to 16 additional game directories from gameconfig.txt in game directory set by fs_game (either in a pk3 or unzipped).
 
+For full examples of mint-game.settings see [spearmint-patch-data](https://github.com/zturtleman/spearmint-patch-data).
+
 # addGameDir
 Add a game directory to the search path, in paths set by each of following console variables; fs_basepath, fs_homepath, and on Mac OSX fs_apppath.
 
@@ -43,3 +45,28 @@ Example:
 ```c
 cvarDefault r_flares 0
 ```
+
+# paksums
+The checksums are used to check for missing or modified pk3s, in which case enabling sv_pure is disabled and a warning is shown. Disabling sv_pure is mainly to prevent people from hosting servers that no one can join.
+
+The pk3s listed are loaded in the order they're listed in and all other pk3s are loaded after them. Allows RTCW-MP to load pak0 before mp_pak#. Allows addons to take priority over default pk3s regardless of pk3 names.
+
+To find out what a pk3 file's checksum is, add the pk3 to PAKSUMS in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X.
+
+## Example paksums for baseq3 (Quake 3)
+```c
+paksums {
+	// nodownload keyword tells server not to allow pk3 to be downloaded
+	pak0	4204185745	nodownload
+	pak1	4193093146	nodownload
+	pak2	2353701282	nodownload
+	pak3	3321918099	nodownload
+	pak4	2809125413	nodownload
+	pak5	1185311901	nodownload
+	pak6	750524939	nodownload
+	pak7	2842227859	nodownload
+	pak8	3662040954	nodownload
+}
+```
+
+Note: Not downloading Quake 3 and Team Arena pk3s is hard coded in the engine, but the nodownload option allows other games to specify this behavior.
