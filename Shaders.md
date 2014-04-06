@@ -381,6 +381,12 @@ Only draw pixel if value greater or equal to 192. Similar to GE128, which draws 
 
 Also supported by JK2 and JA.
 
+### rgbGen lightingDiffuse (Origin: Q3A, extended FAKK)
+
+In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse uses correct diffuse color gen for world (exactVertex) and 2D (vertex) too.
+
+This is required for FAKK and Alice as they use it for misc_models which can be dynamic or static (part of world).
+
 ## Waveform Types
 
 ### Noise (Origin: Elite Force)
