@@ -4,6 +4,10 @@ New shader features not found in Quake III Arena 1.32b or ioquake3.
 
 For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map2.robotrenegade.com/docs/shader_manual/index.html).
 
+## Syntax
+
+Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK and Alice do not use them, so in Spearmint they are optional. I'm not sure if q3map2 requires parentheses, so probably best to use them.
+
 ## Global/Stage Directives
 
 These can be used anywhere in a shader (including in shader stages).
