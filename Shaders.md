@@ -283,7 +283,8 @@ Usage: `map <string>`
   - ET added a proper fallback for using $lightmap on vertex lit world surfaces. Uses rgbGen exactVertex.
   - Spearmint added proper fallback for using $lightmap with 2D drawing. Users rgbGen vertex.
 - Use image for dynamic lights: `map $dlight` (Origin: RTCW)
-- Use white image: `map $whiteimage`, or `map *white` (Origin: RTCW)
+- Use white image: `map $whiteimage`
+  - RTCW hardcodes `map *white` to be the same as `map $whiteimage`, whereas in Q3 it goes through image look up to find "*white". Might be faster than Q3 method and prevent warnings about reusing image with different picmip, nomipmaps, etc?
 
 ### map16/map32, mapcomp/mapnocomp, animmapcomp/animmapnocomp (Origin: RTCW)
 
