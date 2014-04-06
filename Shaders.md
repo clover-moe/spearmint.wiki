@@ -280,8 +280,8 @@ Usage: `map <string>`
 - Custom image: `map path/to/image`
 - Use lightmap set in map BSP: `map $lightmap`
   - Falls back to white image if surface doesn't have a lightmap or `r_vertexLight 1`.
-  - ET added a proper fallback for using $lightmap on vertex lit world surfaces. Uses rgbGen exactVertex.
-  - Spearmint added proper fallback for using $lightmap with 2D drawing. Users rgbGen vertex.
+  - ET added a fallback for using $lightmap on vertex lit world surfaces. Uses white image and rgbGen exactVertex.
+  - Spearmint added fallbacks for using $lightmap on dynamic entity models (uses image image and rgbGen lightingDiffuse) and with 2D drawing (uses white image and rgbGen vertex).
 - Use image for dynamic lights: `map $dlight` (Origin: RTCW)
 - Use white image: `map $whiteimage`
   - RTCW hardcodes `map *white` to be the same as `map $whiteimage`, whereas in Q3 it goes through image look up to find "*white". Might be faster than Q3 method and prevent warnings about reusing image with different picmip, nomipmaps, etc?
@@ -348,7 +348,9 @@ Usage: `lightmap <string>`
 - Use image for dynamic lights: `lightmap $dlight`
 - Use white image: `lightmap $whiteimage` or `lightmap *white`
 
-Spearmint added proper fallback for using `lightmap <custom image>` and `lightmap $lightmap` with 2D drawing.
+There is a fallback for `lightmap <custom image>` and `lightmap $lightmap` on vertex lit world surfaces. Uses white image and rgbGen exactVertex.
+
+Spearmint added fallbacks for using `lightmap <custom image>` and `lightmap $lightmap` on dynamic entity models (uses white image and rgbGen lightingDiffuse) and with 2D drawing (uses white image and rgbGen vertex).
 
 ### depthfunc disable (Origin: Elite Force)
 
