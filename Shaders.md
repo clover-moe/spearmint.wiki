@@ -273,11 +273,15 @@ Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
 These are useable inside shader stages.
 
-### map (Origin: Q3, extended by RTCW)
+### map (Origin: Q3, extended by RTCW/ET/Spearmint)
 
 Usage: `map <string>`
 
 - Custom image: `map path/to/image`
+- Use lightmap set in map BSP: `map $lightmap`
+  - Falls back to white image if surface doesn't have a lightmap or `r_vertexLight 1`.
+  - ET added a proper fallback for using $lightmap on vertex lit world surfaces. Uses rgbGen exactVertex.
+  - Spearmint added proper fallback for using $lightmap with 2D drawing. Users rgbGen vertex.
 - Use image for dynamic lights: `map $dlight` (Origin: RTCW)
 - Use white image: `map $whiteimage`, or `map *white` (Origin: RTCW)
 
@@ -334,7 +338,7 @@ It's the same as clampAnimMap, expect it stays at the last image instead of loop
 
 Usage: `oneshotClampAnimMap <speed> <image1> [image2] ... [image64]`
 
-### lightmap (Origin: WolfET)
+### lightmap (Origin: WolfET, extended by Spearmint)
 
 Usage: `lightmap <string>`
 
@@ -342,6 +346,8 @@ Usage: `lightmap <string>`
 - Use lightmap set in map BSP: `lightmap $lightmap`
 - Use image for dynamic lights: `lightmap $dlight`
 - Use white image: `lightmap $whiteimage` or `lightmap *white`
+
+Spearmint added proper fallback for using `lightmap <custom image>` and `lightmap $lightmap` with 2D drawing.
 
 ### depthfunc disable (Origin: Elite Force)
 
