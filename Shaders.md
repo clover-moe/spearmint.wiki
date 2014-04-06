@@ -396,6 +396,27 @@ In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the worl
 
 This is required for FAKK and Alice as they use it for misc_models which can be dynamic or static (part of world).
 
+### rgbGen constant (Origin: FAKK)
+Alternate name for `rgbGen const`.
+
+### rgbGen fromEntity (Origin: FAKK)
+Alternate name for `rgbGen entity`.
+
+### rgbGen fromClient (Origin: FAKK)
+Alternate name for `rgbGen vertex`.
+
+### alphaGen constant (Origin: FAKK)
+Alternate name for `alphaGen const`.
+
+### alphaGen fromEntity (Origin: FAKK)
+Alternate name for `alphaGen entity`.
+
+### alphaGen fromClient (Origin: FAKK)
+Alternate name for `alphaGen vertex`.
+
+### depthmask (Origin: FAKK)
+Alternate name for `depthwrite`.
+
 ## Waveform Types
 
 ### Noise (Origin: Elite Force)
