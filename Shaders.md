@@ -470,6 +470,25 @@ Spearmint skybox rendering is done by rending skybox and then world with RDF_NOS
 ### noDepthTest (Origin: FAKK)
 Disables GL_DEPTH_TEST.
 
+### nomipmaps (Origin: FAKK)
+
+Disable mip maps for this stage only. Make sure to place before map keywords.
+
+### nomipmap (Origin: Spearmint)
+
+Disable mip maps for this stage only. Make sure to place before map keywords.
+
+ZTM: Might as well allow the RTCW MP general keyword to be used in stages too.
+
+### nopicmip (Origin: FAKK)
+
+Disable pic mip for this stage only. Make sure to place before map keywords.
+
+### picmip2 (Origin: Spearmint)
+Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar. Make sure to place before map keywords.
+
+ZTM: Might as well allow the RTCW SP general keyword to be used in stages too.
+
 ## Waveform Types
 
 ### Noise (Origin: Elite Force)
