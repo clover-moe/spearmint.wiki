@@ -272,6 +272,42 @@ distancecull is used for foliage.
 
 Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
 
+### force32bit (Origin: FAKK)
+UNIMPLEMENTED. Keyword is ignored.
+
+It's suppose to force textures to use 32 bit if supported by hardware, regardless of texture quality cvar settings. FIXME: What cvar controls this?
+
+### noCompress (Origin: RTCW)
+UNIMPLEMENTED. Keyword is ignored.
+
+It's suppose to disable texture compression.
+
+### noTC (Origin: SoF2)
+UNIMPLEMENTED. Keyword is ignored.
+
+It's suppose to disable texture compression.
+
+### fogOnly (Origin: Q3-prerelease, FAKK)
+`fogOnly`
+
+It is ignore by Spearmint. Q3 has it in shaders that aren't used. FAKK has it in shaders that are used.
+
+### surfaceLight (Origin: FAKK)
+`surfaceLight <value>`
+
+It is ignore by Spearmint. FAKK shader manual says it's an alias for q3map_surfaceLight. q3map2 does not support it, so probably only supported by FAKK's map compiler.
+
+### surfaceColor (Origin: FAKK)
+`surfaceColor ( R G B )`
+
+It is ignore by Spearmint. FAKK shader manual says it's a replacement for q3map_lightImage (which uses average color for light). FIXME: Does q3map2 do more than just average the color of q3map_lightImage?
+
+### surfaceDensity (Origin: FAKK)
+`surfaceDensity <value>`
+
+It is ignore by Spearmint. FAKK shader manual says it's the lightmap density.
+
+
 
 ## Stage Directives
 
@@ -400,6 +436,11 @@ In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the worl
 
 This is required for FAKK and Alice as they use it for misc_models which can be dynamic or static (part of world).
 
+### rgbGen colorwave (Origin: FAKK)
+`rgbGen colorwave ( <red> <green> <blue> ) <function> <base> <amplitude> <phase> <frequency>`
+
+Multiplies RGB colors times waveform value. Allows applying a tint to image and using a waveform at the same time. Kind of a combo of `rgbGen const` and `rgbGen wave`.
+
 ### rgbGen constant (Origin: FAKK)
 Alternate name for `rgbGen const`.
 
@@ -420,6 +461,14 @@ Alternate name for `alphaGen vertex`.
 
 ### depthmask (Origin: FAKK)
 Alternate name for `depthwrite`.
+
+### portalsky (Origin: FAKK)
+Currently it sets shader as a sky (skyParms also does). I don't know what it does in FAKK.
+
+Spearmint skybox rendering is done by rending skybox and then world with RDF_NOSKY (disables drawing surfaces with surfaceparm sky). Not sure 'portalsky' is needed. RTCW makes due without it. I got portal sky in fakkhouse map working when ignoring the 'portalsky' keyword.
+
+### noDepthTest (Origin: FAKK)
+Disables GL_DEPTH_TEST.
 
 ## Waveform Types
 
