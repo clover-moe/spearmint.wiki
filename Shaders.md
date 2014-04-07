@@ -6,7 +6,7 @@ For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map
 
 ## Syntax
 
-Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK and Alice do not use them, so in Spearmint they are optional. I'm not sure if q3map2 requires parentheses, so probably best to use them.
+Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK, Alice, MoHAA, and EF2 do not use them, so in Spearmint they are optional. I'm not sure if q3map2 supports not using parentheses, so probably best to use them.
 
 ## Global/Stage Directives
 
