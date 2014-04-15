@@ -1,4 +1,4 @@
-**Spearmint** is a fork of ioquake3 with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
+**Spearmint** is a fork of [ioquake3](https://github.com/ioquake/ioq3) with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
 
 Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos for any game.
 
@@ -62,9 +62,11 @@ Spearmint is licensed under a [modified version of the GNU GPLv3](https://github
 * Rudolf Polzer (for code from NetRadiant's q3map2)
 * Open Arena developers (for "!gametype" entity key)
 * Tobias Kuehnhammer (feedback / bug reports / Bot AI fixes)
-* Zack Middleton (spearmint developer)
+* Zack Middleton (Spearmint developer)
 
 ## Engine Feature Support
+Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
+
 Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
 --- | --- | --- | --- | ---
 Quake III Arena       | yes | none | Complete (inherited from ioquake3) | [mint-arena](https://github.com/zturtleman/mint-arena)
@@ -85,5 +87,3 @@ Soldier of Fortune II (MP) | no | all | Added a few shader related things. Low p
 Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things. Low priority. | no
 American McGee's Alice | no | unsure | Added a few shader related things. Low priority. | no
 Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority. | no
-
-Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
