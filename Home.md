@@ -87,14 +87,3 @@ American McGee's Alice | no | unsure | Added a few shader related things. Low pr
 Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority. | no
 
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
-
-## Spearmint is used by
-
-Released
-* [Turtle Arena](https://github.com/Turtle-Arena) (game that started Spearmint development)
-
-Yet to be released
-* Mecwerks's [Spearmint iOS port](https://github.com/mecwerks/spearmint-ios) -- not using SDL
-* [Extraordinary Beat X (EBX)](https://github.com/Extraordinary-Beat-X) (based on Turtle Arena)
-* [ChateauKafkaQ3](https://github.com/exidl/ChateauKafkaQ3)
-* [ioid3](http://code.google.com/p/ioid3/) (no longer under development)
