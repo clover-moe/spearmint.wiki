@@ -26,7 +26,8 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Support for RTCW/ET MDC models.
   * Support for FAKK2 .ftx (fakk texture) images.
   * Partial support for SoF2/JK2/JA BSP levels. (Missing per-flare shaders and light styles.)
-  * Partial support for FAKK/Alice BSP levels. (Missing light grid and things in new lumps.)
+  * Partial support for FAKK/Alice BSP levels. (Missing light grid and new lighting system support.)
+  * Partial support for Elite Force 2 BSP levels. (Missing lighting support and terrain support.)
 
 ### model info/rendering
 
