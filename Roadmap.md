@@ -5,7 +5,7 @@ Roadmap subject to change. Spearmint 1.0 ETA June 2014. (It was June 2013, but w
 The plan is to be compatible with Spearmint 1.0 mods forever. This probably won't happen, but I want to try.
 
 ## Future Compatible
-- Don't have refEntity_t/refdef_t be part of the VM API [issue 161](https://github.com/zturtleman/spearmint/issues/161)
+- Done: Allow extending most structures that are part of rendering VM API (refEntity_t, refdef_t, etc) [issue 161](https://github.com/zturtleman/spearmint/issues/161)
 - Done: Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
 - Plan for adding more collision types. capsule qboolean in entity should be an int and whatnot.
 
