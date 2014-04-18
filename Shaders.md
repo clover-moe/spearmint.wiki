@@ -300,12 +300,31 @@ It is ignore by Spearmint. FAKK shader manual says it's an alias for q3map_surfa
 ### surfaceColor (Origin: FAKK)
 `surfaceColor ( R G B )`
 
-It is ignore by Spearmint. FAKK shader manual says it's a replacement for q3map_lightImage (which uses average color for light). FIXME: Does q3map2 do more than just average the color of q3map_lightImage?
+It is ignore by Spearmint. FAKK shader manual says it's a replacement for q3map_lightImage (which uses average color for light). q3map2 has q3map_lightRGB which sounds like the same feature.
+
+FIXME: Does q3map2 do more than just average the color of q3map_lightImage?
 
 ### surfaceDensity (Origin: FAKK)
 `surfaceDensity <value>`
 
 It is ignore by Spearmint. FAKK shader manual says it's the lightmap density.
+
+### spriteScale (Origin: FAKK)
+`scaleScale <value>`
+
+Sets a multiplier for sprite radius when shader is rendered as a sprite.
+
+### spriteGen (Origin: FAKK)
+`spriteGen <parallel|parallel_upright|parallel_oriented|oriented>`
+
+spriteGen tells engine how to render the sprite.
+
+  - `parallel` Face screen. (Default)
+  - `parallel_upright` Face screen horizontally, but stay upright relative to world. AKA Rotate around up axis to face screen.
+  - `parallel_oriented` Rotate around up axis set by entity to face screen.
+  - `oriented` Face direction of entity axis.
+
+It's possible to see backside of `spriteGen oriented` and `spriteGen parallel_oriented`. It's probably use `cull twosided` with them.
 
 
 
