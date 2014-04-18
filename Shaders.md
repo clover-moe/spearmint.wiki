@@ -478,6 +478,12 @@ Alternate name for `alphaGen entity`.
 ### alphaGen fromClient (Origin: FAKK)
 Alternate name for `alphaGen vertex`.
 
+### alphaGen skyAlpha (Origin: FAKK)
+Use refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha.
+
+### alphaGen oneMinusSkyAlpha (Origin: FAKK)
+Use one minus refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha.
+
 ### depthmask (Origin: FAKK)
 Alternate name for `depthwrite`.
 
