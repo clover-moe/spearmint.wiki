@@ -76,7 +76,7 @@ App will be in `build/release-darwin-ARCHNAME/`
 
 Binaries will be in `build/release-darwin-x86/` (x86 or x86_64 Mac) or `build/release-darwin-ppc/` (PowerPC Mac).
 
-You'll need to copy `code/libs/macosx/libSDL-1.2.0.dylib` or `code/libs/macosx/libSDL-2.0.0.dylib` to `build/release-darwin-*/`.
+You'll need to copy the SDL runtime DYLIB from `code/libs/macosx/` into the directory containing the client (i.e., `build/release-darwin-*/`) to be able to run it.
 
 ##Windows
 MSYS (a command line shell) is the recommended build method.
@@ -87,6 +87,4 @@ MSYS (a command line shell) is the recommended build method.
 
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
-SDL1.2; You'll need to download [SDL 1.2.15 runtime DLL](http://libsdl.org/download-1.2.php) and copy into the `build/release-mingw-*/` directory. The x64 runtime must be renamed to SDL64.dll.
-
-SDL2; You'll need to download [SDL 2 runtime DLL](http://libsdl.org/download-2.0.php) and copy into the `build/release-mingw-*/` directory. (I'm not sure what the x64 runtime needs to be named.)
+You'll need to copy the SDL runtime DLL from `code/libs/win32/` or `code/libs/win64/` into the directory containing the client (i.e., `build/release-mingw-*/`) to be able to run it.
