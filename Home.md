@@ -64,26 +64,45 @@ Spearmint is licensed under a [modified version of the GNU GPLv3](https://github
 * Tobias Kuehnhammer (feedback / bug reports / Bot AI fixes)
 * Zack Middleton (Spearmint developer)
 
-## Engine Feature Support
+## Game Support
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
 
-Game | All Needed Features | Lacking Areas | Status | Ported to Spearmint?
+Many games have the game code (aka mod code) released. However, most cannot be ported to Spearmint because of the incompatible code licenses. Elite Force, SoF2, FAKK, and Elite Force 2 are under restrictive EULAs. JK2/JA are (apparently?) GPLv2 only. No code for Alice or MoHAA has been released. Currently, if any of these games are going to be made to run on Spearmint, they must be rewritten starting from Q3 code.
+
+Tremulous, World of Padman, Smokin' Guns, Q3Rally, OpenArena, RTCW, and Wolf: ET use compatible licenses (GPLv2+ or GPLv3+) and can be ported. The engine doesn't support all the needed features for all games yet though.
+
+### Playable games
+* Quake 3, Team Arena. See [mint-arena](https://github.com/zturtleman/mint-arena).
+* Turtle Arena / Extraordinary Beat X. See [TA](https://github.com/Turtle-Arena/turtle-arena-code), [EBX](https://github.com/Extraordinary-Beat-X/ebx-code).
+
+### Semi-useable
+You're probably not going to have much fun playing it, but it _sort of_ works.
+
+* Elite Force. See [mint-voyager](https://github.com/zturtleman/mint-voyager).
+
+### Map testing
+Lightly modified Q3 code for testing map and shader compatibility.
+
+* SoF2, JK2, JA. See [mint-helix](https://github.com/zturtleman/mint-helix).
+
+## Engine Feature Support
+Game | All Needed Features | Lacking Areas | Status
 --- | --- | --- | --- | ---
-Quake III Arena       | yes | none | Complete (inherited from ioquake3) | [mint-arena](https://github.com/zturtleman/mint-arena)
-Quake III: Team Arena | yes | none | Complete (inherited from ioquake3) | [mint-arena](https://github.com/zturtleman/mint-arena)
-[[OpenArena]]         | yes | none | Complete | Not started
-Q3Rally (Standalone)  | yes | none | Complete | Not started
-Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game) | Not started
-Turtle Arena / Extraordinary Beat X | yes | none | Complete | [TA](https://github.com/Turtle-Arena/turtle-arena-code), [EBX](https://github.com/Extraordinary-Beat-X/ebx-code)
-[[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP and ET support are done. | Not started
-[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | On hold while I try to prepare for Spearmint 1.0. | Not started
-[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | ^ Ditto | Not started
-World of Padman       | no | renderer, client/server, botlib | Added new WoP VM API calls for VoIP, missing Ogg Theora playback, also [#183](https://github.com/zturtleman/spearmint/issues/183), [#184](https://github.com/zturtleman/spearmint/issues/184), and [#185](https://github.com/zturtleman/spearmint/issues/185). Missing botlib aas debugging changes, not required to play though. | Not started
-Smokin' Guns          | no | need to fully review the code | Not started | Not started
-[[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader waveforms, noise and random. Added depthfunc disable (same as depthfunc lequal). Gamecode is under SDK license and cannot be legally ported to Spearmint. | Incomplete, [mint-voyager](https://github.com/zturtleman/mint-voyager)
-Soldier of Fortune II (MP) | no | all | Added a few shader related things. Low priority. | Unplayable, [mint-helix](https://github.com/zturtleman/mint-helix)
-Jedi Outcast (MP)     | no | all | As far as I know, the code is GPLv2 (not GPLv2+) (Spearmint is GPLv3+), so currently I will not include any code from it. Full support for JK2/JKA is a low priority right now. | Unplayable, [mint-helix](https://github.com/zturtleman/mint-helix)
-Jedi Academy (MP)     | no | all | Same status as Jedi Outcast. | Unplayable, [mint-helix](https://github.com/zturtleman/mint-helix)
-Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things. Low priority. | no
-American McGee's Alice | no | unsure | Added a few shader related things. Low priority. | no
-Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority. | no
+Quake III Arena       | yes | none | Complete (inherited from ioquake3)
+Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
+[[OpenArena]]         | yes | none | Complete
+Q3Rally (Standalone)  | yes | none | Complete
+Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
+Turtle Arena / Extraordinary Beat X | yes | none | Complete
+[[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | unsure | On hold until RTCW MP and ET support are done.
+[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame, ui (maybe others) | On hold while I try to prepare for Spearmint 1.0.
+[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame, ui (maybe others) | ^ Ditto
+World of Padman       | no | renderer, client/server, botlib | Added new WoP VM API calls for VoIP, missing Ogg Theora playback, also [#183](https://github.com/zturtleman/spearmint/issues/183), [#184](https://github.com/zturtleman/spearmint/issues/184), and [#185](https://github.com/zturtleman/spearmint/issues/185). Missing botlib aas debugging changes, not required to play though.
+Smokin' Guns          | no | need to fully review the code | Not started
+[[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing MP3 support and rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
+Soldier of Fortune II (MP) | no | all | Added a few shader related things. Low priority.
+Jedi Outcast (MP)     | no | all | Full support for JK2/JKA is a low priority right now.
+Jedi Academy (MP)     | no | all | Same status as Jedi Outcast.
+Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things. Low priority.
+American McGee's Alice | no | unsure | Added a few shader related things. Low priority.
+Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things. Low priority.
