@@ -84,6 +84,7 @@ You're probably not going to have much fun playing it, but it _sort of_ works.
 Lightly modified Q3 code for testing map and shader compatibility.
 
 * SoF2, JK2, JA. See [mint-helix](https://github.com/zturtleman/mint-helix).
+* FAKK, Alice. See [mint-metal](https://github.com/zturtleman/mint-metal).
 
 ## Engine Feature Support
 Game | All Needed Features | Lacking Areas | Status
