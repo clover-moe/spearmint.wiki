@@ -91,7 +91,7 @@ Game | All Needed Features | Lacking Areas | Status
 --- | --- | --- | --- | ---
 Quake III Arena       | yes | none | Complete (inherited from ioquake3)
 Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
-[[OpenArena]]         | yes | none | Complete
+[[OpenArena]] 0.8.8   | yes | none | Complete (based on Debian ioq3 patches)
 Q3Rally (Standalone)  | yes | none | Complete
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
 Turtle Arena / Extraordinary Beat X | yes | none | Complete
