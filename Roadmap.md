@@ -7,7 +7,7 @@ The plan is to be compatible with Spearmint 1.0 mods forever. This probably won'
 ## Future Compatible
 - Done: Allow extending most structures that are part of rendering VM API (refEntity_t, refdef_t, etc) [issue 161](https://github.com/zturtleman/spearmint/issues/161)
 - Done: Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
-- Plan for adding more collision types. capsule qboolean in entity should be an int and whatnot.
+- Done?: Plan for adding more collision types. capsule qboolean in entity should be an int and whatnot.
 
 ## Support More Engine Features (VM API calls, shaders, ...)
 Spearmint 1.0 may only have partial support for features from some of the listed game engine. The plan would be to add missing things later without breaking mod compatibility with 1.0.
