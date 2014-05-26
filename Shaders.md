@@ -287,6 +287,20 @@ UNIMPLEMENTED. Keyword is ignored.
 
 It's suppose to disable texture compression.
 
+### hitLocation (Origin: SoF2)
+UNIMPLEMENTED. Keyword is ignored.
+
+Usage: `hitMaterial <image>`
+
+Image is suppose to be a paletted image with specific indexes meaning different locations.
+
+### hitMaterial (Origin: SoF2)
+UNIMPLEMENTED. Keyword is ignored.
+
+Usage: `hitMaterial <image>`
+
+Image is suppose to be a paletted image with specific indexes meaning different materials.
+
 ### lightColor (Origin: SoF2)
 Usage: `lightColor ( R G B )`
 
@@ -307,6 +321,11 @@ JA SP/MP does not parse RGB from "lightColor", but contain the ARIOCHE terrain s
 While that cynical bit about "does RMG have a worldspawn" was fun, I'm not sure how it handles entities. So maybe it does have worldspawn with "_color" set. Sun ambient color is only used for RMG in JA, so why would they parse it from worldspawn if it wouldn't be usable by RMG? Who knows, the RMG feature isn't used in JA anyway. :smirk: 
 
 I think that about clears things up. I don't need to warn that "lightcolor" being ignored in Spearmint, and might want to use it if I ever try to add RMG for SoF2... Whether q3map2 should support "lightcolor" has an alternate name for q3map_lightRGB is still unknown.
+
+### glow (Origin: JA)
+UNIMPLEMENTED. Keyword is ignored.
+
+Make surface glow.
 
 ### fogOnly (Origin: Q3-prerelease, FAKK)
 `fogOnly`
