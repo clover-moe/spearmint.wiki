@@ -287,6 +287,27 @@ UNIMPLEMENTED. Keyword is ignored.
 
 It's suppose to disable texture compression.
 
+### lightColor (Origin: SoF2)
+Usage: `lightColor ( R G B )`
+
+R, G, B should be in range 0.0 to 1.0.
+
+This keyword is ignored by JK2/JA/Spearmint/q3map2. It might not be ignore by SoF2/sof2map.
+
+My research on the elusive "lightcolor";
+
+In the SoF2's shader manual Q3Map section it says "Light Color" (in shader editor) causes surface to emit light. This is right below "Lightimage", which uses averages image to find RGB for light. It sound like `lightColor` is the same as q3map2's `q3map_lightRGB`. Though it's odd q3map2 does not support `lightColor`. The sof2map.exe has "lightColor" string right after "q3map_lightimage" and "q3map_surfacelight". FIXME: Test compiling a SoF2 map with and without `lightColor` to see if it affects lightmaps. If it does, should be added to q3map2.
+
+In SoF2/JK2, it's only used on sky shaders. JA uses it on some sky shaders, mainly RMG (random mission generator) sky shaders, and 2 non-sky shaders.
+
+In JK2 MP there is code that reads "lightcolor" and if sky shader sets it as sun ambient color (but does not use it). JK2 SP removed parsing the RGB and has a comment saying not used by JK2. There is a comment in JK2 MP tr_local.h saying sun ambient color is used by "John's terrain system". This leads me to believe it was used by the SoF2 renderer for ARIOCHE terrain (because there aren't many terrain systems).
+
+JA SP/MP does not parse RGB from "lightColor", but contain the ARIOCHE terrain system that is absent from JK2. Sun ambient color variable exists and gets color from "_color" in worldspawn (defaulting to 1 1 1, if not set). "ambient" in worldspawn can be used to scale sun ambient color. RMG uses sun ambient color for the whole light grid. How does RMG get ambient color? Does it have a worldspawn? Or did someone forget to port the "lightColor" parsing over to JA? Well, actually the code exists for parsing "lightColor" RGB in JA MP and is commented out, and is missing only setting as sun ambient if it's a sky shader from JK2. "SP skips this so I'm skipping it here too." :confused: 
+
+While that cynical bit about "does RMG have a worldspawn" was fun, I'm not sure how it handles entities. So maybe it does have worldspawn with "_color" set. Sun ambient color is only used for RMG in JA, so why would they parse it from worldspawn if it wouldn't be usable by RMG? Who knows, the RMG feature isn't used in JA anyway. :smirk: 
+
+I think that about clears things up. I don't need to warn that "lightcolor" being ignored in Spearmint, and might want to use it if I ever try to add RMG for SoF2... Whether q3map2 should support "lightcolor" has an alternate name for q3map_lightRGB is still unknown.
+
 ### fogOnly (Origin: Q3-prerelease, FAKK)
 `fogOnly`
 
