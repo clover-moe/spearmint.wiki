@@ -11,7 +11,7 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 ## Major Features
   * Four player splitscreen
   * Moved a lot of code from server and client to Game and CGame VMs;
-    * including [console](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/zturtleman/spearmint/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/zturtleman/spearmint/tree/master/code/game).
+    * including [console](https://github.com/zturtleman/mint-arena/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/zturtleman/mint-arena/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/zturtleman/mint-arena/tree/master/code/game).
   * Allow games to modify `entityState_t` and `playerState_t` without changing the engine.
   * Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from;
     * RTCW, WolfET, Tremulous, Turtle Arena, and World of Padman
