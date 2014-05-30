@@ -1,4 +1,4 @@
-EnemyTerritory is a union of RTCW SP/MP, plus new stuff. See stuff for [[RTCW-MP]].
+EnemyTerritory is a union of RTCW SP/MP, plus new stuff. This page tracks features that are missing. Also see stuff for [[RTCW-MP]].
 
 # Additional API calls
 * More sound VM API calls.
