@@ -1,6 +1,6 @@
 In the future this page will document the CGame/UI API functions, structures, and enums. (It may primarily focus on new things and changes compared to quake3.)
 
-For now see [code/cgame/cg_public.h](https://github.com/zturtleman/spearmint/tree/master/code/cgame/cg_public.h), [code/cgame/cg_syscalls.h](https://github.com/zturtleman/spearmint/tree/master/code/cgame/cg_syscalls.h), bottom of [code/game/bg_misc.h](https://github.com/zturtleman/spearmint/tree/master/code/game/bg_misc.h), and [code/renderercommon/tr_types.h](https://github.com/zturtleman/spearmint/tree/master/code/renderercommon/tr_types.h).
+For now see [code/cgame/cg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_public.h), [code/cgame/cg_syscalls.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_syscalls.h), bottom of [code/game/bg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/bg_public.h), and [code/renderercommon/tr_types.h](https://github.com/zturtleman/mint-arena/tree/master/code/renderercommon/tr_types.h).
 
 ## Porting Notes
 ### Ambient Light
