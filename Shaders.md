@@ -4,6 +4,8 @@ New shader features not found in Quake III Arena 1.32b or ioquake3.
 
 For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map2.robotrenegade.com/docs/shader_manual/index.html).
 
+If a keyword says "UNIMPLEMENTED", it means the keyword is suppose to do something but Spearmint just ignores it. Not that the origin game did not implement it.
+
 ## Syntax
 
 Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK, Alice, MoHAA, and EF2 do not use them, so in Spearmint they are optional. I'm not sure if q3map2 supports not using parentheses, so probably best to use them.
