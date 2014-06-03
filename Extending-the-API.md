@@ -31,7 +31,7 @@ The engine cannot extend it's sharedEntityState_t and sharedPlayerState_t which 
 
 VMs are able to extend entityState_t and playerState_t as it wants.
 
-entityState_t is currently required to network all fields (except `number` field which engine fills in). This could be a problem in the future. It interferes with CGame's ability to support old demos. FIXME: Check number in cgame/game instead of engine.
+The VM is able to specify expected sum of all the netfields for entityState_t and playerState_t. Allows CGame to support old demos with less netfields (by adding code that handles different CS_GAME_VERSION values) without dropping the error checking (e.g., someone added a field to entityState_t and forgot to add it to netfields).
 
 ## CGame
 
