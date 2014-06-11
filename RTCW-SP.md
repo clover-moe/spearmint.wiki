@@ -36,8 +36,8 @@ Client:
 ## Renderer
 * I haven't reviewed the SP renderer very much yet. Most of the shader keywords are supported.
 
-* Sky portal changes from MP.
-  * If map has a skyportal (passed in refdef with RDF_SKYBOXPORTAL), does not draw sky if not RDF_SKYBOXPORTAL (e.g., world view point). Spearmint has a RDF_NOSKY which allows this (keep track of whether there is a sky portal in cgame).
-  * If refdef has RDF_SKYBOXPORTAL and does not have RDF_DRAWSKYBOX, only draws sky surfaces in sky portal. TODO: Could replace with a RDF_ONLYSKY.
+* NOTE: Sky portal changes from MP.
+  * If map has a skyportal (passed in a refdef with RDF_SKYBOXPORTAL), does not draw sky for refdef without RDF_SKYBOXPORTAL (e.g., world view point). Spearmint has a RDF_NOSKY which allows this (set on world view point).
+  * If refdef has RDF_SKYBOXPORTAL and does not have RDF_DRAWSKYBOX, only draws sky surfaces in sky portal. Spearmint has a RDF_ONLYSKY which allows this (set on skybox portal).
 
 * "spotLight" flares see (tr.spotFlareShader). Corona from cgame says whether to use tr.spotFlareShader or tr.flareShader. TODO: Should allow corona to specify a shader handle, fallback to default flare shader.
