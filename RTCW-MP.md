@@ -24,10 +24,13 @@ Not sure if I want to add them. Translation support should use gettext, not lega
   * fireRiseDir used for entity on fire by shader alphagen normalzfade
   * fadeStartTime and fadeEndTime might be replaceable using RF_FORCE_ENT_ALPHA and shaderRGBA[3]
   * RDF_SNOOPERVIEW makes lightmaps be replaced with white and disables dlights. Make it RDF_NOLIGHTMAPS and drop dlights in cgame?
-* is dlight overdraw used?
-* is dlight custom shader used?
+* Can dlight overdraw be replaced by ET's dlight intensity?
+* Custom dlight shaders (added engine support added, not exposed to cgame yet)
 * TCGEN_FIRERISEENV_MAPPED ?
+  * No shaders in RTCW SP/MP use this.
 * TMOD_SWAP ?
+  * iortcw rend2 doesn't support it (parses it, but doesn't do anything with it).
+  * Used by one shader in RTCW SP/MP `lightningkca`, but it's images "ui/assets/blu0[1-8].tga" don't exist and probably isn't loaded.
 * unknown other things?
 
 ## Port notes
