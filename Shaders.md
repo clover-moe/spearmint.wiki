@@ -4,7 +4,7 @@ New shader features not found in Quake III Arena 1.32b or ioquake3.
 
 For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map2.robotrenegade.com/docs/shader_manual/index.html).
 
-If a keyword says "UNIMPLEMENTED", it means the keyword is suppose to do something but Spearmint just ignores it. Not that the origin game did not implement it.
+If a keyword says "UNIMPLEMENTED", it means the keyword is suppose to do something but Spearmint just ignores it. Not that the original game did not implement it.
 
 ## Syntax
 
@@ -496,6 +496,16 @@ Also supported by JK2 and JA.
 In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse uses correct diffuse color gen for world (exactVertex) and 2D (vertex) too.
 
 This is required for FAKK and Alice as they use it for misc_models which can be dynamic or static (part of world).
+
+### rgbGen lightingDiffuseEntity (Origin: JA, extended Spearmint)
+
+`rgbGen lightingDiffuseEntity`
+
+Scales diffuse lighting using entity shaderRGBA. Allows applying a tint to image and using a lighting diffuse at the same time. Kind of a combo of `rgbGen const` and `rgbGen lightingDiffuse`.
+
+In JA, `rgbGen lightingDiffuseEntity` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse was extended to support diffuse color gen for world (exactVertex) and 2D (vertex). This was added to lightingDiffuseEntity as well.
+
+FIXME: As of writing (June 12, 2014) it's treated like lightingDiffuse on old powerpc macs using altivec.
 
 ### rgbGen colorwave (Origin: FAKK)
 `rgbGen colorwave ( <red> <green> <blue> ) <function> <base> <amplitude> <phase> <frequency>`
