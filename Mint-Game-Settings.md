@@ -53,7 +53,7 @@ Pk3 checksums are used to check for missing or modified pk3s, in which case enab
 
 The pk3s listed are loaded in the order they're listed in and all other pk3s are loaded after them. This allows RTCW-MP to load pak0 before mp_pak#. It also causes addons to take priority over default pk3s regardless of pk3 names.
 
-The format is of each line is;
+The format of each line is;
 
   * pk3 filename without game directory or extension
   * The pk3's checksum
@@ -96,66 +96,65 @@ paksums {
 }
 ```
 
-For Q3 with this baseq3/mint-game.settings;
+For Q3 with the above mint-game.settings in baseq3;
 ```
+Spearmint Alpha_GIT_70ce0a8-2014-06-16 linux-x86_64-debug Jun 16 2014
+Have SSE support
+----- FS_Startup -----
+
 **********************************************************************
 WARNING: baseq3/pak0.pk3 is present but its checksum (4204185745) is not correct.
 **********************************************************************
-
-
-
 
 **********************************************************************
 WARNING: baseq3/pak1.pk3 is present but its checksum (4193093146) is not correct.
 **********************************************************************
 
-
-
-
 **********************************************************************
 WARNING: baseq3/pak2.pk3 is present but its checksum (2353701282) is not correct.
 **********************************************************************
-
-
-
 
 **********************************************************************
 WARNING: baseq3/pak3.pk3 is present but its checksum (3321918099) is not correct.
 **********************************************************************
 
-
-
-
 **********************************************************************
 WARNING: baseq3/pak4.pk3 is present but its checksum (2809125413) is not correct.
 **********************************************************************
-
-
-
 
 **********************************************************************
 WARNING: baseq3/pak5.pk3 is present but its checksum (1185311901) is not correct.
 **********************************************************************
 
-
-
-
 **********************************************************************
 WARNING: baseq3/pak6.pk3 is present but its checksum (750524939) is not correct.
 **********************************************************************
-
-
-
 
 **********************************************************************
 WARNING: baseq3/pak7.pk3 is present but its checksum (2842227859) is not correct.
 **********************************************************************
 
-
-
-
 **********************************************************************
 WARNING: baseq3/pak8.pk3 is present but its checksum (3662040954) is not correct.
 **********************************************************************
+
+^3WARNING: Default Pk3 files are corrupt or modified.
+You need to reinstall Quake III Arena in order to play on pure servers.
+Current search path:
+/home/user/.spearmint/baseq3
+/home/user/.spearmint/baseq3/pro-q3tourney7.pk3 (10 files)
+/home/user/.spearmint/baseq3/pak8.pk3 (9 files)
+/home/user/.spearmint/baseq3/pak7.pk3 (4 files)
+/home/user/.spearmint/baseq3/pak6.pk3 (64 files)
+/home/user/.spearmint/baseq3/pak5.pk3 (7 files)
+/home/user/.spearmint/baseq3/pak4.pk3 (272 files)
+/home/user/.spearmint/baseq3/pak3.pk3 (4 files)
+/home/user/.spearmint/baseq3/pak2.pk3 (148 files)
+/home/user/.spearmint/baseq3/pak1.pk3 (26 files)
+/home/user/.spearmint/baseq3/pak0.pk3 (3539 files)
+...
+...
+...
+...
 ```
 For each pk3 take the number in the warning and replace the 0 for the pk3 in mint-game.settings.
