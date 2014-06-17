@@ -60,7 +60,8 @@ The format of each line is;
   * Optional keywords
     * Currently only `nodownload` exist, it's used to prevent downloading of commercial pk3s.
 
-## Example paksums for baseq3 (Quake 3)
+## Example checksums for baseq3 (Quake 3)
+`baseq3/mint-game.settings`
 ```c
 paksums {
 	// nodownload keyword tells server not to allow pk3 to be downloaded
@@ -81,7 +82,7 @@ Note: Not downloading Quake 3 and Team Arena pk3s is hard coded in the engine, b
 ## How to find checksums
 To find out what a pk3 file's checksum is, add the pk3 with a checksum 0 to paksums section in mint-game.settings in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X. You can then replace the 0 in mint-game.settings with the real checksum.
 
-Example contents for "mint-game.settings" in the game's fs_game directory.
+Example contents for `mint-game.settings` in the game's fs_game directory.
 ```c
 paksums {
 	pak0	0
@@ -96,7 +97,7 @@ paksums {
 }
 ```
 
-For Q3 with the above mint-game.settings in baseq3;
+For Q3 with the above `mint-game.settings` in `baseq3`;
 ```
 Spearmint Alpha_GIT_70ce0a8-2014-06-16 linux-x86_64-debug Jun 16 2014
 Have SSE support
