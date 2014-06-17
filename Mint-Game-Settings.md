@@ -1,4 +1,4 @@
-**mint-game.settings** (formerly gameconfig.txt) is a new file loaded by Spearmint's server/client.
+**mint-game.settings** (formerly gameconfig.txt and PAKSUMS) is a new file loaded by Spearmint's server/client.
 
 For full examples of mint-game.settings see [spearmint-patch-data](https://github.com/zturtleman/spearmint-patch-data).
 
@@ -53,7 +53,23 @@ Pk3 checksums are used to check for missing or modified pk3s, in which case enab
 
 The pk3s listed are loaded in the order they're listed in and all other pk3s are loaded after them. This allows RTCW-MP to load pak0 before mp_pak#. It also causes addons to take priority over default pk3s regardless of pk3 names.
 
-To find out what a pk3 file's checksum is, add the pk3 to PAKSUMS in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X.
+## How to find checksums
+To find out what a pk3 file's checksum is, add the pk3 with a checksum 0 to paksums section in mint-game.settings in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X.
+
+Example contents for "mint-game.settings" in the game's fs_game directory.
+```c
+paksums {
+	pak0	0
+	pak1	0
+	pak2	0
+	pak3	0
+	pak4	0
+	pak5	0
+	pak6	0
+	pak7	0
+	pak8	0
+}
+```
 
 ## Example paksums for baseq3 (Quake 3)
 ```c
