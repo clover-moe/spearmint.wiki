@@ -53,23 +53,12 @@ Pk3 checksums are used to check for missing or modified pk3s, in which case enab
 
 The pk3s listed are loaded in the order they're listed in and all other pk3s are loaded after them. This allows RTCW-MP to load pak0 before mp_pak#. It also causes addons to take priority over default pk3s regardless of pk3 names.
 
-## How to find checksums
-To find out what a pk3 file's checksum is, add the pk3 with a checksum 0 to paksums section in mint-game.settings in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X.
+The format is of each line is;
 
-Example contents for "mint-game.settings" in the game's fs_game directory.
-```c
-paksums {
-	pak0	0
-	pak1	0
-	pak2	0
-	pak3	0
-	pak4	0
-	pak5	0
-	pak6	0
-	pak7	0
-	pak8	0
-}
-```
+  * pk3 filename without game directory or extension
+  * The pk3's checksum
+  * Optional keywords
+    * Currently only `nodownload` exist, it's used to prevent downloading of commercial pk3s.
 
 ## Example paksums for baseq3 (Quake 3)
 ```c
@@ -88,3 +77,85 @@ paksums {
 ```
 
 Note: Not downloading Quake 3 and Team Arena pk3s is hard coded in the engine, but the nodownload option allows other games to specify this behavior.
+
+## How to find checksums
+To find out what a pk3 file's checksum is, add the pk3 with a checksum 0 to paksums section in mint-game.settings in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X. You can then replace the 0 in mint-game.settings with the real checksum.
+
+Example contents for "mint-game.settings" in the game's fs_game directory.
+```c
+paksums {
+	pak0	0
+	pak1	0
+	pak2	0
+	pak3	0
+	pak4	0
+	pak5	0
+	pak6	0
+	pak7	0
+	pak8	0
+}
+```
+
+For Q3 with this baseq3/mint-game.settings;
+```
+**********************************************************************
+WARNING: baseq3/pak0.pk3 is present but its checksum (4204185745) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak1.pk3 is present but its checksum (4193093146) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak2.pk3 is present but its checksum (2353701282) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak3.pk3 is present but its checksum (3321918099) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak4.pk3 is present but its checksum (2809125413) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak5.pk3 is present but its checksum (1185311901) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak6.pk3 is present but its checksum (750524939) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak7.pk3 is present but its checksum (2842227859) is not correct.
+**********************************************************************
+
+
+
+
+**********************************************************************
+WARNING: baseq3/pak8.pk3 is present but its checksum (3662040954) is not correct.
+**********************************************************************
+```
+For each pk3 take the number in the warning and replace the 0 for the pk3 in mint-game.settings.
