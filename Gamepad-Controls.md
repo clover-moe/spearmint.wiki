@@ -4,6 +4,8 @@ The sdl2 branch will automatically set mapping if controller is supported by SDL
 
 In any case, you will also need to bind the gamepad to actions in the controls menu.
 
+Joystick mappings are device specific so if you have multiple of the same controller for splitscreen you only need to configure the mapping once.
+
 Joystick mappings are saved in the root of the home directory. They are not cross-platform so the platform is in the filename. `joy-(platform)-(device name or in sdl2, device GUID).txt`
 
 ## Joystick Event Strings
@@ -27,7 +29,7 @@ The separation of positive and negative axis allows binding left(ex: -axis0)/rig
 * `joyunmap <event>` Remove an event to key mapping. where `<event>` is the 'button0' etc from in_joystickDebug messages.
 * `joyunmapall` Remove all event to key mappings.
 
-Additional players use 2joyremap, 3joyremap, etc.
+Additional players use 2, 3, or 4 before the command name (e.g., 2joyremaplist, 2joyremap).
 
 Multiple events can point to the same key. A single event cannot point to multiple keys.
 
