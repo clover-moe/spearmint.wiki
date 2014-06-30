@@ -3,11 +3,12 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 ## End Users
 
   * Four player splitscreen support.
+  * Improved [gamepad support](https://github.com/zturtleman/spearmint/wiki/Gamepad-Controls).
   * Aspect correct wide screen FOV and HUD in Q3A. **
   * Improved Bot AI.
   * In multiplayer with gibs disabled, bodies no longer become invisible when gibbed. **
   * Improved third person view (crosshair, no award/team sprites over ones own head, etc). **
-  * Fade out explosion lights instead of shrinking them (set `cg_fadeExplosions` cvar to `1`).
+  * Option to fade out explosion lights instead of shrinking them (set `cg_fadeExplosions` cvar to `1`).
   * PNG screenshots (`screenshot` or `screenshotPNG` command).
 
 ** denotes features possible without engine changes.
