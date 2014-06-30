@@ -32,6 +32,7 @@ I'll probably get back to these soon.
 
 ## Documentation
 * [[Compiling and running|Compiling]]
+* [[Gamepad Controls]]
 
 ### Features
 Also see [[Features Overview|Features]].
