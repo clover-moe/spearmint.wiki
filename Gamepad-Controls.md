@@ -43,3 +43,42 @@ For player 2, 3, 4, use 2joyremap, 3joyremap, 4joyremap. However, joystick mappi
 After device mappings are set **you'll need to** using the controls menu and **bind the gamepad to actions**. To bind gamepad buttons/sticks/triggers you just have to press them, the same as keyboard and mouse buttons. It it doesn't work, check if you configure it correctly. Set `in_joystickDebug 1` press the button/axis again and run `joyremaplist` command and look if it's on the list. If it's not on the list add it using `joyremap`.
 
 It may seem weird to have to set up controls *twice* (mappings and binds). This will hopefully be dealt with later, by adding default joystick binds.
+
+## Virtual Keys
+Full list of virtual joystick keys.
+
+```
+JOY_A // selects in UI
+JOY_B // goes back in UI
+JOY_X
+JOY_Y
+JOY_BACK
+JOY_GUIDE
+JOY_START
+
+// D-Pad movement directions
+JOY_DPAD_UP
+JOY_DPAD_RIGHT
+JOY_DPAD_DOWN
+JOY_DPAD_LEFT
+
+JOY_LEFTSHOULDER // upper left button
+JOY_RIGHTSHOULDER
+
+JOY_LEFTTRIGGER // lower left button
+JOY_RIGHTTRIGGER
+
+JOY_LEFTSTICK // press down on left stick
+JOY_RIGHTSTICK
+
+// joystick movement directions
+JOY_LEFTSTICK_UP
+JOY_LEFTSTICK_RIGHT
+JOY_LEFTSTICK_DOWN
+JOY_LEFTSTICK_LEFT
+
+JOY_RIGHTSTICK_UP
+JOY_RIGHTSTICK_RIGHT
+JOY_RIGHTSTICK_DOWN
+JOY_RIGHTSTICK_LEFT
+```
