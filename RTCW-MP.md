@@ -18,7 +18,7 @@ Not sure if I want to add them. Translation support should use gettext, not lega
 * missing some bot system calls (only needed for SP, MP doesn't have bots)
 
 ## Renderer
-* MDS, skeleton model format. Integrated torso/legs in format. Has dynamic LOD collapse.
+* Missing API for setting MDS (e.g. player model) torso axis and animation frame/oldframe/backlerp.
 * some stuff from tr_types.h
   * REFLAG_FORCE_LOD. Use lowest LOD. It's used when entity is on fire, and some other cases?
   * fireRiseDir used for entity on fire by shader alphagen normalzfade
