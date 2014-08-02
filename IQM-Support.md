@@ -1,4 +1,4 @@
-IQM support is somewhat under tested, so if your IQM renderers incorrectly it may be a bug in ioq3/Spearmint. Though people have successfully gotten animated and unanimated IQMs in-game using Blender and Noesis.
+How to export IQM models and Spearmint-specific info about rendering.
 
 ## Blender
 [Blender IQM export](http://sauerbraten.org/iqm/) notes based on an email from [exidl](https://github.com/exidl);
@@ -12,7 +12,7 @@ If you want an unanimated model, leave the animations box blank. Skeleton is opt
 It's been reported that Noesis exported IQMs work too. I think the main page for Noesis is http://www.richwhitehouse.com/index.php?content=inc_projects.php .
 
 ## Separate Model and Animation files
-Spearmint supports using animations from a separate IQM file. It requires changes in the game code to load and use separate files.
+In additional to supporting IQMs with meshes and skeleton in the same file, Spearmint supports using animations from a separate IQM file. It requires changes in the game code to load and use separate files.
 
 Load IQM model/animation files using `trap_R_RegisterModel(...)`. It doesn't matter if "animation files" contain meshes.
 
