@@ -16,11 +16,10 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 ## Game/Mod Developers
 
   * Control drawing everything.
-    * Initial [[loading screen|Mint Game Settings]], size/placement of videos (you control starting the intro videos!), console, notify text, chat/demo/voip overlay, as well as in-game entities, UI, and HUD.
+    * Initial [[loading screen|Mint Game Settings]], size/placement of videos, starting intro video, console, in-game notify text, chat/demo/voip overlay, as well as in-game entities, UI, and HUD.
   * Make most common changes without needing to change the engine.
-    * Combined with using cross-platform Quake Virtual Machine (QVM) this will eventually allow you to release a game for many platforms easily.
     * Change window icon, window title, playerState_t, entityState_t, usercmd_t creation, more bot AI, ...
-  * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games; and some only supported by Spearmint. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/39) [all](https://github.com/zturtleman/spearmint/issues/165) RTCW and ET keywords are supported yet.)
+  * Use [[shader|Shaders]] keywords and settings from Quake 3 / Tremulous, Elite Force, RTCW SP/MP, ET, and a few keywords from other games; and some new ones only in Spearmint. (Note: Not [quite](https://github.com/zturtleman/spearmint/issues/39) [all](https://github.com/zturtleman/spearmint/issues/165) RTCW and ET keywords are supported yet.)
   * Merged UI VM into CGame VM, easier to modify as a whole / more flexible.
   * Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], adding support for some of the new features in;
     * RTCW, WolfET, Tremulous, Turtle Arena, OpenArena, World of Padman, Elite Force, Jedi Knight 2, and Jedi Academy
@@ -32,7 +31,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Support for FAKK2 .ftx (fakk texture) images.
   * Partial support for SoF2/JK2/JA BSP levels. (Missing per-flare shaders and light styles.)
   * Partial support for FAKK/Alice BSP levels. (Missing new lighting system support.)
-  * Partial support for Elite Force 2 BSP levels. (Missing lighting support and terrain support.)
+  * Partial support for Elite Force 2 BSP levels. (Missing DDS texture support, lighting support, and terrain support.)
 
 ### model info/rendering
 
@@ -50,7 +49,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Correct collision contents (in vanilla Quake 3, non-brush entities are always treated as having `CONTENTS_BODY` regardless of actual contents. It was independently fixed in RTCW and Spearmint).
   * Increased max game entities to 4096, it's the max used by Doom 3 and max map entities in q3map2. (Q3/RTCW/ET only allow 1024.)
   * Increased max BSP submodels (func_* entities) to 1024, max supported by q3map2. (Q3/RTCW/ET only allow 256.)
-  * Increased map limits to highest of Q3, RTCW, ET values (FIXME: don't remember what things these were).
+  * Increased map limits to highest of Q3, RTCW, ET values (FIXME: I don't remember what things these were).
 
 ### Not quite ready for prime time
 
