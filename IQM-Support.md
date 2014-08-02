@@ -9,13 +9,13 @@ IQM support is somewhat under tested, so if your IQM renderers incorrectly it ma
 If you want an unanimated model, leave the animations box blank. Skeleton is optional for unanimated models, though if you want to get joints (aka tags) like "tag_head", "tag_weapon", "tag_torso", etc you need to export a skeleton.
 
 ## Noesis
-It's been reported that Noesis exported IQMs work too. I think the main page for Noesis is http://oasis.xentax.com/index.php?content=downloads .
+It's been reported that Noesis exported IQMs work too. I think the main page for Noesis is http://www.richwhitehouse.com/index.php?content=inc_projects.php .
 
 ## Separate Model and Animation files
 Spearmint supports using animations from a separate IQM file. It requires changes in the game code to load and use separate files.
 
 Load IQM model/animation files using `trap_R_RegisterModel(...)`. It doesn't matter if "animation files" contain meshes.
 
-In `refEntity_t` set `frameModel` and `oldframeModel` (for `frame` and `oldframe` respectfully) to model handles to get skeleton frame from. Model handle 0 for `frameModel` gets `frame` from the model, likewise for `oldframeModel`/`oldframe`.
+In `refEntity_t` set `frameModel` and `oldframeModel` (for `frame` and `oldframe` respectfully) to model handles to get skeleton frame from. Model handle 0 for `frameModel` or `oldframeModel` uses skeleton model specified by `hModel`.
 
 Make sure to use `trap_R_LerpTagFrameModel(...)` if using separate animation files for rendering, otherwise an incorrect orientation will be returned. `trap_R_LerpTagFrameModel(...)` is fine to use in any case, it just takes extra parameters for start frame model and end frame model.
