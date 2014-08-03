@@ -146,7 +146,7 @@ I have not reviewed Xreal much at all.
 
 
 == Return To Castle Wolfenstein ==
-* Adds MDC (compressed version of MD3) and MDS model formats
+* SPEARMINT: Added MDC (compressed version of MD3) and MDS model formats
 
 * AAS version 8 (Q3 uses 4/5).
 ** New Area flag AREA_USEFORROUTING (1024)
@@ -202,9 +202,10 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 ====New client to UI calls====
 * NOTSPEARMINT: UI_GET_ACTIVE_MENU
 ** ZTM: can duplicate the behavior in CL_KeyEvent in the cgame/ui VM using trap_Key_GetBindingBuf.
-* UI_CHECKEXECKEY
-** ZTM: part of system for allowing a menu to open and do something when a key is pressed, without interfering other mouse movement and other binds. also see cl_bypassMouseInput.
-*** ZTM: I've added a system call trap_Mouse_SetState() to replace need for cl_bypassMouseInput in CL_MouseEvent (can set if should update viewangles and/or call CG_MOUSE_EVENT). If add bind parsing code to cgame/ui vm for unhandled keys in CG_KEY_EVENT, I think you can have non-interfering popup menus. Needs testing and such though.
+* NOTSPEARMINT: UI_CHECKEXECKEY
+** ZTM-NEW: Can be done in Spearmint CGame VM.
+** ZTM-OLD: part of system for allowing a menu to open and do something when a key is pressed, without interfering other mouse movement and other binds. also see cl_bypassMouseInput.
+*** ZTM-OLD: I've added a system call trap_Mouse_SetState() to replace need for cl_bypassMouseInput in CL_MouseEvent (can set if should update viewangles and/or call CG_MOUSE_EVENT). If add bind parsing code to cgame/ui vm for unhandled keys in CG_KEY_EVENT, I think you can have non-interfering popup menus.
 
 
 ====New cgame to client calls====
@@ -214,7 +215,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 ** ZTM: This sounds cool. And hard to get working with OpenAL...
 * CG_S_STARTSTREAMINGSOUND
 * NOTSPEARMINT: CG_R_GETSKINMODEL      // client allowed to view what the .skin loaded so they can set their model appropriately
-** ZTM: Parse the skin in cgame to get info instead. New games should use a separate file, so they can add more settings.
+** ZTM: Spearmint moved skin parsing from renderer to cgame.
 * SPEARMINT: CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
 ** ZTM: Neat, I've wanted this. Well, this is much more limited than I wanted.. so I also added surfaceNum from trace_t, for use with trap_R_GetSurfaceShader.
 
@@ -324,8 +325,9 @@ Wolf ET is a multiplayer only game built on-top of what seems to be a merger of 
 
 WolfET does not have bots enabled in released version. Bot code might be broke, only intended for unfinished SP, or could not get them to work for the game modes?
 
-* Adds MDX and MDM formats
-* Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
+* SPEARMINT: Added MDM (mesh data) and MDX (skeleton data) formats for player models.
+* NOTSPEARMINT: Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
+  * ZTM: Spearmint supports upto 64.
 * SPEARMINT: External lightmaps
 * NOTSPEARMINT: gameinfo.dat, defines single player gametypes and default gametype (allowing full controls of gametype numbers to be given to mods!) Also allows enable/disable usage of user profiles.
 ** ZTM: I've managed to kick hardcoded gametype values out of client/server/botlib without it!
@@ -369,9 +371,10 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 
 
 ===New client to UI calls===
-* UI_CHECKEXECKEY (also in RTCW MP)
+* NOTSPEARMINT: UI_CHECKEXECKEY (also in RTCW MP)
 ** ZTM: See note for RTCW MP.
-* SPEARMINT: UI_WANTSBINDKEYS
+* NOTSPEARMINT: UI_WANTSBINDKEYS
+** ZTM: I added this, but later moved behavior into CGame VM.
 
 
 ===New cgame to client calls===
@@ -396,7 +399,8 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 ** ZTM: see note for RTCW MP.
 * SPEARMINT: CG_R_GETMODELSHADER (also in RTCW SP/MP)
 ** ZTM: see note for RTCW MP.
-* SPEARMINT: CG_R_ADDPOLYBUFFERTOSCENE
+* CG_R_ADDPOLYBUFFERTOSCENE
+** ZTM: I added this, but it's broken in Spearmint... FIXME
 
 * SPEARMINT: CG_R_ADDCORONATOSCENE (also in RTCW SP/MP)
 
@@ -454,10 +458,11 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 
 ===New client to cgame calls===
 * NOTSPEARMINT: CG_GET_TAG (also in RTCW SP/MP)
-** ZTM: See comment in RTCW MP section
-* CG_CHECKEXECKEY
+** ZTM: See comment in RTCW MP section.
+* NOTSPEARMINT: CG_CHECKEXECKEY
 ** ZTM: See note for RTCW MP's UI_CHECKEXECKEY.
-* SPEARMINT: CG_WANTSBINDKEYS
+* NOTSPEARMINT: CG_WANTSBINDKEYS
+** ZTM: See comment in RTCW MP section.
 * CG_MESSAGERECEIVED
 ** ZTM: Just returns -1.
 
@@ -698,7 +703,8 @@ New client to UI menu commands
 * CG_PRECISIONTIMER_START,
 * CG_PRECISIONTIMER_END,
 
-* CG_CVAR_GETHIDDENVALUE,
+* NOTSPEARMINT: CG_CVAR_GETHIDDENVALUE
+** ZTM: unused. it does atoi( .. ) on uninitialized variable.
 
 * SPEARMINT: CG_FS_GETFILELIST
 
@@ -751,12 +757,17 @@ New client to UI menu commands
 
 * CG_FX_ADDLINE,
 
-* CG_GETDEFAULTSTATE,
+* CG_GETDEFAULTSTATE
+** ZTM: If entity has EF_PERMANENT isn't not sent in snapshots. This syscall gets entityState_t baseline if has eFlag EF_PERMANENT set. This allows non-changing entities to not take up a slot in snapshots. Interesting.
+*** ZTM: Used for misc_bsp, func_static in bsp loaded by misc_bsp, and some target_speaker entities.
 
-* CG_SETCLIENTFORCEANGLE,
-* CG_SETCLIENTTURNEXTENT,
+* NOTSPEARMINT: CG_SETCLIENTFORCEANGLE
+** ZTM: Forces viewangles to a specified direction until a time is reached. Can do in Spearmint CGame VM.
+* NOTIMPLEMENTED: CG_SETCLIENTTURNEXTENT
+** ZTM: Just returns 0.
 
-* CG_OPENUIMENU,
+* NOTSPEARMINT: CG_OPENUIMENU
+** ZTM: Calls set active menu in UI VM, passing a menu number. Can do in Spearmint CGame directly, or (in other games) add a ui command for cgame to run.
 
 * CG_PC_LOAD_GLOBAL_DEFINES,
 * SPEARMINT: CG_PC_REMOVE_ALL_GLOBAL_DEFINES, (Also in WolfET)
@@ -781,7 +792,7 @@ New client to UI menu commands
 * CG_FX_ADDPRIMITIVE,
 * CG_FX_ADDSPRITE,
 * CG_FX_ADDELECTRICITY,
-
+//
 * CG_SP_GETSTRINGTEXTSTRING,
 ** ZTM: for translation, gettext might be better for new games.
 
@@ -856,6 +867,7 @@ New client to UI menu commands
 * CG_G2_OVERRIDESERVER,
 * CG_G2_GETSURFACENAME,
 
+//
 * CG_SET_SHARED_BUFFER,
 ** ZTM: Used for "passing" data from client to cgame, in a way that is compatible with qvms. Interesting.
 
@@ -874,9 +886,11 @@ New client to UI menu commands
 
 * CG_POINT_CONTENTS,
 //	int	CG_PointContents( const vec3_t point, int passEntityNum );
+** ZTM: Unused.
 
 * CG_GET_LERP_ORIGIN,
 //	void CG_LerpOrigin(int num, vec3_t result);
+* ZTM: Used by FX code to find entity locations.
 
 * CG_GET_LERP_DATA,
 * CG_GET_GHOUL2,
@@ -884,6 +898,7 @@ New client to UI menu commands
 
 * CG_CALC_LERP_POSITIONS,
 //	void CG_CalcEntityLerpPositions(int num);
+** ZTM: Unused. SP CGame calls it directly from FX code. For MP, FX code is in engine, though this call is not used.
 
 * CG_TRACE,
 * CG_G2TRACE,
@@ -894,7 +909,8 @@ New client to UI menu commands
 
 * CG_RAG_CALLBACK,
 
-* CG_INCOMING_CONSOLE_COMMAND,
+* NOTSPEARMINT: CG_INCOMING_CONSOLE_COMMAND
+** ZTM: Lets CGame reject/replace commands entered in in-game console and in binds. Can be done in Spearmint CGame VM because console and bind executing is handled there.
 
 * CG_GET_USEABLE_FORCE,
 
