@@ -13,10 +13,6 @@ EnemyTerritory is a union of RTCW SP/MP, plus new stuff. This page tracks featur
 
   * CG_S_STOPSTREAMINGSOUND (also in RTCW SP)
 
-* save view parms. ZTM: I'm not clear on whether this is needed. Comments make it seem like drawing players for HUD affects LOD system. (Whatever that means.)
-  * CG_R_SAVEVIEWPARMS
-  * CG_R_RESTOREVIEWPARMS
-
 * Project Decals system call
 
 * More bot system calls, but there are no bots.
