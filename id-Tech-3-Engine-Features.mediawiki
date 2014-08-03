@@ -327,7 +327,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 
 * SPEARMINT: Added MDM (mesh data) and MDX (skeleton data) formats for player models.
 * NOTSPEARMINT: Removes SVF_CLIENTMASK (only works upto 32 clients, the engine support 64 so I'm not sure when it would really be useful...)
-  * ZTM: Spearmint supports upto 64.
+** ZTM: Spearmint supports upto 64 clients, kept SVF_CLIENTMASK. (Though renamed to SVF_PLAYERMASK.)
 * SPEARMINT: External lightmaps
 * NOTSPEARMINT: gameinfo.dat, defines single player gametypes and default gametype (allowing full controls of gametype numbers to be given to mods!) Also allows enable/disable usage of user profiles.
 ** ZTM: I've managed to kick hardcoded gametype values out of client/server/botlib without it!
@@ -1225,22 +1225,22 @@ TODO: Fully review Space Trader.
 There is quite a few new system calls.
 
 == OpenWolf ==
-OpenWolf has similar-ish goals to Spearmint, based on ETXreal. Has support for running WolfET and Tremulous. (And Q3A? [well, it should have all the needed features since it can run Tremulous.])
+OpenWolf is based on ETXreal. It has support for running WolfET and Tremulous. And Q3A? Well, it probably has all the needed engine features since it can run Tremulous.
 
-It has support for various things I have no interest in having in Spearmint, such as an IRC client and MySQL database stuff.
+It was a straight forward merge of ET and Tremulous entityState_t, playerState_t, etc.
 
-It has RSA Public Keys and dynamic OpenSSL libraries, I wonder if public key encryption is used for tell command?
+(incomplete features list) IRC client, MySQL database access for Game VM, RSA Public Keys, and dynamic OpenSSL libraries. Parts of Doom 3 were merged in as well.
+
+I'm not planning to merge it's features into Spearmint.
 
 URL: https://github.com/TheDushan/OpenWolf
 
-TODO: Review what's new in the engine.
-
 == Unvanquished ==
-Unvanquished ("Daemon engine") is based on OpenWolf. It's a Tremulous-based game. It's currently focused on graphic enhancements.
+Unvanquished ("Daemon engine") is based on OpenWolf. It's a Tremulous-based game. It's using new things like libRocket for UI, portable native client (PNaCl), and has graphic enhancements. It's being rewritten in C++.
+
+I'm not planning to merge it's features into Spearmint.
 
 URL: https://github.com/Unvanquished/Unvanquished
-
-TODO: Review what's new in the engine.
 
 = Close Source =
 Could play, check SDKs, dump EXE/DLL strings, and look through pk3s.
