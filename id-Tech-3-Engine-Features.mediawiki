@@ -404,8 +404,9 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 * NOTSPEARMINT: CG_R_SETGLOBALFOG
 ** ZTM: These are not needed in Spearmint, fog is set in refdef_t with get syscalls for global and water fog values.
 
-* CG_R_SAVEVIEWPARMS
-* CG_R_RESTOREVIEWPARMS
+* NOTSPEARMINT: CG_R_SAVEVIEWPARMS
+* NOTSPEARMINT: CG_R_RESTOREVIEWPARMS
+** ZTM: These are not needed in Spearmint. ProjectRadius in tr_animation_mdm.c has been fixed.
 
 * SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT (also in RTCW SP/MP)
 
