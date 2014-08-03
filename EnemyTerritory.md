@@ -22,7 +22,7 @@ EnemyTerritory is a union of RTCW SP/MP, plus new stuff. This page tracks featur
 * More bot system calls, but there are no bots.
 
 ## Renderer
-* MDX (skeleton), MDM (mesh)
+* Missing API for setting MDM/MDX (ET player body model) torso axis and animation frame/oldframe/backlerp.
 * Project Decals
 * Vertexlight ball dlight support -- the way ET does dlights.
 
