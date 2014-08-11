@@ -11,6 +11,9 @@ Not sure if I want to add them. Translation support should use gettext, not lega
 * trap_S_StartSoundEx
 * trap_S_StartStreamingSound (not sure if it's used by MP, I know SP does.)
 
+## Modified CGame API calls
+* trap_S_AddLoopingSound in RTCW does not use entityNum, allowing adding looping sounds for flame chunk which do not have individual server entities.
+
 ## Missing API calls that are only used by SP?
 * trap_S_GetVoiceAmplitude (not used in MP, used in SP)
 * spline camera support (only needed for SP afaik)
