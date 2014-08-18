@@ -165,11 +165,11 @@ trap_R_AddRefEntityToScene( &doorbox );
 
 ## iostvef Difference Notes
 
-Things not present in Elite Force that don't make sense.
+Changes that don't seem to be present in Elite Force and were not included in Spearmint (as it, at least).
 
-* The increased defines below basically allow each patch to be four times as big. Seems harmless, uses more memory though. Given that JA has the same values as Q3, I'm assuming EF does as well (which could be a wrong assumption). Why increase them? From forum posts online for various id Tech 3 games, Mac PPC would create more patch planes than Windows x86, resulting in Mac PPC players being unable to play some maps. Though if that was the reason for increasing it, modders will just make bigger patches and we'll end up with the same issue, right?
+* The increased defines below basically allow each patch aka grid surface to be four times as big. Seems harmless, uses more memory though. Given that JA has the same values as Q3, I'm assuming EF does as well (which could be a wrong assumption). The EF maps all load with the lower Q3/JA value (on Linux x86_64 at least). Why increase them? From forum posts online for various id Tech 3 games, Mac PPC would create more patch planes than Windows x86, resulting in Mac PPC players being unable to play some maps. (I haven't tested the official EF maps on PPC to see if it's needed.) This doesn't seem like the best solution as mappers will just make bigger patches and we'll end up with the same issue, right?
   * I'm currently disinclined to increase these unless there are official proprietary maps for an id Tech 3 game that need them increased.
-  * The real issue would be solved by having the map compiler generate and save the planes and grid info (which means needing a new map format though).
+  * I think the real issue would be solved by having the map compiler generate and save the planes and grid info (which means needing a new map format though).
 
 ```
 -#define	MAX_FACETS			1024
@@ -178,9 +178,9 @@ Things not present in Elite Force that don't make sense.
 +#define	MAX_PATCH_PLANES	8192
 ```
 
-* MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities (EF has 1024 max). B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so won't work correct in cgame. I increased MAX_SUBMODELS to 1024 and fixed cgame/network issues. See d1c612ee3623a6b25050f0c913a713184f7cf859.
-  * I tested loading all the EF MP maps when MAX_SUBMODELS was 512 in Spearmint (tested before fixing the buffer overflow at 256). I haven't checked EF SP maps. I suppose user EF MP maps could have more.
-  * Sounds like it was 256 in EF. :unsure if SP or MP or both: http://www.ritualistic.com/forums/showthread.php?t=10908
+* MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities (EF MP has 1024 entities max). B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so it won't work correct in cgame. To use more than 256 you'd probably need to modified game/cgame VMs. I increased MAX_SUBMODELS to 1024 (same as q3map2) and fixed cgame/network issues in Spearmint ([see here](https://github.com/zturtleman/spearmint/commit/d1c612ee3623a6b25050f0c913a713184f7cf859)).
+  * All the EF SP/MP maps load with MAX_SUBMODELS as 1024 in Spearmint. I suppose user EF maps could have more, though it would probably need modified q3map and game/cgame VMs.
+  * Sounds like the max submodels was 256 in EF. I'm unsure if post is about SP or MP or both. http://www.ritualistic.com/forums/showthread.php?t=10908
   * q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).
 
 ```
