@@ -380,9 +380,12 @@ Usage: `map <string>`
 
 - Custom image: `map path/to/image`
 - Use lightmap set in map BSP: `map $lightmap`
-  - Falls back to white image if surface doesn't have a lightmap or `r_vertexLight 1`.
-  - ET added a fallback for using $lightmap on vertex lit world surfaces. Uses white image and rgbGen exactVertex.
-  - Spearmint added fallbacks for using $lightmap on dynamic entity models (uses image image and rgbGen lightingDiffuse) and with 2D drawing (uses white image and rgbGen vertex).
+  - If `surfaceParm nolightmap` and not `surfaceParm pointlight`, uses white image. (Q3 will also use white, but Spearmint has this explicit handling because of ET's code was messing up Dark Salvation.)
+  - If used on vertex lit world surfaces (`surfaceParm pointlight`, q3map2 "vertex-approximated" surfaces [using `q3map2 -light -approx <1-255>`], misc_model without lightmap, ...), uses white image and rgbGen exactVertex. (Origin: ET)
+  - If used on dynamic entity models, uses white image and rgbGen lightingDiffuse. (Origin: Spearmint)
+  - If used in 2D drawing, uses white image and rgbGen vertex. (Origin: Spearmint)
+  - Q3 implementation: If not a lightmapped surface, use white image.
+  - ET implementation: If not a lightmapped surface, use white image and rgbGen exactVertex. Comment says it's for vertex-approximated surfaces, but it gets applies to everything.
 - Use image for dynamic lights: `map $dlight` (Origin: RTCW)
 - Use white image: `map $whiteimage`
   - RTCW hardcodes `map *white` to be the same as `map $whiteimage`, whereas in Q3 it goes through image look up to find "*white". Might be faster than Q3 method and prevent warnings about reusing image with different picmip, nomipmaps, etc?
@@ -449,9 +452,14 @@ Usage: `lightmap <string>`
 - Use image for dynamic lights: `lightmap $dlight`
 - Use white image: `lightmap $whiteimage` or `lightmap *white`
 
-There is a fallback for `lightmap <custom image>` and `lightmap $lightmap` on vertex lit world surfaces. Uses white image and rgbGen exactVertex.
+Special handling for `lightmap $lightmap` (same as `map $lightmap`):
 
-Spearmint added fallbacks for using `lightmap <custom image>` and `lightmap $lightmap` on dynamic entity models (uses white image and rgbGen lightingDiffuse) and with 2D drawing (uses white image and rgbGen vertex).
+  - If `surfaceParm nolightmap` and not `surfaceParm pointlight`, uses white image. (Q3 will also use white, but Spearmint has this explicit handling because of ET's code was messing up Dark Salvation.)
+  - If used on vertex lit world surfaces (`surfaceParm pointlight`, q3map2 "vertex-approximated" surfaces [using `q3map2 -light -approx <1-255>`], misc_model without lightmap, ...), uses white image and rgbGen exactVertex. (Origin: ET)
+  - If used on dynamic entity models, uses white image and rgbGen lightingDiffuse. (Origin: Spearmint)
+  - If used in 2D drawing, uses white image and rgbGen vertex. (Origin: Spearmint)
+  - Q3 implementation: If not a lightmapped surface, use white image.
+  - ET implementation: If not a lightmapped surface, use white image and rgbGen exactVertex. Comment says it's for vertex-approximated surfaces, but it gets applies to everything.
 
 ### depthfunc disable (Origin: Elite Force)
 
