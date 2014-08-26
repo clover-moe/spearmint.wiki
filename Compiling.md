@@ -4,9 +4,7 @@ Spearmint can be built on GNU/Linux, Mac OS X, and Windows.
 Spearmint only contains the engine code. You'll need game data and spearmint-compatible game code to use it.
 
 ###Spearmint
-  * Get the engine source code, either the SDL 2 (recommended) or SDL 1.2 version.
-    * SDL 2 version; see [right column of sdl2 branch overview](https://github.com/zturtleman/spearmint/tree/sdl2) or download a [zip](https://github.com/zturtleman/spearmint/zipball/sdl2) or [tar](https://github.com/zturtleman/spearmint/tarball/sdl2).
-    * SDL 1.2 version; see [right column of master branch overview](https://github.com/zturtleman/spearmint/tree/master) or download a [zip](https://github.com/zturtleman/spearmint/zipball/master) or [tar](https://github.com/zturtleman/spearmint/tarball/master).
+  * Get the engine source code, see [right column of master branch overview](https://github.com/zturtleman/spearmint/tree/master) or download a [zip](https://github.com/zturtleman/spearmint/zipball/master) or [tar](https://github.com/zturtleman/spearmint/tarball/master).
   * Compile (using guides below).
   * Setup a game to run, Quake 3 or Turtle Arena (see below).
   * Run Spearmint.
@@ -49,7 +47,7 @@ EBX (based on Turtle Arena) is unplayable due to lack of player models (the clie
   * Data: [ebx-data](https://github.com/Extraordinary-Beat-X/ebx-data)
 
 ##GNU/Linux
-Install the libSDL 1.2 or libSDL 2 development and runtime packages for your distro.
+Install the libSDL2 development and runtime packages for your distro.
 
 ###Terminal
 Run `make`.
