@@ -1,12 +1,12 @@
-In Spearmint, gamepads have mappings from joystick events to virtual bindable keys. If missing device mapping or the virtual keys are not bound to actions, the gamepad will not work.
+In Spearmint, gamepads have mappings from joystick events to virtual bindable keys. If missing device mapping or the virtual keys are not bound to actions, the gamepad will not be usable.
 
-The sdl2 branch will automatically set mapping if controller is supported by SDL2. Otherwise you need to manually configure the mapping. In the future, there will probably be a way to do from the UI.
+Spearmint will automatically set mapping if controller is supported by SDL2. Otherwise you need to manually configure the mapping. In the future, there will probably be a way to do from the UI.
 
 In any case, you will also need to bind the gamepad to actions in the controls menu.
 
 Joystick mappings are device specific so if you have multiple of the same controller for splitscreen you only need to configure the mapping once.
 
-Joystick mappings are saved in the root of the home directory. They are not cross-platform so the platform is in the filename. `joy-(platform)-(device name or in sdl2, device GUID).txt`
+Joystick mappings are saved in the root of the home directory. They are not cross-platform so the platform is in the filename. `joy-(platform)-(device GUID).txt`
 
 ## Joystick Event Strings
 Joystick event string format used by various commands and in saved mappings.
