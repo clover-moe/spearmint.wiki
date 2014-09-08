@@ -52,18 +52,21 @@ Also see [[Features Overview|Features]].
 Spearmint is licensed under a [modified version of the GNU GPLv3](https://github.com/zturtleman/spearmint/blob/master/COPYING.txt#L625) (or at your option, any later version), the license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
 
 ## Credits
-* id Software
-* Gray Matter Interactive
-* Nerve Software
-* Splash Damage
-* Dark Legion Development
-* Padworld Entertainment
-* ioquake3 contributors
-* Thilo Schulz (for [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/))
-* Rudolf Polzer (for code from NetRadiant's q3map2)
-* Open Arena developers (for "!gametype" entity key)
+
+* Zack Middleton (main developer)
 * Tobias Kuehnhammer (feedback / bug reports / Bot AI fixes)
-* Zack Middleton (Spearmint developer)
+* And other contributors
+
+Spearmint is based on ioquake3 and also contains code from;
+* RTCW SP - Gray Matter Interactive
+* RTCW MP - Nerve Software
+* Wolfenstein: Enemy Territory - Splash Damage
+* Tremulous - Dark Legion Development
+* World of Padman - Padworld Entertainment
+* [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/) - Thilo Schulz
+* NetRadiant's q3map2 - Rudolf Polzer
+* OpenArena - OpenArena contributors
+* Xreal - Robert Beckebans
 
 ## Game Support
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
