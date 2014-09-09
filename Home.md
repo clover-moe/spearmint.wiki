@@ -1,6 +1,6 @@
 **Spearmint** is a fork of [ioquake3](https://github.com/ioquake/ioq3) with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
 
-Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos for any game.
+Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos (game recordings) for any game.
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
@@ -21,11 +21,9 @@ Changes are still being made that affect the VM APIs and network compatibility. 
 Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
 
 ## Current Focus
-Updated March 15 2014
+Side-tracked on RTCW/ET/SoF2/JK2/JA/EF2/etc support.
 
-Side-tracked on RTCW/ET/SoF2/JK2/JA/etc support.
-
-I'll probably get back to these soon.
+March 15 2014: I'll probably get back to these soon.
 
   * Finalize VM API for future backward compatibility.
   * Things at https://github.com/zturtleman/spearmint/issues?milestone=5&state=open
