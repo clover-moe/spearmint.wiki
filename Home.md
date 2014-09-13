@@ -85,6 +85,7 @@ You're probably not going to have much fun playing it, but it _sort of_ works.
 ### Map testing
 Lightly modified Q3 code for testing map and shader compatibility.
 
+* RTCW and ET maps are tested using [mint-arena](https://github.com/zturtleman/mint-arena).
 * SoF2, JK2, JA. See [mint-helix](https://github.com/zturtleman/mint-helix).
 * FAKK, Alice. See [mint-metal](https://github.com/zturtleman/mint-metal).
 
