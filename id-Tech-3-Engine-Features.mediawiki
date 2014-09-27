@@ -1255,7 +1255,7 @@ TODO: review this more.
 A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. The new stuff added to the engine is call Ritual's ÜberTools. http://www.ritualistic.com/content.php/games/uber/features.php (Note: describes features that are not present/used in FAKK from what I can tell, maybe in EF2 though?)
 
 * SPEARMINT: Adds new texture format (FTX) similar to uncompressed TGA.
-** ZTM: I love this format. It's 8RGBA with a 12 byte header (width, height, has transparency).
+** ZTM: The format has a 12 byte header (width, height, has transparency) followed by unsigned RGBA bytes. Total data size is 12 + 4 * width * height bytes.
 * SPEARMINT: Adds if no_mtex .. endif to [[shaders]].
 * Adds "nextbundle" shader stage keyword, allows multi-texturing to be used for things besides lightmaps.
 * Tiki scripts, model, and animation formats.
