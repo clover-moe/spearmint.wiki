@@ -383,8 +383,9 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 * SPEARMINT: CG_FS_GETFILELIST
 * SPEARMINT: CG_FS_DELETEFILE
 ** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
-* CG_R_PROJECTDECAL,          // ydnar: projects a decal onto brush models
-* CG_R_CLEARDECALS,           // ydnar: clears world/entity decals
+* NOTSPEARMINT: CG_R_PROJECTDECAL,          // ydnar: projects a decal onto brush models
+* NOTSPEARMINT: CG_R_CLEARDECALS,           // ydnar: clears world/entity decals
+** ZTM: I don't like the decal API (must have decals in all world scenes, decals only added if on screen -- grenade explodes right next to you off screen, no explosion mark decal). R_MarkFragments API should be extended to work with entity brush models instead.
 * CG_S_STARTSOUNDEX (also in RTCW SP/MP)
 * CG_S_CLEARSOUNDS
 * CG_S_GETVOICEAMPLITUDE (also in RTCW SP/MP)
@@ -399,9 +400,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 ** ZTM: see note for RTCW MP.
 * SPEARMINT: CG_R_GETMODELSHADER (also in RTCW SP/MP)
 ** ZTM: see note for RTCW MP.
-* CG_R_ADDPOLYBUFFERTOSCENE
-** ZTM: I added this, but it's broken in Spearmint... FIXME
-
+* SPEARMINT: CG_R_ADDPOLYBUFFERTOSCENE
 * SPEARMINT: CG_R_ADDCORONATOSCENE (also in RTCW SP/MP)
 
 * NOTSPEARMINT: CG_R_SETFOG (also in RTCW SP/MP)
@@ -410,7 +409,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 
 * NOTSPEARMINT: CG_R_SAVEVIEWPARMS
 * NOTSPEARMINT: CG_R_RESTOREVIEWPARMS
-** ZTM: These are not needed in Spearmint. ProjectRadius in tr_animation_mdm.c has been fixed.
+** ZTM: These are not needed in Spearmint. ProjectRadius in tr_animation_mdm.c has been fixed, also fixed decal issue (committed to ET:legacy).
 
 * SPEARMINT: CG_R_DRAWSTRETCHPIC_GRADIENT (also in RTCW SP/MP)
 
@@ -431,7 +430,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 * CG_GETCAMERAINFO (also in RTCW SP/MP)
 
 * NOTSPEARMINT: CG_INGAME_POPUP (also in RTCW SP/MP)
-** ZTM: Can replace with a ui console command.
+** ZTM: Can replace with a ui console command, or just call UI function now that CGame and UI VMs are merged.
 * NOTIMPLEMENTED: CG_INGAME_CLOSEPOPUP (also in RTCW SP/MP)
 ** ZTM: Just returns 0.
 
@@ -445,7 +444,8 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 ** ZTM: see note for ET UI_KEY_BINDINGTOKEYS.
 
 * CG_TRANSLATE_STRING (also in RTCW MP)
-* CG_GETHUNKDATA
+* NOTSPEARMINT: CG_GETHUNKDATA
+** ZTM: This gets hunk usage (aka `com_hunkMegs * 1024 * 1024 - trap_MemoryRemaining()`) and expected hunk value from hunkusage.dat for current map. In non-Spearmint, the actual hunk may be larger than com_hunkMegs if manually set below hunk minimum size (different for client and server). Spearmint updates the cvar value when forcing a minimum.
 * NOTIMPLEMENTED: CG_PUMPEVENTLOOP
 
 * CG_SENDMESSAGE
@@ -464,7 +464,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 * NOTSPEARMINT: CG_WANTSBINDKEYS
 ** ZTM: See comment in RTCW MP section.
 * CG_MESSAGERECEIVED
-** ZTM: Just returns -1.
+** ZTM: Just returns -1. Though, the binary message code might be used by mods.
 
 
 ===New game to server calls===
