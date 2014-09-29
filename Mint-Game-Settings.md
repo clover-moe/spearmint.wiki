@@ -58,7 +58,8 @@ The format of each line is;
   * pk3 filename without game directory or extension
   * The pk3's checksum
   * Optional keywords
-    * Currently only `nodownload` exist, it's used to prevent downloading of commercial pk3s.
+    * `nodownload` Used to prevent downloading of commercial pk3s.
+    * `optional` Don't warn when PK3 is missing.
 
 ## Example checksums for baseq3 (Quake 3)
 `baseq3/mint-game.settings`
@@ -80,7 +81,7 @@ paksums {
 Note: Not downloading Quake 3 and Team Arena pk3s is hard coded in the engine, but the nodownload option allows other games to specify this behavior.
 
 ## How to find checksums
-To find out what a pk3 file's checksum is, add the pk3 with a checksum 0 to paksums section in mint-game.settings in its game directory and run the game. The checksum will be in the stderr.txt on Windows and shown in terminal on Linux and OS X. You can then replace the 0 in mint-game.settings with the real checksum.
+To find out what a pk3 file's checksum is, add the pk3 with a checksum 0 to paksums section in mint-game.settings in its game directory and run the game. The real checksum will be shown in the console. You can either manually write them down from in-game console, use the `condump` command to dump text into a file in homepath, or on Linux/OS X copy from terminal. You can then replace the 0 in mint-game.settings with the real checksum.
 
 Example contents for `mint-game.settings` in the game's fs_game directory.
 ```c
