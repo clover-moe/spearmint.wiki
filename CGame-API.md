@@ -17,7 +17,7 @@ New method of setting it:
 
 ### Ambient Light
 
-In Quake3, ambient light is added to every model that is drawn. In RTCW there is refEntity_t::hilightIntensity and RF_MINLIGHT. EF, ET, JK2/JA SP and MP have different ways as well. In Spearmint it must be set in refEntity_t::ambientLight[3]! See [blog post](http://ztm.x10host.com/2013/12/06/merging-process-cgame-lighting/). Also see commit for [engine](https://github.com/zturtleman/spearmint/commit/2daf0213ca2b8cd54dc496f004fca9aab5e92721) and [cgame](https://github.com/zturtleman/spearmint/commit/db286d54d7ee6a5a56baa353ecf55c9065debdc8).
+In Quake 3, ambient light is added to every model that is drawn. In RTCW there is refEntity_t::hilightIntensity and RF_MINLIGHT. EF, ET, JK2/JA SP and MP have different ways as well. In Spearmint it's controlled using refEntity_t::ambientLight[3], RF_CONST_AMBIENT, and RF_NO_DIRECTED_LIGHT. See [[Research:refEntity_t Lighting Control]] for more details and game specific examples.
 
 ### Cinematic Drawing
 
