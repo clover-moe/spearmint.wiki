@@ -550,7 +550,7 @@ Alternate name for `depthwrite`.
 ### portalsky (Origin: FAKK)
 Currently it sets shader as a sky (skyParms also does). I don't know what it does in FAKK.
 
-Spearmint skybox rendering is done by rending skybox and then world with RDF_NOSKY (disables drawing surfaces with surfaceparm sky). Not sure 'portalsky' is needed. RTCW makes due without it. I got portal sky in fakkhouse map working when ignoring the 'portalsky' keyword.
+Spearmint skybox rendering is done by rendering skybox and then world with RDF_NOSKY (disables drawing surfaces with surfaceparm sky). Not sure 'portalsky' is needed. RTCW makes due without it. I got portal sky in fakkhouse map working when ignoring the 'portalsky' keyword.
 
 ### noDepthTest (Origin: FAKK)
 Disables GL_DEPTH_TEST.
@@ -573,6 +573,41 @@ Disable pic mip for this stage only. Make sure to place before map keywords.
 Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar. Make sure to place before map keywords.
 
 ZTM: Might as well allow the RTCW SP general keyword to be used in stages too.
+
+### nextbundle (Origin: FAKK)
+
+Multitexturing is typically enabled automatically for lightmaps in Quake 3. FAKK allows specifically enabling it using `nextbundle`. Probably to improve load load time, though it might be more work than it's worth now.
+
+Using nextbundle without lightmap (two regular images) probably doesn't work in OpenGL2. I haven't checked if FAKK or Alice uses nextbundle without lightmap.
+
+Generic FAKK nextbundle texture example:
+```
+textures/path/to/image_alt
+{
+    qer_editorimage textures/path/to/image.tga
+if mtex
+    {
+        map $lightmap
+        nextbundle
+        map textures/path/to/image
+    }
+    {
+        map textures/path/to/envmap
+        blendFunc blend
+        tcGen environment
+    }
+endif
+if no_mtex
+    {
+        map $lightmap
+    }
+    {
+        map textures/path/to/image
+        blendFunc GL_DST_COLOR GL_ZERO
+    }
+endif
+}
+```
 
 ## Waveform Types
 
