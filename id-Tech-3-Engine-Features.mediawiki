@@ -1257,7 +1257,7 @@ A few games are based on this engine, Alice, Medal of Honor, and Elite Force 2. 
 * SPEARMINT: Adds new texture format (FTX) similar to uncompressed TGA.
 ** ZTM: The format has a 12 byte header (width, height, has transparency) followed by unsigned RGBA bytes. Total data size is 12 + 4 * width * height bytes.
 * SPEARMINT: Adds if no_mtex .. endif to [[shaders]].
-* Adds "nextbundle" shader stage keyword, allows multi-texturing to be used for things besides lightmaps.
+* SPEARMINT: Adds "nextbundle" shader stage keyword, allows multi-texturing to be used for things besides lightmaps.
 * Tiki scripts, model, and animation formats.
 * Modified BSP format.
 ** ZTM: No open source map compiler as far as I know. SDK has engine headers with lump names though. I have not look to see if MoHAA uses same format, if it does then OpenMoHAA code could be used to load them.
@@ -1270,6 +1270,7 @@ UI designed is very similar to FAKK2.
 Spearmint Supported FAKK features
 * SPEARMINT: Has support (and uses) for FTX images.
 * SPEARMINT: Adds if no_mtex .. endif to [[shaders]].
+* SPEARMINT: nextbundle keyword for [[shaders]].
 
 New
 * SPEARMINT: Adds if shaderlod > <0.0 to 1.0> .. endif to [[shaders]].
@@ -1281,6 +1282,7 @@ UI designed is very similar to FAKK2.
 
 * SPEARMINT: Adds if [no]vertexlight .. endif to [[shaders]].
 * SPEARMINT: Adds if [no]detail .. endif to [[shaders]].
+* nextbundle keyword for shaders. Spearmint only supports 2 bundles (as needed by FAKK/Alice), EF2 uses up to like 6 iirc.
 * DDS images. (and no FTX images iirc)
 
 == Medal of Honor ==
