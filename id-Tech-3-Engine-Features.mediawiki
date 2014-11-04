@@ -385,7 +385,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 ** ZTM: Renamed to UI_FS_DELETE in Spearmint as it can delete directories too.
 * NOTSPEARMINT: CG_R_PROJECTDECAL,          // ydnar: projects a decal onto brush models
 * NOTSPEARMINT: CG_R_CLEARDECALS,           // ydnar: clears world/entity decals
-** ZTM: I don't like the decal API (must have decals in all world scenes, decals only added if on screen -- grenade explodes right next to you off screen, no explosion mark decal). R_MarkFragments API should be extended to work with entity brush models instead.
+** ZTM: I don't like the decal API (must have decals in all world scenes, decals only added if on screen -- grenade explodes right next to you off screen, no explosion mark decal). Instead I've extended the R_MarkFragments API to work with entity brush models.
 * CG_S_STARTSOUNDEX (also in RTCW SP/MP)
 * CG_S_CLEARSOUNDS
 * CG_S_GETVOICEAMPLITUDE (also in RTCW SP/MP)
