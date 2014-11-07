@@ -9,7 +9,6 @@ Not sure if I want to add them. Translation support should use gettext, not lega
 
 ## Missing CGame API calls
 * trap_S_StartSoundEx
-* trap_S_StartStreamingSound (not sure if it's used by MP, I know SP does.)
 
 * Splines camera support
   * Used by searchlights on mp_dam (in game of the year map pack) and SP.
