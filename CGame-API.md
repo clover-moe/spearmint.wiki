@@ -7,6 +7,8 @@ A streaming sound API has been added (based on RTCW/ET, with a new queuing syste
 
 Overview:
 
+There can be up to 24 streams (numbered 0 to 23). Stream 0 is used by cinematic videos and trap_S_StartBackgroundTrack, it can be used for other stuff too (just not at the same time :smile:).
+
 Start a (non-loop) sound using;
 ```c
 // on stream 0, not attached to an entity, play sonic1, with volume 1.0
@@ -15,7 +17,6 @@ trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
 
 To make it loop or play another track after it, you must queue it as the next track. The queued track will automatically play when the initial track is finished and then repeat indefinitely.
 ```c
-// on stream 0, not attached to an entity, play sonic1, with volume 1.0
 trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
 // on stream 0, set next track to sonic1, with volume 1.0
 trap_S_QueueStreamingSound( 0, "music/sonic1.wav", 1.0f );
@@ -67,7 +68,7 @@ The sound can be stopped immediately.
 trap_S_StopStreamingSound( 0 );
 ```
 
-The volume be controlled by a custom cvar (monitor the modifiedCount, update as needed) or lower volume during a cut scene. It may not work well for fading out tracks though (not knowing how long track is, when it started, what point of buffer the system is at, etc).
+The stream's volume can be changed at any time. For example; controlling stream volume with a cvar (monitor the vmCvat_t::modificationCount and update volume as needed) or lower the volume during a cut scene. It may not work well for fading out tracks though (not knowing how long track is, when it started, what point of buffer the system is at, etc).
 ```c
 // set volume for stream 0 to half
 trap_S_SetStreamVolume( 0, 0.5f );
