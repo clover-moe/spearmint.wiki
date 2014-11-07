@@ -3,7 +3,7 @@ In the future this page will document the CGame/UI API functions, structures, an
 For now see [code/cgame/cg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_public.h), [code/cgame/cg_syscalls.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_syscalls.h), bottom of [code/game/bg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/bg_public.h), and [code/renderercommon/tr_types.h](https://github.com/zturtleman/mint-arena/tree/master/code/renderercommon/tr_types.h).
 
 ## Streaming Sounds
-A streaming sound API has been added (based on RTCW/ET). It is essentially the music background track code. It's good for long files that only play one at a time (music) and that only play once (cinematic dialog).
+A streaming sound API has been added (based on RTCW/ET, with a new queuing system). It is essentially the music background track code. It's good for long files that only play one at a time (music) and that only play once (cinematic dialog).
 
 Overview:
 
