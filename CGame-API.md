@@ -9,7 +9,7 @@ Overview:
 
 There can be up to 24 streams (numbered 0 to 23). Stream 0 is used by cinematic videos and trap_S_StartBackgroundTrack, it can be used for other stuff too (just not at the same time :smile:).
 
-Start a (non-loop) sound using;
+Start a (non-looping) sound using;
 ```c
 // on stream 0, not attached to an entity, play sonic1, with volume 1.0
 trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
@@ -68,7 +68,7 @@ The sound can be stopped immediately.
 trap_S_StopStreamingSound( 0 );
 ```
 
-The stream's volume can be changed at any time. For example; controlling stream volume with a cvar (monitor the vmCvat_t::modificationCount and update volume as needed) or lower the volume during a cut scene. It may not work well for fading out tracks though (not knowing how long track is, when it started, what point of buffer the system is at, etc).
+The stream's volume can be changed at any time. For example; controlling the stream volume with a cvar (monitor the vmCvat_t::modificationCount and update volume as needed) or lower the volume during a cut scene. It's probably hard to use this to fade out tracks when they end (due to it going into affect _now_, not a specified point in the audio track).
 ```c
 // set volume for stream 0 to half
 trap_S_SetStreamVolume( 0, 0.5f );
