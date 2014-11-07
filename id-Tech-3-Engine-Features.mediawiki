@@ -213,7 +213,7 @@ MP maps do not have aas files. So no bots in mp... I think botfiles directory wo
 * CG_S_STARTSOUNDEX
 * CG_S_GETVOICEAMPLITUDE
 ** ZTM: This sounds cool. And hard to get working with OpenAL...
-* CG_S_STARTSTREAMINGSOUND
+* SPEARMINT: CG_S_STARTSTREAMINGSOUND
 * NOTSPEARMINT: CG_R_GETSKINMODEL      // client allowed to view what the .skin loaded so they can set their model appropriately
 ** ZTM: Spearmint moved skin parsing from renderer to cgame.
 * SPEARMINT: CG_R_GETMODELSHADER,    // client allowed the shader handle for given model/surface (for things like debris inheriting shader from explosive)
@@ -391,7 +391,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 * CG_S_GETVOICEAMPLITUDE (also in RTCW SP/MP)
 * CG_S_FADESTREAMINGSOUND (also in RTCW SP)
 * CG_S_FADEALLSOUNDS (also in RTCW SP)
-* CG_S_STARTSTREAMINGSOUND (also in RTCW SP/MP)
+* SPEARMINT: CG_S_STARTSTREAMINGSOUND (also in RTCW SP/MP)
 * SPEARMINT(renamed): CG_S_GETSOUNDLENGTH (also in Tremulous as CG_S_SOUNDDURATION)
 ** ZTM: Added Tremulous' CG_S_SOUNDDURATION which does the same thing.
 * CG_S_GETCURRENTSOUNDTIME
@@ -421,7 +421,7 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 * SPEARMINT: CG_PC_UNREAD_TOKEN
 
 * removed: CG_S_STOPLOOPINGSOUND
-* CG_S_STOPSTREAMINGSOUND (also in RTCW SP)
+* SPEARMINT: CG_S_STOPSTREAMINGSOUND (also in RTCW SP)
 * removed: CG_R_ADDADDITIVELIGHTTOSCENE
 
 * CG_LOADCAMERA (also in RTCW SP/MP)
