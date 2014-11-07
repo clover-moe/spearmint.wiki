@@ -2,6 +2,77 @@ In the future this page will document the CGame/UI API functions, structures, an
 
 For now see [code/cgame/cg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_public.h), [code/cgame/cg_syscalls.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_syscalls.h), bottom of [code/game/bg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/bg_public.h), and [code/renderercommon/tr_types.h](https://github.com/zturtleman/mint-arena/tree/master/code/renderercommon/tr_types.h).
 
+## Streaming Sounds
+A streaming sound API has been added (based on RTCW/ET). It is essentially the music background track code. It's good for long files that only play one at a time (music) and that only play once (cinematic dialog).
+
+Overview:
+
+Start a (non-loop) sound using;
+```c
+// on stream 0, not attached to an entity, play sonic1, with volume 1.0
+trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
+```
+
+To make it loop or play another track after it, you must queue it as the next track. The queued track will automatically play when the initial track is finished and then repeat indefinitely.
+```c
+// on stream 0, not attached to an entity, play sonic1, with volume 1.0
+trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
+// on stream 0, set next track to sonic1, with volume 1.0
+trap_S_QueueStreamingSound( 0, "music/sonic1.wav", 1.0f );
+```
+
+You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks.
+```c
+// global variables
+int backgroundTrack;
+int backgroundPlayCount = 0;
+
+...
+
+// starting the music, such as in CG_StartMusic
+trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
+trap_S_QueueStreamingSound( 0, "music/sonic2.wav", 1.0f );
+backgroundTrack = 3; // next track to queue
+backgroundPlayCount = 0; // start streaming sound sets the play count to 0
+
+...
+
+// In a function that runs each frame, such as CG_Refresh
+
+int currentPlayCount = trap_S_GetStreamPlayCount( 0 );
+if ( currentPlayCount != backgroundPlayCount ) {
+    // engine changed to the queued track, set a new one
+    backgroundPlayCount = currentPlayCount;
+    trap_S_QueueStreamingSound( 0, va("music/sonic%d.wav", backgroundTrack), 1.0f );
+
+    // cycle to next track.
+    backgroundTrack++;
+
+    // Q3A only has sonic1 to sonic6, so loop around.
+    if ( backgroundTrack > 6 ) {
+        backgroundTrack = 1;
+    }
+}
+```
+
+The queued track can be set to NULL or "" to make the streaming sound stop after the current track ends.
+```c
+// on stream 0, clear the next track
+trap_S_QueueStreamingSound( 0, NULL, 1.0f );
+```
+
+The sound can be stopped immediately.
+```c
+// stop stream 0
+trap_S_StopStreamingSound( 0 );
+```
+
+The volume be controlled by a custom cvar (monitor the modifiedCount, update as needed) or lower volume during a cut scene. It may not work well for fading out tracks though (not knowing how long track is, when it started, what point of buffer the system is at, etc).
+```c
+// set volume for stream 0 to half
+trap_S_SetStreamVolume( 0, 0.5f );
+```
+
 ## Porting Notes
 ### refEntity_t shaderTime
 
