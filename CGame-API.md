@@ -7,7 +7,7 @@ A streaming sound API has been added (based on RTCW/ET, with a new queuing syste
 
 Overview:
 
-There can be up to 24 streams (numbered 0 to 23). Stream 0 is used by cinematic videos and trap_S_StartBackgroundTrack, it can be used for other stuff too (just not at the same time :smile:).
+There can be up to 24 streams (numbered 0 to 23). Stream 0 is used by cinematic videos and trap_S_StartBackgroundTrack, it can be used for other stuff too (just not at the same time).
 
 Start a (non-looping) sound using;
 ```c
@@ -22,7 +22,7 @@ trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
 trap_S_QueueStreamingSound( 0, "music/sonic1.wav", 1.0f );
 ```
 
-You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks.
+You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks. Also see [another example](https://github.com/zturtleman/mint-arena/compare/example/music-playlist).
 ```c
 // global variables
 int backgroundTrack;
