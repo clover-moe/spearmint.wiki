@@ -40,4 +40,8 @@ Client:
   * If map has a skyportal (passed in a refdef with RDF_SKYBOXPORTAL), does not draw sky for refdef without RDF_SKYBOXPORTAL (e.g., world view point). Spearmint has a RDF_NOSKY which allows this (set on world view point).
   * If refdef has RDF_SKYBOXPORTAL and does not have RDF_DRAWSKYBOX, only draws sky surfaces in sky portal. Spearmint has a RDF_ONLYSKY which allows this (set on skybox portal).
 
-* "spotLight" flares see (tr.spotFlareShader). Corona from cgame says whether to use tr.spotFlareShader or tr.flareShader. TODO: Should allow corona to specify a shader handle, fallback to default flare shader.
+* NOTE: Corona changes from MP.
+  * changed visible argument to flags. bit 1 means visible. bit 2 means use spotLight shader.
+
+## Port notes
+* Last argument for trap_R_AddCoronaToScene is now shader handle. Register and use handle for "flareShader" or "spotLight" instead of passing bit flag 2 (to use spotLight). Bit flag 1 means visible, which in Spearmint is a qboolean argument like in RTCW-MP.
