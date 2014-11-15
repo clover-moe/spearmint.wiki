@@ -104,7 +104,7 @@ Turtle Arena / Extraordinary Beat X | yes | none | Complete
 World of Padman       | no | renderer, client/server, botlib | Added new WoP VM API calls for VoIP, missing Ogg Theora playback, also [#183](https://github.com/zturtleman/spearmint/issues/183), [#184](https://github.com/zturtleman/spearmint/issues/184), and [#185](https://github.com/zturtleman/spearmint/issues/185). Missing botlib aas debugging changes, not required to play though.
 Smokin' Guns          | no | need to fully review the code | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing MP3 support and rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
-Soldier of Fortune II (MP) | no | all | Added a few shader related things and partial BSP support (missing lightstyles and per-flare shaders). Full support is a low priority right now.
+Soldier of Fortune II (MP) | no | all | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
 Jedi Outcast (MP)     | no | all | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
 Jedi Academy (MP)     | no | all | Same status as Jedi Outcast.
 Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
