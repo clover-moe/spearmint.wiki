@@ -36,6 +36,8 @@ Client:
 ## Renderer
 * I haven't reviewed the SP renderer very much yet. Most of the shader keywords are supported.
 
+* REFLAG_FULL_LOD. Forces full level of detail for MDS (player/cast AI) models. Used during cinematics. I'm not sure this is really valuable to add, modern hardware can probably have game with full LOD fine. So if some one wants to use low LOD, why override in cutscenes? *shrug*
+
 * NOTE: Sky portal changes from MP.
   * If map has a skyportal (passed in a refdef with RDF_SKYBOXPORTAL), does not draw sky for refdef without RDF_SKYBOXPORTAL (e.g., world view point). Spearmint has a RDF_NOSKY which allows this (set on world view point).
   * If refdef has RDF_SKYBOXPORTAL and does not have RDF_DRAWSKYBOX, only draws sky surfaces in sky portal. Spearmint has a RDF_ONLYSKY which allows this (set on skybox portal).
