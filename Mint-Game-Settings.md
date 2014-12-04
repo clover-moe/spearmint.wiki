@@ -1,6 +1,13 @@
-**mint-game.settings** (formerly gameconfig.txt and PAKSUMS) is a new file loaded by Spearmint's server/client.
+**mint-game.settings** (formerly gameconfig.txt and PAKSUMS) is a new file loaded by Spearmint's server/client. It allows configuring settings that were previously hard coded in the engine and/or are needed before Game/CGame VM are loaded.
 
 For full examples of mint-game.settings see [spearmint-patch-data](https://github.com/zturtleman/spearmint-patch-data).
+
+# Distributing mint-game.settings
+mint-game.settings should be put in a pk3 by itself and distributed with a game or game-port compatibility patch. If it's used in an addon (which I would advise against), it doesn't need to be in a pk3 by itself.
+
+The reason to put in a pk3 is so it's available for clients when connected to a pure server and allow it to be downloaded.
+
+The reason to put it in a pk3 by itself is because it won't be sorted before addons (whereas pk3s listed in the `paksums` section will be). If it was sorted before other pk3s and a another pk3 had a mint-game.settings file, server and clients might load different mint-game.settings files.
 
 # addGameDir
 ioquake3 uses com_basegame, fs_basegame, and fs_game to add 1 to 3 game directories to the search path. Spearmint has only fs_game and loads up to 16 additional game directories from mint-game.settings in game directory set by fs_game (either in a pk3, .pk3dir, or unzipped).
