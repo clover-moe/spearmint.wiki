@@ -7,7 +7,7 @@ mint-game.settings should be put in a pk3 by itself and distributed with a game 
 
 The reason to put in a pk3 is so it's available for clients when connected to a pure server and allow it to be downloaded.
 
-The reason to put it in a pk3 by itself is because it won't be sorted before addons (whereas pk3s listed in the `paksums` section will be). If it was sorted before other pk3s and a another pk3 had a mint-game.settings file, server and clients might load different mint-game.settings files.
+The reason to put it in a pk3 by itself is because it won't be sorted before addons (whereas pk3s listed in the `paksums` section will be). If it was sorted before other pk3s and a another pk3 had a mint-game.settings file, pure server and clients might load different mint-game.settings files.
 
 # addGameDir
 ioquake3 uses com_basegame, fs_basegame, and fs_game to add 1 to 3 game directories to the search path. Spearmint has only fs_game and loads up to 16 additional game directories from mint-game.settings in game directory set by fs_game (either in a pk3, .pk3dir, or unzipped).
