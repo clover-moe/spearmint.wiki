@@ -64,7 +64,8 @@ Spearmint is based on ioquake3 and also contains code from;
 * [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/) - Thilo Schulz
 * NetRadiant's q3map2 - Rudolf Polzer
 * OpenArena - OpenArena contributors
-* Xreal - Robert Beckebans
+* OpenMoHAA - OpenMoHAA contributors
+* Xreal (triangle mesh collision) - Robert Beckebans
 
 ## Game Support
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
