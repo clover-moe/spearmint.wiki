@@ -35,7 +35,8 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Partial support for RTCW's MDS and ET's MDM/MDX models. (Missing torso frame/axis control.)
   * Partial support for SoF2/JK2/JA BSP levels. (Missing light styles support.)
   * Partial support for FAKK/Alice BSP levels. (Missing new lighting system support.)
-  * Partial support for Elite Force 2 BSP levels. (Terrain is supported. Missing DDS texture support and lighting system support.)
+  * Partial support for Elite Force 2 BSP levels. (Missing DDS texture support and lighting system support.)
+  * Partial support for MoHAA BSP levels. (Missing light grid, dynamic lights, terrain, static models.)
 
 ### model info/rendering
 
