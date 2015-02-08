@@ -1,6 +1,6 @@
 **Spearmint** is a fork of [ioquake3](https://github.com/ioquake/ioq3) with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
 
-Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos (game recordings) for any game.
+Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, there is still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos (game recordings) for any game.
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
@@ -47,7 +47,7 @@ Also see [[Features Overview|Features]].
 - [[New Sounds]] -- Information about sounds new games might want to add.
 
 ## License
-Spearmint is licensed under a [modified version of the GNU GPLv3](https://github.com/zturtleman/spearmint/blob/master/COPYING.txt#L625) (or at your option, any later version), the license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
+Spearmint is licensed under a [modified version of the GNU GPLv3](https://github.com/zturtleman/spearmint/blob/master/COPYING.txt#L625) (or at your option, any later version). The license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
 
 ## Credits
 
@@ -76,9 +76,9 @@ Tremulous, World of Padman, Smokin' Guns, Q3Rally, OpenArena, RTCW, and Wolf: ET
 
 ### Playable games
 * Quake 3, Team Arena. See [mint-arena](https://github.com/zturtleman/mint-arena).
-* Turtle Arena / Extraordinary Beat X. See [TA](https://github.com/Turtle-Arena/turtle-arena-code), [EBX](https://github.com/Extraordinary-Beat-X/ebx-code).
+* Turtle Arena. See [TA](https://github.com/Turtle-Arena/turtle-arena-code)
 
-### Semi-useable
+### Semi-usable
 You're probably not going to have much fun playing it, but it _sort of_ works.
 
 * Elite Force. See [mint-voyager](https://github.com/zturtleman/mint-voyager).
@@ -88,7 +88,7 @@ Lightly modified Q3 code for testing map and shader compatibility.
 
 * RTCW and ET maps are tested using [mint-arena](https://github.com/zturtleman/mint-arena).
 * SoF2, JK2, JA. See [mint-helix](https://github.com/zturtleman/mint-helix).
-* FAKK, Alice. See [mint-metal](https://github.com/zturtleman/mint-metal).
+* FAKK, Alice, EF2. See [mint-metal](https://github.com/zturtleman/mint-metal).
 
 ## Engine Feature Support
 Game | All Needed Features | Lacking Areas | Status
@@ -102,7 +102,7 @@ Turtle Arena / Extraordinary Beat X | yes | none | Complete
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support (missing torso control), some new system calls
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support (missing torso control), some new system calls
-World of Padman       | no | renderer, client/server, botlib | Added new WoP VM API calls for VoIP, missing Ogg Theora playback, also [#183](https://github.com/zturtleman/spearmint/issues/183), [#184](https://github.com/zturtleman/spearmint/issues/184), and [#185](https://github.com/zturtleman/spearmint/issues/185). Missing botlib aas debugging changes, not required to play though.
+World of Padman       | no | renderer, client, botlib | Added new WoP VM API calls for getting VoIP info, missing Ogg Theora playback, also <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and [#185](https://github.com/zturtleman/spearmint/issues/185). Missing botlib aas debugging changes, not required to play though.
 Smokin' Guns          | no | need to fully review the code | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing MP3 support and rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
 Soldier of Fortune II (MP) | no | all | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
@@ -111,3 +111,4 @@ Jedi Academy (MP)     | no | all | Same status as Jedi Outcast.
 Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
 American McGee's Alice | no | unsure | Added a few shader related things. (Same BSP format as FAKK.) Low priority.
 Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
+Medal of Honor: Allied Assault | no | unsure | Added partial BSP format support. Low priority.
