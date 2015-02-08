@@ -22,7 +22,7 @@ trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
 trap_S_QueueStreamingSound( 0, "music/sonic1.wav", 1.0f );
 ```
 
-You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks. Also see [another example](https://github.com/zturtleman/mint-arena/compare/example/music-playlist).
+You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks. Also see [another example](https://github.com/zturtleman/mint-arena/compare/master...example/music-playlist_stream-queue).
 ```c
 // global variables
 int backgroundTrack;
