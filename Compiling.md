@@ -39,13 +39,6 @@ See turtle-arena-code README for how to build and run it.
   * Code: [turtle-arena-code](https://github.com/Turtle-Arena/turtle-arena-code)
   * Data: [turtle-arena-data](https://github.com/Turtle-Arena/turtle-arena-data)
 
-###Extraordinary Beat X
-
-EBX (based on Turtle Arena) is unplayable due to lack of player models (the client errors on level load). Very exciting, yes. ._.
-
-  * Code: [ebx-code](https://github.com/Extraordinary-Beat-X/ebx-code)
-  * Data: [ebx-data](https://github.com/Extraordinary-Beat-X/ebx-data)
-
 ##GNU/Linux
 Install the libSDL2 development and runtime packages for your distro.
 
@@ -55,10 +48,11 @@ Run `make`.
 Binaries will be in `build/release-linux-ARCHNAME/`.
 
 ##Mac OS X
-###Terminal
-####App Bundle
-Build Universal Bundle: *Recommend to build on Mac OS X 10.6 with 10.5 SDK installed.*
+###App Bundle
+Build Universal Bundle:
 * Run `./make-macosx-ub.sh`
+
+For maximum compatibility (with older OS X versions), it is recommend to build on Mac OS X 10.6 with 10.5 SDK installed.
 
 App will be in `build/release-darwin-ub/`
 
@@ -69,7 +63,7 @@ Build single platform .app bundle:
 
 App will be in `build/release-darwin-ARCHNAME/`
 
-####Unpackaged
+###Unpackaged
 * Run `make`
 
 Binaries will be in `build/release-darwin-x86/` (x86 or x86_64 Mac) or `build/release-darwin-ppc/` (PowerPC Mac).
@@ -77,11 +71,19 @@ Binaries will be in `build/release-darwin-x86/` (x86 or x86_64 Mac) or `build/re
 You'll need to copy the SDL runtime DYLIB from `code/libs/macosx/` into the directory containing the client (i.e., `build/release-darwin-*/`) to be able to run it.
 
 ##Windows
-MSYS (a command line shell) is the recommended build method.
+Building on Windows is a bit rough. It's possible, but not really a great experience.
 
 ###mingw-w64
-  * Using MSYS; Change to the top-directory of the source code, then run `make`
-  * Using Cygwin; Change to the top-directory of the source code, then run `make PLATFORM=mingw32`
+The mingw-w64 compiler(s) can be used to compile the engine. A side-note; somewhat contrary to it's name, it supports 32 and 64 bit. As far as I know there is not a main way to install *mingw-w64* (and there are multiple versions). There are distribution (MSYS, Cygwin) that contain the compiler, a shell (terminal/command-prompt), and other needed tools (e.g. make, ld). There are also standalone mingw-w64 downloads, which I haven't figured out how to use.
+
+You may be able to compile using *MSYS*, though I have tested it for a long time.
+
+Compiling is known to work using *Cygwin*. Which is a GNU/Linux-like environment. I do not find it ideal for recommending to non-GNU/Linux users but it's the only working way I know of at this time. For a detailed guide for installing/setting up Cygwin see [ioquake3 Cygwin guide](http://community.ioquake.org/t/how-to-build-ioquake3-using-cygwin/223/2) (which also applies to Spearmint).
+
+  * Install Cygwin with packages as described in the guide.
+  * Open Cygwin terminal
+  * Run `git clone https://github.com/zturtleman/spearmint.git`
+  * Change to the top-directory of the source code (run `cd spearmint`), then run `make ARCH=x86` (32 bit) or `make ARCH=x86_64` (64 bit)
 
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
