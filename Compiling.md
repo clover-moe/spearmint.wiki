@@ -76,14 +76,14 @@ Building on Windows is a bit rough. It's possible, but not really a great experi
 ###mingw-w64
 The mingw-w64 compiler(s) can be used to compile the engine. A side-note; somewhat contrary to it's name, it supports 32 and 64 bit. As far as I know there is not a main way to install *mingw-w64* (and there are multiple versions). There are distribution (MSYS, Cygwin) that contain the compiler, a shell (terminal/command-prompt), and other needed tools (e.g. make, ld). There are also standalone mingw-w64 downloads, which I haven't figured out how to use.
 
-You may be able to compile using *MSYS*, though I have tested it for a long time.
-
 Compiling is known to work using *Cygwin*. Which is a GNU/Linux-like environment. I do not find it ideal for recommending to non-GNU/Linux users but it's the only working way I know of at this time. For a detailed guide for installing/setting up Cygwin see [ioquake3 Cygwin guide](http://community.ioquake.org/t/how-to-build-ioquake3-using-cygwin/223/2) (which also applies to Spearmint).
 
   * Install Cygwin with packages as described in the guide.
   * Open Cygwin terminal
   * Run `git clone https://github.com/zturtleman/spearmint.git`
-  * Change to the top-directory of the source code (run `cd spearmint`), then run `make ARCH=x86` (32 bit) or `make ARCH=x86_64` (64 bit)
+  * Change to the top-directory of the source code (run `cd spearmint`), then run `make ARCH=x86` (32 bit) or `make ARCH=x86_64` (64 bit).
+
+Alternatively it may be possible to compile using *MSYS*, though I have not tested it for a long time. Compiling is the same as using Cygwin, you run `make ARCH=x86` (32 bit) or `make ARCH=x86_64` (64 bit).
 
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
