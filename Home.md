@@ -4,6 +4,10 @@ Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle
 
 Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
 
+## Download
+
+Pre-built packages for Windows, GNU/Linux, and Mac OS X are available at the [Spearmint website](http://spearmint.pw).
+
 ## Discuss
   * IRC: http://webchat.freenode.net/?channels=#spearmint
   * Forum: https://groups.google.com/forum/#!forum/spearmint-engine
@@ -19,14 +23,6 @@ Changes are still being made that affect the VM APIs and network compatibility. 
   * Additional [[shader|Shaders]] keywords.
 
 Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
-
-## Current Focus
-Side-tracked on RTCW/ET/SoF2/JK2/JA/FAKK/Alice/EF2/etc support.
-
-March 15 2014: I'll probably get back to these soon.
-
-  * Finalize VM API for future backward compatibility.
-  * Things at https://github.com/zturtleman/spearmint/issues?milestone=5&state=open
 
 ## Documentation
 * [[Compiling and running|Compiling]]
