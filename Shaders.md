@@ -609,6 +609,14 @@ endif
 }
 ```
 
+### fog (Origin: RTCW)
+
+Usage: `fog on` enables fogging the stage if the shader specifies `noFog`. `fog off` disables fogging the stage if the shader specifies `noFog` (which is the default behavior anyway). Spearmint does not support all possible use cases, see below.
+
+In RTCW `fog on` is used to work around OpenGL fog color being applying to each stage, which can build up if there are multiple blended layers. Typical usage is to add the general directive `noFog` to the shader and then add `fog on` to the base stage and (if it exists) the lightmap stage.
+
+Spearmint uses software fogging that is not applied on a per-stage basis. So if any stage has 'fog on', there will be fog coloring added after all stages are rendered. This means the RTCW work around is not needed, but unfortunately also prevents only fogging some stages. Setting `r_useGlFog` cvar to  `1` enables RTCW-like per-stage fogging, but fogParms (fog blocks) are buggy and it's currently only available in OpenGL1 renderer.
+
 ## Waveform Types
 
 ### Noise (Origin: Elite Force)
