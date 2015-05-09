@@ -6,7 +6,25 @@ For quake3/q3map2 features see [shader manual at robotrenegade.com](http://q3map
 
 If a keyword says "UNIMPLEMENTED", it means the keyword is suppose to do something but Spearmint just ignores it. Not that the original game did not implement it.
 
-## Syntax
+## Notable renderer changes
+
+Not strictly speaking related to shader files, but possibly useful to know.
+
+### Bmodels are Fogged (Origin: RTCW)
+
+Brush models (func_static, movers, etc) are now fogged.
+
+### Support for dynamic Bmodel customShader (Origin: RTCW)
+
+Setting refEntity_t::customShader on brush models now forces all shaders to the custom shader.
+
+### Marks on Bmodels (Origin: ET / Spearmint)
+
+Bullet/explosion marks and player shadow blob are now added on bmodels.
+
+
+
+## Shader Syntax
 
 Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK, Alice, MoHAA, and EF2 do not use them, so in Spearmint they are optional. I'm not sure if q3map2 supports not using parentheses, so probably best to use them.
 
@@ -146,6 +164,8 @@ Do not apply fog effect to shader.
 
 Usage: `noFog`
 
+Also see `fog on` stage directive.
+
 ### fogParms (Origin: Q3A, changed by WolfET, extended by Spearmint)
 
 Fog volume using exponential or linear fog.
@@ -170,7 +190,7 @@ If the last value is less than or equal to 1, it is the density for exponential 
 
 Note: Another option for adding global fog is to use "_fog" or "fog" key set to a global fog shader name in worldspawn which q3map2 turns into global fog in the BSP. Fogvars seems simpler to use, ET style global fog is fully supported for ET map compatibility however.
 
-As far as I know, there are no benefits for using ET style global fog in Spearmint. Apparently it was easier to add global fog for ET in q3map2 than in the engine. Spearmint adds a fake global fog for maps using fogvars, so the result is the same. fogvars in RTCW/ET use OpenGL fogging, whereas in ET style global fog was software. Both are software in Spearmint, using the ET code.
+As far as I know, there are no benefits for using ET style global fog in Spearmint. Apparently it was easier to add global fog for ET in q3map2 than in the engine. Spearmint adds a fake global fog for maps using fogvars, so the result is the same. fogvars in RTCW/ET use OpenGL fogging, whereas in ET style global fog was software. Both are software in Spearmint, based on the ET code.
 
 ### viewfogvars (Origin: Spearmint)
 
@@ -180,7 +200,7 @@ Usage: `viewfogvars ( <red> <green> <blue> ) <density <= 1 or depth for opaque >
 
 red/green/blue should be in range of 0.0 to 1.0.
 
-If the last value is 0, the value from the global fog is used (allowing just the color to be changed). If map has no global fog, than viewfog will have no effect either.
+If the last value is 0, the value from the global fog is used (allowing just the color to be changed). If map has no global fog, then view fog will have no effect either.
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
@@ -192,7 +212,7 @@ Usage: `waterfogvars ( <red> <green> <blue> ) <density <= 1 or depth for opaque 
 
 red/green/blue should be in range of 0.0 to 1.0.
 
-New in Spearmint (there are TODOs for this in RTCW): If the last value is 0, the value from the global fog is used (allowing just the color to be changed). If map has no global fog, than viewfog will have no effect either.
+New in Spearmint (there are TODOs for this in RTCW): If the last value is 0, the value from the global fog is used (allowing just the color to be changed). If map has no global fog, then water fog will have no effect either.
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
@@ -205,9 +225,11 @@ Usage: `skyfogvars ( <red> <green> <blue> ) <density>`
 
 red/green/blue/density should be in range of 0.0 to 1.0.
 
-Note: In RTCW (and Spearmint) last parsed skyfogvars effects all sky shaders used in the map.
+Unlike other *fogvars* settings, linear fog (value more > 1) is not support for sky because it's "infinity far away" so linear fog would just be a solid color.
 
-### implicitMap (Origin: WolfET)
+Note: In RTCW (and Spearmint) the last parsed skyfogvars effects all sky shaders used in the map.
+
+### implicitMap (Origin: ET)
 
 For simple opaque shaders, use for images that are opaque.
 
@@ -226,7 +248,7 @@ textures/path/to/cool
 }
 ```
 
-### implicitMask (Origin: WolfET)
+### implicitMask (Origin: ET)
 
 For simple masked shaders, use for images that you want to see alpha 128 to 255.
 
@@ -258,7 +280,7 @@ textures/path/to/coolness
 }
 ```
 
-### implicitBlend (Origin: WolfET)
+### implicitBlend (Origin: ET)
 
 For simple transparent shaders, use for images that you want to see full alpha (0 to 255).
 
@@ -268,11 +290,13 @@ Usage
 
 The usage examples for implicitMask should work for implicitBlend too.
 
-### distancecull (Origin: WolfET)
+A notable difference compared to using a stage with `blendFunc blend` (or any other blend function) is that `implicitBlend` enables `depthwrite`. This tells OpenGL not to draw any pixels behind the shader. So depending the order things are drawn in it might not be possible to see things through the transparent part of the shader.
 
-distancecull is used for foliage.
+### distanceCull (Origin: ET)
 
-Usage: `distancecull <opaque distance> <transparent distance> <alpha threshold>`
+distanceCull is used for foliage.
+
+Usage: `distanceCull <opaque distance> <transparent distance> <alpha threshold>`
 
 ### force32bit (Origin: FAKK)
 UNIMPLEMENTED. Keyword is ignored.
@@ -334,6 +358,8 @@ Make surface glow.
 
 It is ignore by Spearmint. Q3 has it in shaders that aren't used. FAKK has it in shaders that are used.
 
+I think it was used to allow fog shaders without any stages to load without error, and (in Q3 at least) replaced with checking if `surfaceParm fog` is specified.
+
 ### surfaceLight (Origin: FAKK)
 `surfaceLight <value>`
 
@@ -372,7 +398,7 @@ It's possible to see backside of `spriteGen oriented` and `spriteGen parallel_or
 
 ## Stage Directives
 
-These are useable inside shader stages.
+These are usable inside shader stages.
 
 ### map (Origin: Q3, extended by RTCW/ET/Spearmint)
 
@@ -443,7 +469,7 @@ It's the same as clampAnimMap, expect it stays at the last image instead of loop
 
 Usage: `oneshotClampAnimMap <speed> <image1> [image2] ... [image64]`
 
-### lightmap (Origin: WolfET, extended by Spearmint)
+### lightmap (Origin: ET, extended by Spearmint)
 
 Usage: `lightmap <string>`
 
@@ -539,10 +565,10 @@ Alternate name for `alphaGen entity`.
 Alternate name for `alphaGen vertex`.
 
 ### alphaGen skyAlpha (Origin: FAKK)
-Use refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha.
+Use refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha or set by scripting, allowing dynamically changing the alpha of one of the sky layers.
 
 ### alphaGen oneMinusSkyAlpha (Origin: FAKK)
-Use one minus refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha.
+Use one minus refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha or set by scripting, allowing dynamically changing the alpha of one of the sky layers.
 
 ### depthmask (Origin: FAKK)
 Alternate name for `depthwrite`.
@@ -553,7 +579,8 @@ Currently it sets shader as a sky (skyParms also does). I don't know what it doe
 Spearmint skybox rendering is done by rendering skybox and then world with RDF_NOSKY (disables drawing surfaces with surfaceparm sky). Not sure 'portalsky' is needed. RTCW makes due without it. I got portal sky in fakkhouse map working when ignoring the 'portalsky' keyword.
 
 ### noDepthTest (Origin: FAKK)
-Disables GL_DEPTH_TEST.
+
+Disables GL_DEPTH_TEST. Always draws on top of everything else, even if other things are closer.
 
 ### nomipmaps (Origin: FAKK)
 
