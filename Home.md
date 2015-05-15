@@ -2,7 +2,12 @@
 
 Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, there is still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos (game recordings) for any game.
 
-Changes are still being made that affect the VM APIs and network compatibility. Eventually they will be finalized.
+New Spearmint *0.X* releases will likely break VM and demo compatibility with previous releases.
+
+## Git branches
+
+* [`master` branch](https://github.com/zturtleman/spearmint) is compatible with Spearmint 0.1.
+* [`devil` branch](https://github.com/zturtleman/spearmint/tree/devil) is for Spearmint 0.2 development ([devil](http://kazenokaze.deviantart.com/art/Devil-Homura-469621300)-op-[mint](https://www.youtube.com/watch?v=9S39YCKVxgI)).
 
 ## Download
 
