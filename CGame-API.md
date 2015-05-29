@@ -87,6 +87,12 @@ New method of setting it:
 
     ref->shaderTime = cg.time;
 
+### refEntity_t customShader
+
+Like in RTCW, customShader can be used on brush models (func_static, etc).
+
+Spearmint ([git master / 0.2](https://github.com/zturtleman/spearmint/commit/d6c9a94d56eee5d275c733b2b28d5a317963809d)) made it so that if customSkin and customShader are used; the surface will only be rendered if skin does not disable it using "nodraw" shader. This makes it so that if a player model has meshes hidden for some skins, they will only have quad damage effect if the skin has them enabled. Using customSkin 0 will use the customShader on all surfaces.
+
 ### Ambient Light
 
 In Quake 3, ambient light is added to every model that is drawn. In RTCW there is refEntity_t::hilightIntensity and RF_MINLIGHT. EF, ET, JK2/JA SP and MP have different ways as well. In Spearmint it's controlled using refEntity_t::ambientLight[3], RF_CONST_AMBIENT, and RF_NO_DIRECTED_LIGHT. See [[Research:refEntity_t Lighting Control]] for more details and game specific examples.
