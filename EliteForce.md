@@ -8,13 +8,13 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
   * There is an ioq3 patch for libmad support. Not planning to add before MP3 is free to use. Maybe in 2017?
 
 * Quite a few new refEntity_t types (RT_*), see tr_surface.c in iostvef patch.
-  * ZTM: I'm planning to add support for putting these in cgame. See [issue 168](https://github.com/zturtleman/spearmint/issues/168).
+  * Planning to add support for putting these in cgame if possible. See [issue 168](https://github.com/zturtleman/spearmint/issues/168).
 
 ## Porting Notes
 
 These don't require changes to the Spearmint Engine.
 
-* Can change default value using [[gameconfig.txt]]
+* Can change default value using [[mint-game.settings|Mint Game Settings]]
 ```
 +#ifdef ELITEFORCE
 +	cl_maxpackets = Cvar_Get ("cl_maxpackets", "43", CVAR_ARCHIVE );
@@ -66,7 +66,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +#endif
 ```
 
-* RegisterShader3D(name) is the same as trap_R_RegisterShaderEx(name, LIGHTMAP_NONE, qtrue/*mipmap*/); in Spearmint. CG_CVAR_SET_NO_MODIFY just returns 0, so just remove or add dummy function.
+* `trap_R_RegisterShader3D(name)` is the same as `trap_R_RegisterShaderEx(name, LIGHTMAP_NONE, qtrue/*mipmap*/);` in Spearmint. CG_CVAR_SET_NO_MODIFY just returns 0, so just remove or add dummy function.
 ```
 +        CG_R_REGISTERSHADER3D,  //59
 +        CG_CVAR_SET_NO_MODIFY,  // 60 // ZTM: just returns 0 in iostvef
@@ -76,7 +76,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +	case CG_CVAR_SET_NO_MODIFY:
 +		return qfalse;
 ```
-* Can do in CGame VM.
+* Can handle start background track change in CGame VM if needed.
 ```
  	case CG_S_STARTBACKGROUNDTRACK:
 -		S_StartBackgroundTrack( VMA(1), VMA(2) );
@@ -118,7 +118,7 @@ trap_R_AddRefEntityToScene( &doorbox );
 +
 ```
 
-* Add wrapper in gamecode or fix code depending on this, since we won't run original qvms
+* Add wrapper in gamecode or fix code depending on this, since the original qvms won't be run.
 ```
 +#ifdef ELITEFORCE
 +	// obviously Raven fucked this up. They seem to expect a SURF_NOIMPACT flag if the trace
@@ -146,7 +146,7 @@ trap_R_AddRefEntityToScene( &doorbox );
  		SCR_DrawPic( 0, 0, SCREEN_WIDTH, y, cls.consoleShader );
 ```
 
-* Dummy sound. Set in Spearmint's gameconfig.txt.
+* Dummy sound. Set in Spearmint's mint-game.settings.
 ```
 +#ifdef ELITEFORCE
 +		S_Base_RegisterSound("sound/null.wav", qfalse); // Eliteforce specific sound.
@@ -165,9 +165,9 @@ trap_R_AddRefEntityToScene( &doorbox );
 
 ## iostvef Difference Notes
 
-Changes that don't seem to be present in Elite Force and were not included in Spearmint (as it, at least).
+Changes that don't seem to be present in Elite Force and were not included in Spearmint (as is, at least).
 
-* The increased defines below basically allow each patch aka grid surface to be four times as big. Seems harmless, uses more memory though. Given that JA has the same values as Q3, I'm assuming EF does as well (which could be a wrong assumption). The EF maps all load with the lower Q3/JA value (on Linux x86_64 at least). Why increase them? From forum posts online for various id Tech 3 games, Mac PPC would create more patch planes than Windows x86, resulting in Mac PPC players being unable to play some maps. (I haven't tested the official EF maps on PPC to see if it's needed.) This doesn't seem like the best solution as mappers will just make bigger patches and we'll end up with the same issue, right?
+* The increased defines below basically allow each patch aka grid surface to be four times as big. Seems harmless, uses more memory though. Given that JA has the same values as Q3, I'm assuming EF does as well (which could be a wrong assumption). The EF maps all load with the lower Q3/JA value on Linux x86_64. Why increase them? From forum posts online for various id Tech 3 games, Mac PPC would create more patch planes than Windows x86, resulting in Mac PPC players being unable to play some maps. (I haven't tested the official EF maps on PPC to see if it's needed.) This doesn't seem like the best solution as mappers will just make bigger patches and we'll end up with the same issue, right?
   * I'm currently disinclined to increase these unless there are official proprietary maps for an id Tech 3 game that need them increased.
   * I think the real issue would be solved by having the map compiler generate and save the planes and grid info (which means needing a new map format though).
 
