@@ -98,17 +98,17 @@ Quake III Arena       | yes | none | Complete (inherited from ioquake3)
 Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
 [[OpenArena]] 0.8.8   | yes | none | Complete (based on Debian ioq3 patches)
 Q3Rally (Standalone)  | yes | none | Complete
+Turtle Arena          | yes | none | Complete
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
-Turtle Arena / Extraordinary Beat X | yes | none | Complete
+World of Padman       | yes | client, botlib | Missing Ogg Theora playback for intro video and botlib aas debugging changes. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
 [[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support (missing torso control), some new system calls
 [[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support (missing torso control), some new system calls
-World of Padman       | no | renderer, client, botlib | Added new WoP VM API calls for getting VoIP info, missing Ogg Theora playback, also <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and [#185](https://github.com/zturtleman/spearmint/issues/185). Missing botlib aas debugging changes, not required to play though.
 Smokin' Guns          | no | need to fully review the code | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing MP3 support and rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
-Soldier of Fortune II (MP) | no | all | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
-Jedi Outcast (MP)     | no | all | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
-Jedi Academy (MP)     | no | all | Same status as Jedi Outcast.
+Soldier of Fortune II (MP) | no | unsure | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
+Jedi Outcast (MP)     | no | unsure | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
+Jedi Academy (MP)     | no | unsure | Same status as Jedi Outcast.
 Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
 American McGee's Alice | no | unsure | Added a few shader related things. (Same BSP format as FAKK.) Low priority.
 Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
