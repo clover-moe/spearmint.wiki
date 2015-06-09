@@ -13,5 +13,4 @@ EnemyTerritory is a union of RTCW SP/MP, plus new stuff. This page tracks featur
 
 ## Renderer
 * Missing API for setting MDM/MDX (ET player body model) torso axis and animation frame/oldframe/backlerp.
-* Vertexlight ball dlight support -- the way ET does dlights.
-  * Added to GL1, but not GL2. Not available to CGame yet.
+* Vertexlight ball dlight support -- the way ET does dlights (available in devil branch for Spearmint 0.2)
