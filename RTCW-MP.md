@@ -14,7 +14,7 @@ I'm not sure if I want to add these. Translation support should use gettext, not
   * Used by searchlights on mp_dam (in game of the year map pack) and SP.
 
 ## Modified CGame API calls
-* trap_S_AddLoopingSound in RTCW does not use entityNum, allowing adding looping sounds for flame chunk which do not have individual server entities.
+* trap_S_AddLoopingSound in RTCW does not use entityNum, allowing adding looping sounds for flame chunks which do not have individual server entities.
 
 ## Missing API calls that are only used by SP?
 * trap_S_GetVoiceAmplitude (not used in MP, used in SP)
@@ -22,7 +22,7 @@ I'm not sure if I want to add these. Translation support should use gettext, not
 * Missing some bot system calls (only needed for SP, MP doesn't have bots)
 
 ## Renderer
-* Custom dlight shaders (added engine support added, not exposed to cgame yet)
+* Custom dlight shaders (available in devil branch for Spearmint 0.2)
 * Missing API for setting MDS (e.g. player model) torso axis and animation frame/oldframe/backlerp.
 * Some stuff from tr_types.h
   * REFLAG_FORCE_LOD. Use low level of detail (used for MDS models only). It's used when player entity is on fire. I think it might be for visual effect, not performance, but I'm not sure.
@@ -49,7 +49,6 @@ I don't think these are needed, but might find out otherwise when the game or mo
   * No shaders in RTCW SP/MP use this. It allows specifying a direction for environment mapping using refEntity_t::fireRiseDir. It is slightly different than the regular environment mapping which calculates direction based on dir between viewOrigin and each vertex.
 * `tcMod swap` aka TMOD_SWAP
   * Used by one shader in RTCW SP/MP `lightningkca`, but it's images "ui/assets/blu0[1-8].tga" don't exist and probably isn't loaded.
-  * iortcw rend2 doesn't support it (parses it, but doesn't do anything with it).
 
 ## Port notes
 * Console background needs to be changed for RTCW-MP in CGame VM.
