@@ -28,14 +28,14 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
 
 ### data formats
 
-  * Support for RTCW/ET BSP levels.
+  * Support for RTCW, ET, and Dark Salvation BSP levels.
   * Support for RTCW/ET MDC models.
   * Support for FAKK/Alice .ftx (fakk texture) images.
-  * Support for Dark Salvation BSP levels.
+  * Support for [DDS images](https://en.wikipedia.org/wiki/DirectDraw_Surface), uncompressed and DXTn. Used by Elite Force 2.
   * Partial support for RTCW's MDS and ET's MDM/MDX models. (Missing torso frame/axis control.)
   * Partial support for SoF2/JK2/JA BSP levels. (Missing light styles support.)
-  * Partial support for FAKK/Alice BSP levels. (Missing new lighting system support.)
-  * Partial support for Elite Force 2 BSP levels. (Missing DDS texture support and lighting system support.)
+  * Partial support for FAKK/Alice BSP levels. (Missing lighting system support.)
+  * Partial support for Elite Force 2 BSP levels. (Missing lighting system support.)
   * Partial support for MoHAA BSP levels. (Missing light grid, dynamic lights, terrain, static models.)
 
 ### model info/rendering
