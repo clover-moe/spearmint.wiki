@@ -117,7 +117,7 @@ If you want to continue to use the "your team" and "enemy team" sounds, I recomm
 					} else {
 #ifdef MISSIONPACK
 if (cgs.gametype == GT_1FCTF)
-	CG_AddBufferedSound( cgs.media.redTeamTookTheFlagSound );
+	CG_AddBufferedSound( cgs.media.blueTeamTookTheFlagSound );
 else
 #endif
 CG_AddBufferedSound( cgs.media.redTeamTookBlueFlagSound );
@@ -132,7 +132,7 @@ If you do not want to continue to use the "your team" and "enemy team" sounds (w
 					} else {
 #ifdef MISSIONPACK
 						if (cgs.gametype == GT_1FCTF)
-								CG_AddBufferedSound( cgs.media.redTeamTookTheFlagSound );
+								CG_AddBufferedSound( cgs.media.blueTeamTookTheFlagSound );
 						else
 #endif
 						CG_AddBufferedSound( cgs.media.redTeamTookBlueFlagSound );
@@ -145,11 +145,16 @@ If you find specifying the flag color in CTF unnecessary, feel free to do this:
 					/** if this player picked up the flag then a sound is played in CG_CheckLocalSounds **/
 					if (localHasBlue || localHasNeutral) {
 					} else {
+#ifdef MISSIONPACK
+						if (cgs.gametype == GT_1FCTF)
+								CG_AddBufferedSound( cgs.media.blueTeamTookTheFlagSound );
+						else
+#endif
 						CG_AddBufferedSound( cgs.media.redTeamTookTheFlagSound );
 					}
 ```
 
-Remember to update GTS_BLUE_TAKEN to match the changes to GTS_RED_TAKEN. (Using blueTeamTookTheFlagSound and blueTeamTookRedFlagSound.)
+Remember to update GTS_BLUE_TAKEN to match the changes to GTS_RED_TAKEN. (Using redTeamTookTheFlagSound and blueTeamTookRedFlagSound.)
 
 ### Conclusion
 
