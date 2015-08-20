@@ -164,6 +164,7 @@ I've hardly reviewed SP, this section will only note additions/changes from RTCW
 
 * Savegames (loadgame and savegame commands in server, Turtle Arena moved them to game and ui VM.)
 ** ZTM: Turtle Arena has code based on RTCW for savegames in game and ui. No engine changes are needed.
+** ZTM: TODO: Hmm, actually save games in RTCW change/set sv.time when quick-loading (on same map) and restoring in middle of level. So game needs a system call to set sv.time it seems.
 
 ====New game to server calls====
 * G_BOT_ALLOCATE_CLIENT (has modified argument list, takes clientNum for restoring bots from save games)
