@@ -394,6 +394,9 @@ spriteGen tells engine how to render the sprite.
 
 It's possible to see backside of `spriteGen oriented` and `spriteGen parallel_oriented`. It's probably use `cull twosided` with them.
 
+### deformVertexes (Origin: Q3, extended by RTCW)
+
+RTCW added special handling for negative frequency to only affect Z, either using model's up axis or refEntity_t::fireRiseDir rotated by model axis.
 
 
 ## Stage Directives
@@ -552,8 +555,12 @@ Alternate name for `rgbGen const`.
 ### rgbGen fromEntity (Origin: FAKK)
 Alternate name for `rgbGen entity`.
 
+This is what Spearmint does, I'm not sure this is what FAKK does.
+
 ### rgbGen fromClient (Origin: FAKK)
 Alternate name for `rgbGen vertex`.
+
+This is what Spearmint does, I'm not sure this is what FAKK does.
 
 ### alphaGen constant (Origin: FAKK)
 Alternate name for `alphaGen const`.
@@ -561,14 +568,29 @@ Alternate name for `alphaGen const`.
 ### alphaGen fromEntity (Origin: FAKK)
 Alternate name for `alphaGen entity`.
 
+This is what Spearmint does, I'm not sure this is what FAKK does.
+
 ### alphaGen fromClient (Origin: FAKK)
 Alternate name for `alphaGen vertex`.
+
+This is what Spearmint does, I'm not sure this is what FAKK does.
 
 ### alphaGen skyAlpha (Origin: FAKK)
 Use refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha or set by scripting, allowing dynamically changing the alpha of one of the sky layers.
 
 ### alphaGen oneMinusSkyAlpha (Origin: FAKK)
 Use one minus refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha or set by scripting, allowing dynamically changing the alpha of one of the sky layers.
+
+### alphaGen normalZFade (Origin: RTCW)
+`alphaGen normalzfade [max alpha] [dot min] [dot max]`
+
+Normal Z Fade allows controlling alpha based on the direction of the model's vertex's normal (direction).
+
+The alpha value is basically calculated by `max alpha` × entity alpha (set by refEntity_t::shaderRGBA) × value based on dot product of vertex normal and 'up direction'.
+
+The dot product is 1 when vertex normal the same direction as 'up direction' and -1 when facing the opposite direction. If the dot product is less than `dot min` or more than `dot max` then alpha of 0 is used. If the dot product is half way between `dot min` and `dot max` then full alpha is used and it fades to 0 as it reach `dot min` or `dot max`.
+
+The 'up direction' is rotated with the model axis of the refEntity_t, so rotating the model does not affect the fading. The 'up direction' can be set to any direction using refEntity_t::fireRiseDir (though fireRiseDir has not been added to Spearmint yet).
 
 ### depthmask (Origin: FAKK)
 Alternate name for `depthwrite`.
