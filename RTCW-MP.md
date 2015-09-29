@@ -23,23 +23,16 @@ I'm not sure if I want to add these. Translation support should use gettext, not
 
 ## Renderer
 * Custom dlight shaders (available in devil branch for Spearmint 0.2)
+* Missing fireRiseDir in refEntity_t for `alphaGen normalzfade` and negative deform wave frequency.
 * Missing API for setting MDS (e.g. player model) torso axis and animation frame/oldframe/backlerp.
 * Some stuff from tr_types.h
   * REFLAG_FORCE_LOD. Use low level of detail (used for MDS models only). It's used when player entity is on fire. I think it might be for visual effect, not performance, but I'm not sure.
   * RDF_SNOOPERVIEW makes lightmaps be replaced with white and disables dlights. Make it RDF_NOLIGHTMAPS and separately manually drop dlights in cgame? Also, is this actually used?
-  * fireRiseDir used for entity on fire by shader `alphaGen normalzfade`, negative deform wave frequency, and (unused) `tcGen firerisenv`.
 
 * refEntity_t::fadeStartTime and fadeEndTime fades RGBA, forces `blendfunc blend`, forces cull front.
   * This might be replaceable using RF_RGB_TINT/RF_FORCE_ENT_ALPHA and shaderRGBA.
   * However, it lacks forcing cull front and prevents the shader's rgbGen and alphaGen from being used (I'm not sure if that is important).
   * Maybe there should be RF_RGB_MOD and RF_ALPHA_MOD to scale instead of set the RGBA? (It would still interfere with rgbGen/alphaGen entity though.)
-
-* `alphaGen normalzfade [alpha] [z lower range] [z upper range]`
-  * Used by 10 shaders, notably entityOnFire and entityOnFire2.
-  * refEntity_t::fireRiseDir sets fade direction.
-
-* Negative deform wave frequency only effects Z using amount based on refEntity_t::fireRiseDir.
-  * Required for entityOnFire.
 
 ### Not required?
 I don't think these are needed, but might find out otherwise when the game or mods are ported.
