@@ -1,90 +1,115 @@
-Spearmint can be built on GNU/Linux, Mac OS X, and Windows.
-
-##General
 Spearmint only contains the engine code. You'll need game data and spearmint-compatible game code to use it.
 
-###Spearmint
-  * Get the engine source code, see [right column of master branch overview](https://github.com/zturtleman/spearmint/tree/master) or download a [zip](https://github.com/zturtleman/spearmint/zipball/master) or [tar](https://github.com/zturtleman/spearmint/tarball/master).
-  * Compile (using guides below).
-  * Setup a game to run, Quake 3 or Turtle Arena (see below).
-  * Run Spearmint.
+  * Get the engine source code.
+  * Compile the engine.
+    * [[GNU/Linux|Compiling#gnulinux]]
+    * [[Mac OS X|Compiling#mac-os-x]]
+    * [[Windows|Compiling#windows]]
+  * Setup a game to run, Quake 3 or Turtle Arena.
 
-###Quake 3
-Running Quake 3 using Spearmint;
+## Source code
+You can download the code using `git clone https://github.com/zturtleman/spearmint.git` so that it's easy to update the source code and create code patches or just download a [zip](https://github.com/zturtleman/spearmint/zipball/master) or [tar](https://github.com/zturtleman/spearmint/tarball/master) file. Git is recommended, but the other options are available.
 
-  * Code: [mint-arena](https://github.com/zturtleman/mint-arena) (direct download: [zip](https://github.com/zturtleman/mint-arena/zipball/master) or [tar](https://github.com/zturtleman/mint-arena/tarball/master)).
-  * Patch-Data: [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data) (direct download: [zip](https://github.com/zturtleman/spearmint-patch-data/zipball/master) or [tar](https://github.com/zturtleman/spearmint-patch-data/tarball/master)).
-  * Data: If you don't own Quake III Arena or Quake III: Team Arena you can buy them on [Steam](http://store.steampowered.com/sub/433/) (requires Windows or WINE to install).
+##Compiling
+###GNU/Linux
+Install git and libSDL2 development / runtime packages for your distro.
 
-Build spearmint. Build mint-arena. Get the patch data. Get the Q3 pk3s. Then setup the following file structure, Team Arena (missionpack) is optional.
-```
-spearmint_x86.exe (built from spearmint repo)
-spearmint-server_x86.exe (built from spearmint repo)
-mint-renderer-opengl1_x86.dll (built from spearmint repo)
-mint-renderer-opengl2_x86.dll (built from spearmint repo)
-baseq3
-baseq3/pak[0-8].pk3 (copy from your Q3A install)
-baseq3/mint-game_x86.dll (built from mint-arena)
-baseq3/mint-cgame_x86.dll (built from mint-arena)
-missionpack/
-missionpack/pak[0-3].pk3 (copy from your Q3: Team Arena install)
-missionpack/mint-game_x86.dll (built from mint-arena)
-missionpack/mint-cgame_x86.dll (built from mint-arena)
-```
+  * Open a terminal
+  * Get the source using `git clone https://github.com/zturtleman/spearmint.git`
+  * Change to directory where the Spearmint source code is, `cd spearmint`
+  * Run `make`
 
-###Turtle Arena
+Binaries will be in `build/release-linux-*/`.
 
-See turtle-arena-code README for how to build and run it.
+###Mac OS X
+Install git.
 
-  * Code: [turtle-arena-code](https://github.com/Turtle-Arena/turtle-arena-code)
-  * Data: [turtle-arena-data](https://github.com/Turtle-Arena/turtle-arena-data)
+  * Open Terminal.app
+  * Get the source with `git clone https://github.com/zturtleman/spearmint.git`
+  * Change to directory where the Spearmint source code is, `cd spearmint`
+  * Run `./make-macosx.sh x86` to create a app bundle.
 
-##GNU/Linux
-Install the libSDL2 development and runtime packages for your distro.
+If you're running Mac OS X 10.6.x and have the Mac OS X 10.5 developer SDKs for PPC, x86, x86_64 you can make a universal binary that is compatible with OS X 10.5 and newer OS X versions.
+  * Run `./make-macosx-ub.sh`
 
-###Terminal
-Run `make`.
+If you're running OS X 10.7 or newer you can build a x86 / x86_64 universal binary. It might not be compatible with versions of OS X older than yours. YMMV.
+  * Run `make ARCH=x86`
+  * Run `make ARCH=x86_64`
+  * Run `./make-macosx-app.sh release`
 
-Binaries will be in `build/release-linux-ARCHNAME/`.
+The App Bundle will be in `build/release-darwin-*/`
 
-##Mac OS X
-###App Bundle
-Build Universal Bundle:
-* Run `./make-macosx-ub.sh`
-
-For maximum compatibility (with older OS X versions), it is recommend to build on Mac OS X 10.6 with 10.5 SDK installed.
-
-App will be in `build/release-darwin-ub/`
-
-Build single platform .app bundle:
-* Run `./make-macosx.sh x86_64`
-* Run `./make-macosx.sh ppc`
-* Run `./make-macosx.sh x86`
-
-App will be in `build/release-darwin-ARCHNAME/`
-
-###Unpackaged
-* Run `make`
-
-Binaries will be in `build/release-darwin-x86/` (x86 or x86_64 Mac) or `build/release-darwin-ppc/` (PowerPC Mac).
-
-You'll need to copy the SDL runtime DYLIB from `code/libs/macosx/` into the directory containing the client (i.e., `build/release-darwin-*/`) to be able to run it.
-
-##Windows
-Building on Windows is a bit rough. It's possible, but not really a great experience.
-
-###mingw-w64
-The mingw-w64 compiler(s) can be used to compile the engine. A side-note; somewhat contrary to it's name, it supports 32 and 64 bit. As far as I know there is not a main way to install *mingw-w64* (and there are multiple versions). There are distribution (MSYS, Cygwin) that contain the compiler, a shell (terminal/command-prompt), and other needed tools (e.g. make, ld). There are also standalone mingw-w64 downloads, which I haven't figured out how to use.
-
-Compiling is known to work using *Cygwin*. Which is a GNU/Linux-like environment. I do not find it ideal for recommending to non-GNU/Linux users but it's the only working way I know of at this time. For a detailed guide for installing/setting up Cygwin see [ioquake3 Cygwin guide](http://community.ioquake.org/t/how-to-build-ioquake3-using-cygwin/223/2) (which also applies to Spearmint).
+###Windows
+For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake3 Cygwin guide](http://wiki.ioquake3.org/Building_ioquake3_on_Windows_-_cygwin).
 
   * Install Cygwin with packages as described in the guide.
   * Open Cygwin terminal
-  * Run `git clone https://github.com/zturtleman/spearmint.git`
-  * Change to the top-directory of the source code (run `cd spearmint`), then run `make ARCH=x86` (32 bit) or `make ARCH=x86_64` (64 bit).
+  * Get the source using `git clone https://github.com/zturtleman/spearmint.git`
+  * Change to directory where the Spearmint source code is, `cd spearmint`
+  * Run `make` to compile the engine for your Windows version (32 or 64 bit)
 
-Alternatively it may be possible to compile using *MSYS*, though I have not tested it for a long time. Compiling is the same as using Cygwin, you run `make ARCH=x86` (32 bit) or `make ARCH=x86_64` (64 bit).
+You can force 32 bit or 64 bit using `make ARCH=x86` or `make ARCH=x86_64`.
+
+Alternatively it may be possible to compile using *MSYS* instead of Cygwin, though I have not tested it for a long time. Compiling would be the same as using Cygwin.
 
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
-You'll need to copy the SDL runtime DLL from `code/libs/win32/` or `code/libs/win64/` into the directory containing the client (i.e., `build/release-mingw-*/`) to be able to run it.
+##Setup a game to run
+###Quake 3
+Running Quake 3 using Spearmint;
+
+You can either use the `baseq3` and `missionpack` data from the Spearmint 0.1 download, or compile the game code and download the patch data. If you don't own Quake III Arena or (optionally) Quake III: Team Arena you can buy them on [Steam](http://store.steampowered.com/sub/433/) (requires Windows or WINE to install).
+
+If you want to use the Spearmint 0.1 download data, copy the engine and data into the same directory.
+
+#### Get the game code
+For building the latest game code, continue following these directions. If you still have a terminal open from compiling Spearmint run `cd ..` to move to the parent directory. Otherwise open a terminal now.
+
+  * Get the [Spearmint Quake 3](https://github.com/zturtleman/mint-arena) source using `git clone https://github.com/zturtleman/mint-arena.git`
+    * Or a [zip](https://github.com/zturtleman/mint-arena/zipball/master) or [tar](https://github.com/zturtleman/mint-arena/tarball/master) file.
+  * Change to directory where the mint-arena source code is, `cd mint-arena`
+  * Run `make` to compile the game code.
+
+#### Get the Spearmint patch data
+Now you need to get the [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data)
+  * Run `cd ..` to move to the parent directory
+  * Get the patch data using `git clone https://github.com/zturtleman/spearmint-patch-data.git`
+    * Or a [zip](https://github.com/zturtleman/spearmint-patch-data/zipball/master) or [tar](https://github.com/zturtleman/spearmint-patch-data/tarball/master) file.
+
+#### Copy the Q3 data
+Copy your Quake III Arena `baseq3/pak[0-8].pk3` and (optionally) Team Arena `missionpack/pak[0-3].pk3` into `speamint-patch-data/baseq3` and `missionpack`.
+
+#### Run it
+Now there should be three directories (spearmint, mint-arena, and spearmint-patch-data) that are all in the same directory.
+
+To start the game run the following command, adjust for your architecture (x86 or x86_64).
+
+* GNU/Linux: `./spearmint/build/release-linux-x86/spearmint_x86 +set fs_cdpath "./spearmint-patch-data" +set fs_basepath "./mint-arena/build/release-linux-x86"`
+* Mac OS X: `./spearmint/build/release-darwin-x86/spearmint_x86 +set fs_cdpath "./spearmint-patch-data" +set fs_basepath "./mint-arena/build/release-darwin-x86"`
+* Windows `spearmint/build/release-mingw32-x86/spearmint_x86.exe +set fs_cdpath "spearmint-patch-data" +set fs_basepath "mint-arena/build/release-mingw32-x86"`
+
+It's probably helpful to put this into a `.sh` (shell script) or `.bat` (batch) file.
+
+If you're using Spearmint 0.1 instead of the latest version (from git or the linked zip/tar files) you'll need to copy the files from spearmint-patch-data into `mint-arena/build/release-*-*/` because fs_cdpath cvar did not exist.
+
+#### How to update
+Basic idea of how to update if use git to download the engine, game code, and patch data.
+
+```
+cd spearmint
+git pull
+Run the command you used to build Spearmint i.e., make
+cd ../mint-arena
+git pull
+make
+cd ../spearmint-patch-data
+git pull
+cd ..
+Run the game
+```
+
+###Turtle Arena
+See turtle-arena-code README for how to build and run it. It's basically the same as Quake 3 but with different game code and data repos.
+
+  * Game code: [turtle-arena-code](https://github.com/Turtle-Arena/turtle-arena-code)
+  * Data: [turtle-arena-data](https://github.com/Turtle-Arena/turtle-arena-data)
