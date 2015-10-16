@@ -22,7 +22,9 @@ Setting refEntity_t::customShader on brush models now forces all shaders to the 
 
 Bullet/explosion marks and player shadow blob are now added on bmodels.
 
+### Implicit 2D shaders can be used in 3D space (Origin: Spearmint)
 
+Images without an explicit shader that are registed as 2D (i.e., using `trap_R_RegisterShader()`) for item icons etc do not use depth test in Quake 3 so if draw in 3D world they're always visible. In Spearmint they use depth test like explicit shaders do by default.
 
 ## Shader Syntax
 
@@ -301,17 +303,22 @@ Usage: `distanceCull <opaque distance> <transparent distance> <alpha threshold>`
 ### force32bit (Origin: FAKK)
 UNIMPLEMENTED. Keyword is ignored.
 
-It's suppose to force textures to use 32 bit if supported by hardware, regardless of texture quality cvar settings. FIXME: What cvar controls this?
+It's suppose to force textures to use 32 bit if supported by hardware, regardless of texture quality cvar setting (r_texturebits).
+
+### allowCompress (Origin: RTCW)
+If `r_ext_compressed_textures` cvar is 2 only shaders with `allowCompress` will be compressed.
+
+Supported by Spearmint 0.2+. In Spearmint 0.1 it's ignored without warning.
 
 ### noCompress (Origin: RTCW)
-UNIMPLEMENTED. Keyword is ignored.
+No texture compression even if `r_ext_compressed_textures` cvar is enabled.
 
-It's suppose to disable texture compression.
+Supported by Spearmint 0.2+. In Spearmint 0.1 it's ignored without warning.
 
 ### noTC (Origin: SoF2)
-UNIMPLEMENTED. Keyword is ignored.
+No texture compression even if `r_ext_compressed_textures` cvar is enabled.
 
-It's suppose to disable texture compression.
+Supported by Spearmint 0.2+. In Spearmint 0.1 it's ignored without warning.
 
 ### hitLocation (Origin: SoF2)
 UNIMPLEMENTED. Keyword is ignored.
