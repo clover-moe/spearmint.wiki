@@ -40,8 +40,6 @@ I don't think these are needed, but might find out otherwise when the game or mo
 * Dlight overdraw argument allows drawing the dlight image multiple times. I think it can be replaced by ET's dlight intensity. I haven't tested and compared results however.
 * `tcGen firerisenv` aka TCGEN_FIRERISEENV_MAPPED
   * No shaders in RTCW SP/MP use this. It allows specifying a direction for environment mapping using refEntity_t::fireRiseDir. It is slightly different than the regular environment mapping which calculates direction based on dir between viewOrigin and each vertex.
-* `tcMod swap` aka TMOD_SWAP
-  * Used by one shader in RTCW SP/MP `lightningkca`, but it's images "ui/assets/blu0[1-8].tga" don't exist and probably isn't loaded.
 
 ## Port notes
 * Console background needs to be changed for RTCW-MP in CGame VM.
