@@ -529,6 +529,20 @@ ZEQ2-Lite uses cel shader images which are opaque with `blend filter`. Turtle Ar
 
 ZEQ2-Lite uses `rgbGen lightingUniform` for the cel stage, which hasn't been added to Spearmint (yet, anyway).
 
+### tcMod swap (Origin: RTCW)
+`tcMod swap`
+
+Swaps the S and T texture coords, effectively rotating the image 90 degrees. In Spearmint it is equivalent to `tcMod transform 0 1 1 0 0 0` -- if you want scale and/or offset too it would be better performance to use a single transform instead.
+
+Supported by Spearmint 0.2+.
+
+### tcMod offset (Origin: FAKK)
+`tcMod offset <s> <t>`
+
+Specify values to add to S and T texture coords. In Spearmint it is equivalent to `tcMod transform 1 0 0 1 s t` -- if you want scale and offset it would be better performance to use a single transform instead.
+
+Supported by Spearmint 0.2+.
+
 ### alphaFunc GE192 (Origin: SoF2)
 
 Only draw pixel if value greater or equal to 192. Similar to GE128, which draws pixel if value greater or equal to 128.
