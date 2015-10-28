@@ -384,6 +384,11 @@ FIXME: Does q3map2 do more than just average the color of q3map_lightImage?
 
 It is ignore by Spearmint. FAKK shader manual says it's the lightmap density.
 
+### subdivisions (Origin: FAKK)
+`subdivisions <value>`
+
+FAKK's map compiler uses it for patch surface's subdivisions value use for collision smoothness (lower value is smoother). The default value is 4.
+
 ### spriteScale (Origin: FAKK)
 `scaleScale <value>`
 
