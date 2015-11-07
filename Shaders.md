@@ -22,7 +22,7 @@ Setting refEntity_t::customShader on brush models now forces all shaders to the 
 
 Bullet/explosion marks and player shadow blob are now added on bmodels.
 
-### Implicit 2D shaders can be used in 3D space (Origin: Spearmint)
+### Implicit 2D shaders can be used in 3D space (Origin: Spearmint 0.2)
 
 Images without an explicit shader that are registed as 2D (i.e., using `trap_R_RegisterShader()`) for item icons etc do not use depth test in Quake 3 so if draw in 3D world they're always visible. In Spearmint they use depth test like explicit shaders do by default.
 
@@ -389,6 +389,8 @@ It is ignore by Spearmint. FAKK shader manual says it's the lightmap density.
 
 FAKK's map compiler uses it for patch surface's subdivisions value use for collision smoothness (lower value is smoother). The default value is 4.
 
+Added in Spearmint 0.2. Spearmint 0.1 will not load shaders with this keyword.
+
 ### spriteScale (Origin: FAKK)
 `scaleScale <value>`
 
@@ -408,7 +410,7 @@ It's possible to see backside of `spriteGen oriented` and `spriteGen parallel_or
 
 ### deformVertexes (Origin: Q3, extended by RTCW)
 
-RTCW added special handling for negative frequency to only affect Z, either using model's up axis or refEntity_t::fireRiseDir rotated by model axis.
+RTCW added special handling for negative frequency to only affect Z, either using model's up axis or refEntity_t::fireRiseDir rotated by model axis. This is supported by Spearmint 0.2+.
 
 
 ## Stage Directives
@@ -483,6 +485,13 @@ Max images is 8 in JK2 and 32 in JA. Spearmint supports 64 images.
 It's the same as clampAnimMap, expect it stays at the last image instead of looping.
 
 Usage: `oneshotClampAnimMap <speed> <image1> [image2] ... [image64]`
+
+## clampTexCoords (Origin: Q3-prerelease)
+Usage: `clampTexCoords`
+
+It makes the image specified by `map` use GL_CLAMP_TO_EGDE instead of GL_REPEAT. It can be specified after the `map` keyword. `clampTexCoords` is used by Q3Test and was replaced with clampMap in the Q3 retail release.
+
+It is supported by Spearmint 0.2+ and can be used with any map/animMap keyword such as RTCW's map16.
 
 ### lightmap (Origin: ET, extended by Spearmint)
 
@@ -616,7 +625,9 @@ The alpha value is basically calculated by `max alpha` × entity alpha (set by r
 
 The dot product is 1 when vertex normal the same direction as 'up direction' and -1 when facing the opposite direction. If the dot product is less than `dot min` or more than `dot max` then alpha of 0 is used. If the dot product is half way between `dot min` and `dot max` then full alpha is used and it fades to 0 as it reach `dot min` or `dot max`.
 
-The 'up direction' is rotated with the model axis of the refEntity_t, so rotating the model does not affect the fading. The 'up direction' can be set to any direction using refEntity_t::fireRiseDir (though fireRiseDir has not been added to Spearmint yet).
+The 'up direction' is rotated with the model axis of the refEntity_t, so rotating the model does not affect the fading. The 'up direction' can be set to any direction using refEntity_t::fireRiseDir (fireRiseDir was added in Spearmint 0.2).
+
+normalZFade is supported by Spearmint 0.2+.
 
 ### depthmask (Origin: FAKK)
 Alternate name for `depthwrite`.
