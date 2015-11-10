@@ -12,6 +12,7 @@ I'm not sure if I want to add these. Translation support should use gettext, not
 
 * Splines camera support
   * Used by searchlights on mp_dam (in game of the year map pack) and SP.
+  * ZTM: I plan to put it in CGame.
 
 ## Modified CGame API calls
 * trap_S_AddLoopingSound in RTCW does not use entityNum, allowing adding looping sounds for flame chunks which do not have individual server entities.
@@ -22,15 +23,20 @@ I'm not sure if I want to add these. Translation support should use gettext, not
 * Missing some bot system calls (only needed for SP, MP doesn't have bots)
 
 ## Renderer
-* Custom dlight shaders (available in devil branch for Spearmint 0.2)
+### Devil
+These are available in devil branch for Spearmint 0.2.
+
+* Custom dlight shaders.
 * Missing fireRiseDir in refEntity_t for `alphaGen normalzfade` and negative deform wave frequency.
 * Missing API for setting MDS (e.g. player model) torso axis and animation frame/oldframe/backlerp.
+
+### Missing
 * Missing option to force adding dlight when they are disabled, for dynamite trail.
   * ZTM: I'm not a big fan of 'disabled' not meaning 'disabled'. Could have a separate cgame cvar for drop all dlights except dynamite light.
 
 * Some stuff from tr_types.h
   * REFLAG_FORCE_LOD. Use low level of detail. It's used when a entity is on fire. I think it might be for visual effect, not performance, but I'm not sure.
-  * RDF_SNOOPERVIEW makes lightmaps be replaced with white, disables dlights, and disables fog blocks (global GL fog is not disabled). Maybe add RDF_NOLIGHTMAPS and RDF_NOWORLDFOG, and separately manually drop dlights in cgame or add RDF_NODLIGHTS? This is only used in Single Player with Garand's scope mode.
+  * (SP only) RDF_SNOOPERVIEW makes lightmaps be replaced with white, disables dlights, and disables fog blocks (global GL fog is not disabled). Maybe add RDF_NOLIGHTMAPS and RDF_NOWORLDFOG, and separately manually drop dlights in cgame or add RDF_NODLIGHTS? This is only used in Single Player with Garand's scope mode.
 
 * refEntity_t::fadeStartTime and fadeEndTime fades RGBA, forces `blendfunc blend`, forces cull front.
   * This might be replaceable using RF_RGB_TINT/RF_FORCE_ENT_ALPHA and shaderRGBA.
