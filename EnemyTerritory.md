@@ -12,7 +12,7 @@ EnemyTerritory is a union of RTCW SP/MP, plus new stuff. This page tracks featur
 * More bot system calls, but there are no bots.
 
 ## Renderer
-All of these are available in devil branch for Spearmint 0.2, except MDM/MDX LerpTag with torso info.
+All of these are available in devil branch for Spearmint 0.2.
 
 * Missing API for setting MDM/MDX (ET player body model) torso axis and animation frame/oldframe/backlerp.
 * Vertexlight ball dlight support -- the way ET does dlights.
