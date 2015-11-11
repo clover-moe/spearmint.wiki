@@ -6,7 +6,7 @@ In any case, **you will need to bind the gamepad to actions in the controls menu
 
 Joystick mappings are device specific so if you have multiple of the same controller for splitscreen you only need to configure the mapping once.
 
-Manual joystick mappings are saved in the root of the home directory. They are not cross-platform so the platform is in the filename. `joy-(platform)-(device GUID).txt`
+Manual joystick mappings are saved in the root of the home directory or in the settings directory in the Spearmint binary downloads. They are not cross-platform so the platform is in the filename. `joy-(platform)-(device GUID).txt`
 
 ## Additional mappings
 For additional pre-configured game controller mappings not built into SDL, save [this](https://raw.githubusercontent.com/gabomdq/SDL_GameControllerDB/master/gamecontrollerdb.txt) as `gamecontrollerdb.txt` and put it in your Spearmint homepath (see below) or basepath (default: directory containing the engine executable).
