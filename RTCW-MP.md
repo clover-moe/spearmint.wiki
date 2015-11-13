@@ -1,12 +1,5 @@
 RTCW-MP engine features missing from Spearmint.
 
-## Not required to be usable
-I'm not sure if I want to add these. Translation support should use gettext, not a legacy one-off game translation system. It may be possible to add RTCW-style translation support in VMs, I haven't looked into it.
-
-* Translation support
-* Auto update
-* Open URL
-
 ## Missing CGame API calls
 * trap_S_StartSoundEx
 
@@ -23,25 +16,31 @@ I'm not sure if I want to add these. Translation support should use gettext, not
 * Missing some bot system calls (only needed for SP, MP doesn't have bots)
 
 ## Renderer
-### Devil
-These are available in devil branch for Spearmint 0.2.
-
-* Custom dlight shaders.
-* Missing fireRiseDir in refEntity_t for `alphaGen normalzfade` and negative deform wave frequency.
-* Missing API for setting MDS (e.g. player model) torso axis and animation frame/oldframe/backlerp.
-
-### Missing
 * Missing option to force adding dlight when they are disabled, for dynamite trail.
   * ZTM: I'm not a big fan of 'disabled' not meaning 'disabled'. Could have a separate cgame cvar for drop all dlights except dynamite light.
 
 * Some stuff from tr_types.h
   * REFLAG_FORCE_LOD. Use low level of detail. It's used when a entity is on fire. I think it might be for visual effect, not performance, but I'm not sure.
-  * (SP only) RDF_SNOOPERVIEW makes lightmaps be replaced with white, disables dlights, and disables fog blocks (global GL fog is not disabled). Maybe add RDF_NOLIGHTMAPS and RDF_NOWORLDFOG, and separately manually drop dlights in cgame or add RDF_NODLIGHTS? This is only used in Single Player with Garand's scope mode.
+  * (used in SP only) RDF_SNOOPERVIEW makes lightmaps be replaced with white, disables dlights, and disables fog blocks (global GL fog is not disabled). Maybe add RDF_NOLIGHTMAPS and RDF_NOWORLDFOG, and separately manually drop dlights in cgame or add RDF_NODLIGHTS? This is only used in Single Player with Garand's scope mode.
 
 * refEntity_t::fadeStartTime and fadeEndTime fades RGBA, forces `blendfunc blend`, forces cull front.
   * This might be replaceable using RF_RGB_TINT/RF_FORCE_ENT_ALPHA and shaderRGBA.
   * However, it lacks forcing cull front and prevents the shader's rgbGen and alphaGen from being used (I'm not sure if that is important).
   * Maybe there should be RF_RGB_MOD and RF_ALPHA_MOD to scale instead of set the RGBA? (It would still interfere with rgbGen/alphaGen entity though.)
+
+## Not required to be usable
+I'm not sure if I want to add these. Translation support should use gettext, not a legacy one-off game translation system. It may be possible to add RTCW-style translation support in VMs, I haven't looked into it.
+
+* Translation support
+* Auto update
+* Open URL
+
+## Not required?
+I don't think these are needed, but might find out otherwise when the game or mods are ported.
+
+* Dlight overdraw argument allows drawing the dlight image multiple times. I think it can be replaced by ET's dlight intensity. I haven't tested and compared results however.
+* `tcGen firerisenv` aka TCGEN_FIRERISEENV_MAPPED
+  * No shaders in RTCW SP/MP use this. It allows specifying a direction for environment mapping using refEntity_t::fireRiseDir. It is slightly different than the regular environment mapping which calculates direction based on dir between viewOrigin and each vertex.
 
 ### Model bounds overrides
 Missing overriding model bounds. Does RTCW data actually needs these? Probably not.
@@ -73,13 +72,6 @@ frame 2/3: radius = 40.011345, mins = -35.515625,-2.656250,-18.234375, maxs = 34
 ```
 
 When disabling the bounds override for models/multiplayer/mg42/mg42.md3 in RTCW MP, there doesn't seem to be any culling issue for the MG42 (in-place weapon on maps, see mp_beach for example). I don't think this hack is needed.
-
-### Not required?
-I don't think these are needed, but might find out otherwise when the game or mods are ported.
-
-* Dlight overdraw argument allows drawing the dlight image multiple times. I think it can be replaced by ET's dlight intensity. I haven't tested and compared results however.
-* `tcGen firerisenv` aka TCGEN_FIRERISEENV_MAPPED
-  * No shaders in RTCW SP/MP use this. It allows specifying a direction for environment mapping using refEntity_t::fireRiseDir. It is slightly different than the regular environment mapping which calculates direction based on dir between viewOrigin and each vertex.
 
 ## Port notes
 * Console background needs to be changed for RTCW-MP in CGame VM.
