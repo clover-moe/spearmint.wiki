@@ -7,7 +7,7 @@ New Spearmint *0.X* releases will likely break VM and demo compatibility with pr
 ## Git branches
 
 * [`master` branch](https://github.com/zturtleman/spearmint) is compatible with Spearmint 0.1.
-* [`devil` branch](https://github.com/zturtleman/spearmint/tree/devil) is for Spearmint 0.2 API development (devil-op-mint) &mdash; it's often out of date compared to master.
+* [`devil` branch](https://github.com/zturtleman/spearmint/tree/devil) was for Spearmint 0.2 API development (devil-op-mint) &mdash; it's currently unused.
 
 ## Download
 
@@ -102,8 +102,8 @@ Turtle Arena          | yes | none | Complete
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
 World of Padman       | yes | client, botlib | Missing Ogg Theora playback for intro video and botlib aas debugging changes. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
 [[Return to Castle Wolfenstien (SP)|RTCW-SP]] | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
-[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support (missing torso control), some new system calls
-[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support (missing torso control), some new system calls
+[[Return to Castle Wolfenstien (MP)|RTCW-MP]] | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support, some new system calls
+[[Wolfenstien: Enemy Territory|EnemyTerritory]] | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support, some new system calls
 Smokin' Guns          | no | need to fully review the code | Not started
 [[Elite Force (MP)|EliteForce]] | no  | mp3, renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing MP3 support and rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
 Soldier of Fortune II (MP) | no | unsure | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
