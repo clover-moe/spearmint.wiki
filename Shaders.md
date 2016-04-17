@@ -190,7 +190,9 @@ red/green/blue should be in range of 0.0 to 1.0.
 
 If the last value is less than or equal to 1, it is the density for exponential fog, otherwise it is the distance for linear fog (depth at which fog is opaque).
 
-Note: Another option for adding global fog is to use "_fog" or "fog" key set to a global fog shader name in worldspawn which q3map2 turns into global fog in the BSP. Fogvars seems simpler to use, ET style global fog is fully supported for ET map compatibility however.
+In RTCW, the linear fog color was used instead of drawing the sky (which would be visible when the level was far clipped). In ET, the sky is cleared to the linear fog color and then the sky if drawn if possible. Spearmint defaults to ET's behavior but due to RTCW's shaders containing broken sky stages in maps with global linear fog such as `norway` there is a cvar `r_globalLinearFogDrawSky` to disable drawing the sky. (`r_globalLinearFogDrawSky` was added after Spearmint 0.2.)
+
+Another option for adding global fog is to use "_fog" or "fog" key set to a global fog shader name in worldspawn which q3map2 turns into global fog in the BSP. Fogvars seems simpler to use, ET style global fog is fully supported for ET map compatibility however.
 
 As far as I know, there are no benefits for using ET style global fog in Spearmint. Apparently it was easier to add global fog for ET in q3map2 than in the engine. Spearmint adds a fake global fog for maps using fogvars, so the result is the same. fogvars in RTCW/ET use OpenGL fogging, whereas in ET style global fog was software. Both are software in Spearmint, based on the ET code.
 
@@ -206,6 +208,8 @@ If the last value is 0, the value from the global fog is used (allowing just the
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
+If linear fog is used the sky is visible when the map is far clipped unless `r_globalLinearFogDrawSky` is disabled. (`r_globalLinearFogDrawSky` was added after Spearmint 0.2.)
+
 ### waterfogvars (Origin: RTCW, extend by Spearmint)
 
 Sets the default underwater view fog. For per-volume view fog use viewfogvars.
@@ -214,9 +218,11 @@ Usage: `waterfogvars ( <red> <green> <blue> ) <density <= 1 or depth for opaque 
 
 red/green/blue should be in range of 0.0 to 1.0.
 
-New in Spearmint (there are TODOs for this in RTCW): If the last value is 0, the value from the global fog is used (allowing just the color to be changed). If map has no global fog, then water fog will have no effect either.
+New in Spearmint (there are TODOs for this in RTCW): If the last value is 0, the value from the global fog is used allowing just the color to be changed. If map has no global fog, then water fog will have no effect either.
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
+
+In RTCW, the linear fog color was used instead of drawing the sky (which would be visible when the level was far clipped). In Spearmint, the sky is drawn unless `r_globalLinearFogDrawSky` is disabled. (`r_globalLinearFogDrawSky` was added after Spearmint 0.2.)
 
 Note: You cannot just change waterfogvars to viewfogvars in a shader. RTCW/ET did not require water to be a separate brush (only supported one water fog per-map) so maps probably require changes to use viewfogvars.
 
