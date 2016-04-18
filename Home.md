@@ -7,7 +7,7 @@ New Spearmint *0.X* releases will likely break VM and demo compatibility with pr
 ## Git branches
 
 * [`master` branch](https://github.com/zturtleman/spearmint) is compatible with Spearmint 0.1.
-* [`devil` branch](https://github.com/zturtleman/spearmint/tree/devil) was for Spearmint 0.2 API development (devil-op-mint) &mdash; it's currently unused.
+* [`devil` branch](https://github.com/zturtleman/spearmint/tree/devil) is for Spearmint 0.3 API development (devil-op-mint) &mdash; it may be out of date compared to master.
 
 ## Download
 
