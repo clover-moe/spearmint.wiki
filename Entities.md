@@ -1,8 +1,8 @@
 New entities and entity settings not found in Quake III Arena 1.32b or ioquake3.
 
 # New General Entity Keys
-## !gametypes (Origin: Open Arena)
-Similar to "gametypes", it contain list of game types to NOT spawn the entity in. Gametype names should be separated with a comma or space.
+## !gametype (Origin: OpenArena)
+Similar to "gametype", it contain list of game types to NOT spawn the entity in. Gametype names should be separated with a comma or space.
 
 Example: "!gametype" "ctf,ffa"
 
