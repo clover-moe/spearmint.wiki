@@ -14,8 +14,8 @@ New Spearmint *0.X* releases will likely break VM and demo compatibility with pr
 Pre-built packages for Windows, GNU/Linux, and Mac OS X are available at the [Spearmint website](http://spearmint.pw).
 
 ## Discuss
-  * IRC: http://webchat.freenode.net/?channels=#spearmint
-  * Forum: https://groups.google.com/forum/#!forum/spearmint-engine
+  * Forum: [forum.clover.moe](https://forum.clover.moe) (supports GitHub login)
+  * IRC: [#spearmint on freenode.net](irc://chat.freenode.net/#spearmint)
 
 ## Major Features
   * Four player splitscreen
