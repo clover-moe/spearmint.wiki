@@ -429,10 +429,13 @@ Usage: `map <string>`
 
 - Custom image: `map path/to/image`
 - Use lightmap set in map BSP: `map $lightmap`
-  - If `surfaceParm nolightmap` and not `surfaceParm pointlight`, uses white image. (Q3 will also use white, but Spearmint has this explicit handling because of ET's code was messing up Dark Salvation.)
-  - If used on vertex lit world surfaces (`surfaceParm pointlight`, q3map2 "vertex-approximated" surfaces [using `q3map2 -light -approx <1-255>`], misc_model without lightmap, ...), uses white image and rgbGen exactVertex. (Origin: ET)
-  - If used on dynamic entity models, uses white image and rgbGen lightingDiffuse. (Origin: Spearmint)
-  - If used in 2D drawing, uses white image and rgbGen vertex. (Origin: Spearmint)
+  - If Spearmint <= 0.3 or `r_missingLightmapUseDiffuseLighting` cvar is 1;
+    - If `surfaceParm nolightmap` and not `surfaceParm pointlight`, uses white image. (Q3 will also use white, but Spearmint has this explicit handling because of ET's code was messing up Dark Salvation.)
+    - If used on vertex lit world surfaces (`surfaceParm pointlight`, q3map2 "vertex-approximated" surfaces [using `q3map2 -light -approx <1-255>`], misc_model without lightmap, ...), uses white image and rgbGen exactVertex. (Origin: ET)
+    - If used on dynamic entity models, uses white image and rgbGen lightingDiffuse. (Origin: Spearmint)
+    - If used in 2D drawing, uses white image and rgbGen vertex. (Origin: Spearmint)
+  - Else if r_missingLightmapUseDiffuseLighting cvar is 0;
+    - If not a lightmapped surface, use white image.
   - Q3 implementation: If not a lightmapped surface, use white image.
   - ET implementation: If not a lightmapped surface, use white image and rgbGen exactVertex. Comment says it's for vertex-approximated surfaces, but it gets applies to everything.
 - Use image for dynamic lights: `map $dlight` (Origin: RTCW)
