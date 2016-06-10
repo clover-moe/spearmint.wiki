@@ -1,21 +1,4 @@
-**Spearmint** is a fork of [ioquake3](https://github.com/ioquake/ioq3) with two main goals; 1) provide a flexible engine for creating new games and mods, 2) support features from (and running) various id Tech 3-based games.
-
-Spearmint can be used to play Quake III Arena, Quake III: Team Arena, and Turtle Arena. Progress has been made toward running Return to Castle Wolfenstein (MP) and Wolfenstein: Enemy Territory, there is still quite a bit left before it's possible though. Spearmint is not compatible with existing mods (the QVM/DLL files) or demos (game recordings) for any game.
-
-New Spearmint *0.X* releases will likely break VM and demo compatibility with previous releases.
-
-## Git branches
-
-* [`master` branch](https://github.com/zturtleman/spearmint) is compatible with Spearmint 0.1.
-* [`devil` branch](https://github.com/zturtleman/spearmint/tree/devil) is for Spearmint 0.3 API development (devil-op-mint) &mdash; it may be out of date compared to master.
-
-## Download
-
-Pre-built packages for Windows, GNU/Linux, and Mac OS X are available at the [Spearmint website](http://spearmint.pw).
-
-## Discuss
-  * Forum: [forum.clover.moe](https://forum.clover.moe) (supports GitHub login)
-  * IRC: [#spearmint on freenode.net](irc://chat.freenode.net/#spearmint)
+**Spearmint** docs.
 
 ## Major Features
   * Four player splitscreen
@@ -27,7 +10,7 @@ Pre-built packages for Windows, GNU/Linux, and Mac OS X are available at the [Sp
   * Merged UI VM into CGame VM, easier to modify as a whole / more flexible.
   * Additional [[shader|Shaders]] keywords.
 
-Also see [[Features Overview|Features]]. See [[Roadmap]] and [issues list](https://github.com/zturtleman/spearmint/issues) for future plans.
+Also see [[Features Overview|Features]].
 
 ## Documentation
 * [[Compiling and running|Compiling]]
@@ -46,27 +29,6 @@ Also see [[Features Overview|Features]].
 ### Tutorials
 - [[New Game]] -- Information about changing the engine game, data paths, etc.
 - [[New Sounds]] -- Information about sounds new games might want to add.
-
-## License
-Spearmint is licensed under a [modified version of the GNU GPLv3](https://github.com/zturtleman/spearmint/blob/master/COPYING.txt#L625) (or at your option, any later version). The license is also used by Return to Castle Wolfenstein, Wolfenstein: Enemy Territory, and Doom 3.
-
-## Credits
-
-* Zack Middleton (main developer)
-* Tobias Kuehnhammer (feedback / bug reports / Bot AI fixes)
-* And other contributors
-
-Spearmint is based on ioquake3 and also contains code from;
-* RTCW SP - Gray Matter Interactive
-* RTCW MP - Nerve Software
-* Wolfenstein: Enemy Territory - Splash Damage
-* Tremulous - Dark Legion Development
-* World of Padman - Padworld Entertainment
-* [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/) - Thilo Schulz
-* NetRadiant's q3map2 - Rudolf Polzer
-* OpenArena - OpenArena contributors
-* OpenMoHAA - OpenMoHAA contributors
-* Xreal (triangle mesh collision) - Robert Beckebans
 
 ## Game Support
 Spearmint is not compatible with QVMs/DLLs for existing games. Many source code changes are required to port a game/mod to Spearmint.
