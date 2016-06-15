@@ -46,9 +46,9 @@ Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
 ##Setup a game to run
 ###Quake 3
-You can either use the `baseq3` and `missionpack` data from the Spearmint 0.1 download, or compile the game code and download the patch data. If you don't own Quake III Arena or (optionally) Quake III: Team Arena you can buy them on [Steam](http://store.steampowered.com/sub/433/) (requires Windows or WINE to install).
+You can either use the `baseq3` and `missionpack` data from the latest Spearmint download on the website, or compile the game code and download the patch data. If you don't own Quake III Arena or (optionally) Quake III: Team Arena you can buy them on [Steam](http://store.steampowered.com/sub/433/) (requires Windows or WINE to install).
 
-If you want to use the data from a Spearmint 0.1 release, copy the newly built engine and existing data into the same directory.
+If you want to use the data from a Spearmint release, copy the newly built engine and existing data into the same directory.
 
 #### Get the game code
 If you still have a terminal open from compiling Spearmint run `cd ..` to move to the parent directory. Otherwise open a terminal now.
@@ -77,8 +77,6 @@ To start the game run the following command, adjust for your architecture (x86 o
   * `spearmint/build/release-mingw32-x86/spearmint_x86.exe +set fs_cdpath "spearmint-patch-data" +set fs_basepath "mint-arena/build/release-mingw32-x86"`
 
 It's probably helpful to put this into a `.sh` (shell script) or `.bat` (batch) file.
-
-If you're using Spearmint 0.1 instead of the latest version from git you'll need to copy the files from spearmint-patch-data into `mint-arena/build/release-*-*/` because fs_cdpath cvar did not exist.
 
 #### How to update
 Basic idea of how to update if use git to download the engine, game code, and patch data.
