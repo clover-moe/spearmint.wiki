@@ -582,7 +582,6 @@ Examples:
   * `alphaTest less 0.50` is equivalent to `alphaFunc LT128`.
   * `alphaTest greaterEqual 0.50` is equivalent to `alphaFunc GE128`.
   * `alphaTest greaterEqual 0.75` is equivalent to `alphaFunc GE192`.
-  * `alphaTest equal 0.25` will only draw pixels with alpha value equal to 64.
 
 Alice's shaders only use the `greaterEqual` function but there is some commented out usage of `greater`. The other functions were found by testing shaders with the game as there is no shader manual and the text strings are all obfuscated in the EXE. Alice's shaders extensively use `alphaFunc <func>`. `alphaTest` is used for more control.
 
