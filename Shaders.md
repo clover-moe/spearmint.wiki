@@ -93,7 +93,7 @@ See `if`.
 
 ## General Directives
 
-These are useable outside shader stages.
+These are usable outside shader stages.
 
 ### aliasShader (Origin: SoF2)
 
@@ -572,6 +572,24 @@ Only draw pixel if value greater or equal to 192. Similar to GE128, which draws 
 
 Also supported by JK2 and JA.
 
+### alphaTest (Origin: Alice)
+`alphaTest <func> <reference value>`
+
+The `alphaTest` keyword allows more control over when to draw or drop pixels based on the alpha value than Quake 3's `alphaFunc`. Draw the pixel if alpha is `greater` than the reference value, `greaterEqual` (greater or equal), `less`, `lessEqual` (less or equal), `equal`, or `notEqual` (not equal) to the reference value. Reference value must be in the range of 0.00 to 1.00. Convert between reference value and pixel alpha by dividing or multiplying by 256.
+
+Examples:
+  * `alphaTest greater 0` is equivalent to `alphaFunc GT0`.
+  * `alphaTest less 0.50` is equivalent to `alphaFunc LT128`.
+  * `alphaTest greaterEqual 0.50` is equivalent to `alphaFunc GE128`.
+  * `alphaTest greaterEqual 0.75` is equivalent to `alphaFunc GE192`.
+  * `alphaTest equal 0.25` will only draw pixels with alpha value equal to 64.
+
+Alice's shaders only use the `greaterEqual` function but there is some commented out usage of `greater`. The other functions were found by testing shaders with the game as there is no shader manual and the text strings are all obfuscated in the EXE. Alice's shaders extensively use `alphaFunc <func>`. `alphaTest` is used for more control.
+
+Spearmint only supports two decimal places of precision for the reference value (0.xx). That is the most used in Alice's shaders and Quake 3's alphaFunc. I have not tried to determine the decimal places of precision in Alice's engine.
+
+`alphaTest` was added in Spearmint after 0.4. Spearmint 0.4 and earlier versions will not load shaders with this keyword.
+
 ### rgbGen lightingDiffuse (Origin: Q3A, extended FAKK)
 
 In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse uses correct diffuse color gen for world (exactVertex) and 2D (vertex) too.
@@ -718,7 +736,7 @@ Spearmint uses software fogging that is not applied on a per-stage basis. So if 
 
 Waveform is random values between min and max. It's a discontinuous function.
 
-Noise keyword is recognized by Quake III, but is unusable (or only useable some places?). It's fixed in Spearmint using code from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
+Noise keyword is recognized by Quake III, but is unusable (or only usable some places?). It's fixed in Spearmint using code from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
 
 ### Random (Origin: Elite Force)
 
