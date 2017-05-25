@@ -94,7 +94,7 @@ cd ..
 Run the game
 ```
 
-###Turtle Arena
+### Turtle Arena
 See turtle-arena-code README for how to build and run it. It's basically the same as Quake 3 but with different game code and data repos.
 
   * Game code: [turtle-arena-code](https://github.com/Turtle-Arena/turtle-arena-code)
