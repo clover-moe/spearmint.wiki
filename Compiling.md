@@ -1,7 +1,7 @@
 Spearmint only contains the engine code. You'll need game data and spearmint-compatible game code to use it.
 
-##Compiling Spearmint
-###GNU/Linux
+## Compiling Spearmint
+### GNU/Linux
 Install git and libSDL2 development / runtime packages for your distro.
 
   * Open a terminal
@@ -11,7 +11,7 @@ Install git and libSDL2 development / runtime packages for your distro.
 
 Binaries will be in `build/release-linux-*/`.
 
-###Mac OS X
+### Mac OS X
 Install git.
 
   * Open Terminal.app
@@ -29,7 +29,7 @@ If you're running OS X 10.7 or newer you can build a x86 / x86_64 universal bina
 
 The App Bundle will be in `build/release-darwin-*/`
 
-###Windows
+### Windows
 For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake3 Cygwin guide](http://wiki.ioquake3.org/Building_ioquake3_on_Windows_-_cygwin).
 
   * Install Cygwin with packages as described in the guide.
@@ -44,8 +44,8 @@ Alternatively it may be possible to compile using *MSYS* instead of Cygwin, thou
 
 Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
 
-##Setup a game to run
-###Quake 3
+## Setup a game to run
+### Quake 3
 You can either use the `baseq3` and `missionpack` data from the latest Spearmint download on the website, or compile the game code and download the patch data. If you don't own Quake III Arena or (optionally) Quake III: Team Arena you can buy them on [Steam](http://store.steampowered.com/sub/433/) (requires Windows or WINE to install).
 
 If you want to use the data from a Spearmint release, copy the newly built engine and existing data into the same directory.
