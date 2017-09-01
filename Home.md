@@ -54,8 +54,9 @@ Lightly modified Q3 code for testing map and shader compatibility.
 * FAKK, Alice, EF2. See [mint-metal](https://github.com/zturtleman/mint-metal).
 
 ## Engine Feature Support
+
 Game | All Needed Features | Lacking Areas | Status
---- | --- | --- | --- | ---
+---- | ------------------- | ------------- | -----
 Quake III Arena       | yes | none | Complete (inherited from ioquake3)
 Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
 [[OpenArena]] 0.8.8   | yes | none | Complete (based on Debian ioq3 patches)
