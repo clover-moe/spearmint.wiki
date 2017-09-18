@@ -24,15 +24,15 @@ Bullet/explosion marks and player shadow blob are now added on bmodels.
 
 ### Implicit 2D shaders can be used in 3D space (Origin: Spearmint 0.2)
 
-Images without an explicit shader that are registed as 2D (i.e., using `trap_R_RegisterShader()`) for item icons etc do not use depth test in Quake 3 so if draw in 3D world they're always visible. In Spearmint they use depth test like explicit shaders do by default.
+Images without an explicit shader that are registed as 2D (i.e., using `trap_R_RegisterShader()`) for item icons etc do not use depth test in Quake 3 so if drawn in 3D world they're always visible. In Spearmint they use depth test like explicit shaders do by default.
 
 ## Shader Syntax
 
-Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK, Alice, MoHAA, and EF2 do not use them, so in Spearmint they are optional. I'm not sure if q3map2 supports not using parentheses, so probably best to use them.
+Quake 3 requires parentheses in some cases such as around colors (`rgbGen const ( 0 0 1 )`, `fogparms ( 1 1 1 ) 512`). FAKK, Alice, MoHAA, and EF2 do not use them, so in Spearmint they are optional. I'm not sure if q3map2 supports not using parentheses, so it's probably best to use them.
 
 ## Global/Stage Directives
 
-These can be used anywhere in a shader (including in shader stages).
+These can be used anywhere in a shader's content (including in shader stages).
 
 ### if (Origin: FAKK, extended by Alice, EF2, and Spearmint)
 Using `#if` and `#endif` (or `if` and `endif` like in FAKK, Alice, and EF2) you can change what is loaded from a shader.
@@ -130,7 +130,7 @@ It's the same as `nomipmaps` keyword.
 
 ### picmip2 (Origin: RTCW SP)
 
-Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar.
+Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar. In RTCW SP this is used for character models.
 
 ### lightgridmulamb (Origin: RTCW SP)
 
@@ -208,7 +208,7 @@ If the last value is 0, the value from the global fog is used (allowing just the
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
-If linear fog is used the sky is visible when the map is far clipped unless `r_globalLinearFogDrawSky` is disabled. (`r_globalLinearFogDrawSky` was added after Spearmint 0.2.)
+If linear fog is used the sky is visible when the map is far clipped unless `r_globalLinearFogDrawSky` is disabled. (`r_globalLinearFogDrawSky` was added in Spearmint 0.3.)
 
 ### waterfogvars (Origin: RTCW, extend by Spearmint)
 
@@ -222,7 +222,7 @@ New in Spearmint (there are TODOs for this in RTCW): If the last value is 0, the
 
 Like fogvars; If the last value is less than or equal to 1, it is the density for exponential fog. If the last value is more than 1, it is the distance for linear fog (depth at which fog is opaque).
 
-In RTCW, the linear fog color was used instead of drawing the sky (which would be visible when the level was far clipped). In Spearmint, the sky is drawn unless `r_globalLinearFogDrawSky` is disabled. (`r_globalLinearFogDrawSky` was added after Spearmint 0.2.)
+In RTCW, the linear fog color was used instead of drawing the sky (which would be visible when the level was far clipped). In Spearmint, the sky is drawn unless `r_globalLinearFogDrawSky` is disabled. (`r_globalLinearFogDrawSky` was added in Spearmint 0.3.)
 
 Note: You cannot just change waterfogvars to viewfogvars in a shader. RTCW/ET did not require water to be a separate brush (only supported one water fog per-map) so maps probably require changes to use viewfogvars.
 
@@ -467,7 +467,7 @@ animmapnocomp <speed> path/to/image_1 path/to/image_2 path/to/image_3
 
 Usage: `animMap <speed> <image1> [image2] ... [image64]`
 
-Q3 supported up to 8 images. Various games increased it. RTCW/ET: 16, JA: 32, SOF2: at least 38?, FAKK/EF2: at least 47?. Spearmint supports up to 64.
+Q3 supported up to 8 images. There was no warning if more images were listed. Various games increased it or possibly attempted to use more than the engine supported. RTCW/ET: 16, JA: 32, SOF2: at least 38?, FAKK/EF2: at least 47?. Spearmint supports 64 images.
 
 ### clampAnimMap (Origin: SoF2, extended by Spearmint)
 
@@ -513,10 +513,13 @@ Usage: `lightmap <string>`
 
 Special handling for `lightmap $lightmap` (same as `map $lightmap`):
 
-  - If `surfaceParm nolightmap` and not `surfaceParm pointlight`, uses white image. (Q3 will also use white, but Spearmint has this explicit handling because of ET's code was messing up Dark Salvation.)
-  - If used on vertex lit world surfaces (`surfaceParm pointlight`, q3map2 "vertex-approximated" surfaces [using `q3map2 -light -approx <1-255>`], misc_model without lightmap, ...), uses white image and rgbGen exactVertex. (Origin: ET)
-  - If used on dynamic entity models, uses white image and rgbGen lightingDiffuse. (Origin: Spearmint)
-  - If used in 2D drawing, uses white image and rgbGen vertex. (Origin: Spearmint)
+  - If Spearmint <= 0.3 or `r_missingLightmapUseDiffuseLighting` cvar is 1;
+    - If `surfaceParm nolightmap` and not `surfaceParm pointlight`, uses white image. (Q3 will also use white, but Spearmint has this explicit handling because of ET's code was messing up Dark Salvation.)
+    - If used on vertex lit world surfaces (`surfaceParm pointlight`, q3map2 "vertex-approximated" surfaces [using `q3map2 -light -approx <1-255>`], misc_model without lightmap, ...), uses white image and rgbGen exactVertex. (Origin: ET)
+    - If used on dynamic entity models, uses white image and rgbGen lightingDiffuse. (Origin: Spearmint)
+    - If used in 2D drawing, uses white image and rgbGen vertex. (Origin: Spearmint)
+  - Else if r_missingLightmapUseDiffuseLighting cvar is 0;
+    - If not a lightmapped surface, use white image.
   - Q3 implementation: If not a lightmapped surface, use white image.
   - ET implementation: If not a lightmapped surface, use white image and rgbGen exactVertex. Comment says it's for vertex-approximated surfaces, but it gets applies to everything.
 
@@ -550,7 +553,7 @@ models/players/doom/doom
 
 ZEQ2-Lite uses cel shader images which are opaque with `blend filter`. Turtle Arena uses transparency and `blendfunc blend`.
 
-ZEQ2-Lite uses `rgbGen lightingUniform` for the cel stage, which hasn't been added to Spearmint (yet, anyway).
+ZEQ2-Lite uses `rgbGen lightingUniform` for the cel stage, which hasn't been added to Spearmint.
 
 ### tcMod swap (Origin: RTCW)
 `tcMod swap`
@@ -587,15 +590,15 @@ Alice's shaders only use the `greaterEqual` function but there is some commented
 
 Spearmint only supports two decimal places of precision for the reference value (0.xx). That is the most used in Alice's shaders and Quake 3's alphaFunc. I have not tried to determine the decimal places of precision in Alice's engine.
 
-`alphaTest` was added in Spearmint after 0.4. Spearmint 0.4 and earlier versions will not load shaders with this keyword.
+`alphaTest` was added in Spearmint 0.5. Spearmint 0.4 and earlier versions will not load shaders with this keyword.
 
-### rgbGen lightingDiffuse (Origin: Q3A, extended FAKK)
+### rgbGen lightingDiffuse (Origin: Q3A, extended by FAKK)
 
 In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse uses correct diffuse color gen for world (exactVertex) and 2D (vertex) too.
 
 This is required for FAKK and Alice as they use it for misc_models which can be dynamic or static (part of world).
 
-### rgbGen lightingDiffuseEntity (Origin: JA, extended Spearmint)
+### rgbGen lightingDiffuseEntity (Origin: JA, extended by Spearmint)
 
 `rgbGen lightingDiffuseEntity`
 
@@ -603,7 +606,7 @@ Scales diffuse lighting using entity shaderRGBA. Allows applying a tint to image
 
 In JA, `rgbGen lightingDiffuseEntity` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse was extended to support diffuse color gen for world (exactVertex) and 2D (vertex). This was added to lightingDiffuseEntity as well.
 
-FIXME: As of writing (June 12, 2014) it's treated like lightingDiffuse on old powerpc macs using altivec.
+Note: Before Spearmint 0.5, PowerPC using AltiVec rendered it without entity color like `rgbGen lightingDiffuse`.
 
 ### rgbGen colorwave (Origin: FAKK)
 `rgbGen colorwave ( <red> <green> <blue> ) <function> <base> <amplitude> <phase> <frequency>`
@@ -661,7 +664,7 @@ Alternate name for `depthwrite`.
 ### portalsky (Origin: FAKK)
 Currently it sets shader as a sky (skyParms also does). I don't know what it does in FAKK.
 
-Spearmint skybox rendering is done by rendering skybox and then world with RDF_NOSKY (disables drawing surfaces with surfaceparm sky). Not sure 'portalsky' is needed. RTCW makes due without it. I got portal sky in fakkhouse map working when ignoring the 'portalsky' keyword.
+portalsky keywork is not needed in Spearmint. Spearmint skybox rendering is done by rendering skybox and then world with RDF_NOSKY (disables drawing surfaces with surfaceparm sky).
 
 ### noDepthTest (Origin: FAKK)
 
@@ -688,7 +691,7 @@ ZTM: Might as well allow the RTCW SP general keyword to be used in stages too.
 
 ### nextbundle (Origin: FAKK)
 
-Multitexturing is typically enabled automatically for lightmaps in Quake 3. FAKK allows specifically enabling it using `nextbundle`. Probably to improve load load time, though it might be more work than it's worth now.
+Multitexturing is typically enabled automatically for lightmaps in Quake 3. FAKK allows specifically enabling it using `nextbundle`. I think it might be for improving level load time? Though it's probably more work than it's worth now.
 
 Using nextbundle without lightmap (two regular images) probably doesn't work in OpenGL2. I haven't checked if FAKK or Alice uses nextbundle without lightmap.
 
