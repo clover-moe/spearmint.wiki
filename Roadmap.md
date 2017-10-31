@@ -1,6 +1,6 @@
 # Spearmint 1.0 Roadmap
 
-Roadmap subject to change. The original ETA for Spearmint 1.0 was June 2013, but was push back a year to add RTCW-MP and ET features (June 2014). There currently is not target for when Spearmint 1.0 release.
+Roadmap subject to change. The original target for Spearmint 1.0 was June 2013, but was push back a year to add RTCW-MP and ET features (June 2014). There is no target for when Spearmint 1.0 will be released.
 
 The plan is to be compatible with Spearmint 1.0 mods forever. This probably won't happen, but I want to try.
 
@@ -36,7 +36,7 @@ I need to review these more to find all the changes...
 
 Allow changing window icon/title and proper networking with varying BASEGAME.
 
-- Done: Get base game(s) from [mint-game.settings](https://github.com/zturtleman/spearmint/wiki/Mint Game Settings) in fs_game directory.
+- Done: Get base game(s) from [mint-game.settings](https://github.com/zturtleman/spearmint/wiki/Mint-Game-Settings) in fs_game directory.
 - Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
 - Done: Load window icon from windowicon32.png (Windows) or windowicon.png (GNU/Linux, OS X, other platforms) from game search paths.
 
@@ -60,7 +60,7 @@ Probably not; only benefits new maps:
 
 - Post-1.0: Add support for multiple listeners using OpenAL sound system, mainly for splitscreen.
 - Done: Add support for playing Ogg Opus sounds.
-- Possibly: Use Opus, instead of Speex, for VOIP.
+- Done: Use Opus, instead of Speex, for VOIP.
 
 ## Video
 
