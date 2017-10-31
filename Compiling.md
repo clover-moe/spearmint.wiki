@@ -11,23 +11,19 @@ Install git and libSDL2 development / runtime packages for your distro.
 
 Binaries will be in `build/release-linux-*/`.
 
-### Mac OS X
+### macOS
 Install git.
 
   * Open Terminal.app
   * Get the source with `git clone https://github.com/zturtleman/spearmint.git`
   * Change to directory where the Spearmint source code is, `cd spearmint`
-  * Run `./make-macosx.sh x86` to create a app bundle.
+  * Run `./make-macosx.sh x86_64` to create a app bundle compatible with macOS 10.7 or later.
+  * The App Bundle will be in `build/release-darwin-x86_64/`
 
-If you're running Mac OS X 10.6.x and have the Mac OS X 10.5 developer SDKs for PPC, x86, x86_64 you can make a universal binary that is compatible with OS X 10.5 and newer OS X versions.
+If you're running macOS 10.6.x and have the macOS 10.5 developer SDKs for PPC, x86, x86_64 you can make a universal binary that is compatible with macOS 10.5 and newer.
+  * Remove `build` directory to remove macOS 10.7 compatible builds.
   * Run `./make-macosx-ub.sh`
-
-If you're running OS X 10.7 or newer you can build a x86 / x86_64 universal binary. It might not be compatible with versions of OS X older than yours. YMMV.
-  * Run `make ARCH=x86`
-  * Run `make ARCH=x86_64`
-  * Run `./make-macosx-app.sh release`
-
-The App Bundle will be in `build/release-darwin-*/`
+  * The App Bundle will be in `build/release-darwin-universal/`
 
 ### Windows
 For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake3 Cygwin guide](http://wiki.ioquake3.org/Building_ioquake3_on_Windows_-_cygwin).
@@ -71,7 +67,7 @@ To start the game run the following command, adjust for your architecture (x86 o
 
 * GNU/Linux
   * `./spearmint/build/release-linux-x86/spearmint_x86 +set fs_cdpath "./spearmint-patch-data" +set fs_basepath "./mint-arena/build/release-linux-x86"`
-* Mac OS X:
+* macOS:
   * `./spearmint/build/release-darwin-x86/spearmint_x86 +set fs_cdpath "./spearmint-patch-data" +set fs_basepath "./mint-arena/build/release-darwin-x86"`
 * Windows
   * `spearmint/build/release-mingw32-x86/spearmint_x86.exe +set fs_cdpath "spearmint-patch-data" +set fs_basepath "mint-arena/build/release-mingw32-x86"`
