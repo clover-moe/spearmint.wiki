@@ -1,1 +1,0 @@
-PAKSUMS has been merged into [[mint-game.settings|Mint Game Settings]].
