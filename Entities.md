@@ -110,3 +110,6 @@ spawnflags bit 16 is used for allow one misc_vis_dummy_multiple entity to cause 
 If a misc_vis_dummy_multiple entity is in players PVS, all the speakers targeting it with spawmflags bit 16 set will be sent.
 
 On each target_speaker set `spawnflags 16` and `target <some name>`. On one misc_vis_dummy_multiple set `targetname <the same name>`.
+
+### noise (Extended by Spearmint)
+In Quake 3, "noise" filename that doesn't end with ".wav" will have ".wav" append. This can result in filename such as "sound/misc/file.ogg.wav" which will fail to load. In Spearmint any file extension can be used; ".wav" is only appended if no file extension is specified.
