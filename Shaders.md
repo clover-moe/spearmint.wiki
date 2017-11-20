@@ -20,7 +20,7 @@ Setting refEntity_t::customShader on brush models now forces all shaders to the 
 
 ### Marks on Bmodels (Origin: ET / Spearmint)
 
-Bullet/explosion marks and player shadow blob are now added on bmodels.
+Bullet/explosion marks and player shadow blob are now added on bmodels. Use `surfaceParm nomarks` to disable them.
 
 ### Implicit 2D shaders can be used in 3D space (Origin: Spearmint 0.2)
 
@@ -418,6 +418,14 @@ It's possible to see backside of `spriteGen oriented` and `spriteGen parallel_or
 
 RTCW added special handling for negative frequency to only affect Z, either using model's up axis or refEntity_t::fireRiseDir rotated by model axis. This is supported by Spearmint 0.2+.
 
+### novlcollapse (Origin: Quake Live)
+Allow shader to have multiple stages when r_vertexLight is enabled.
+
+When r_vertexLight is enabled Quake 3 preforms "vertex lighting collapse" on shaders so they only have one stage. `novlcollapse` disables this. In Quake Live `novlcollapse` is used for all player model and UI shaders and select world shaders that need multiple stages to look correct.
+
+Note: In Spearmint, r_vertexLight stage collapse only affects shaders that have a lightmap stage.
+
+Supported by Spearmint 0.6+.
 
 ## Stage Directives
 
@@ -669,6 +677,12 @@ portalsky keywork is not needed in Spearmint. Spearmint skybox rendering is done
 ### noDepthTest (Origin: FAKK)
 
 Disables GL_DEPTH_TEST. Always draws on top of everything else, even if other things are closer.
+
+### depthTest disable (Origin: Quake Live)
+
+Disables GL_DEPTH_TEST. Always draws on top of everything else, even if other things are closer.
+
+Supported by Spearmint 0.6+.
 
 ### nomipmaps (Origin: FAKK)
 
