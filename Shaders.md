@@ -503,7 +503,7 @@ It's the same as clampAnimMap, expect it stays at the last image instead of loop
 
 Usage: `oneshotClampAnimMap <speed> <image1> [image2] ... [image64]`
 
-## clampTexCoords (Origin: Q3-prerelease)
+### clampTexCoords (Origin: Q3-prerelease)
 Usage: `clampTexCoords`
 
 It makes the image specified by `map` use GL_CLAMP_TO_EGDE instead of GL_REPEAT. It can be specified after the `map` keyword. `clampTexCoords` is used by Q3Test and was replaced with clampMap in the Q3 retail release.
@@ -699,6 +699,7 @@ ZTM: Might as well allow the RTCW MP general keyword to be used in stages too.
 Disable pic mip for this stage only. Make sure to place before map keywords.
 
 ### picmip2 (Origin: Spearmint)
+
 Use `r_picmip2` cvar for picmip level instead of `r_picmip` cvar. Make sure to place before map keywords.
 
 ZTM: Might as well allow the RTCW SP general keyword to be used in stages too.
