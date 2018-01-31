@@ -1,4 +1,4 @@
-Research I did on refEntity_t Lighting Control in various id Tech 3 Games. Originally posted at http://ztm.x10host.com/2013/12/06/merging-process-cgame-lighting/. It's mirrored here in case my blog dies.
+Research I did on refEntity_t Lighting Control in various id Tech 3 Games. Originally posted at https://clover.moe/2013/12/06/merging-process-cgame-lighting/. It's mirrored here in case my blog dies.
 
 --Zack
 
