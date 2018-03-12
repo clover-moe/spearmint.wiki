@@ -68,7 +68,7 @@ World of Padman       | yes | client, botlib | Missing Ogg Theora playback for i
 [Return to Castle Wolfenstien (MP)](https://github.com/zturtleman/spearmint/wiki/RTCW-MP) | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support, some new system calls
 [Wolfenstien: Enemy Territory](https://github.com/zturtleman/spearmint/wiki/EnemyTerritory) | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support, some new system calls
 Smokin' Guns          | no | need to fully review the code | Not started
-[Elite Force (MP)](https://github.com/zturtleman/spearmint/wiki/EliteForce) | no  | mp3, renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing MP3 support and rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
+[Elite Force (MP)](https://github.com/zturtleman/spearmint/wiki/EliteForce) | no  | renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
 Soldier of Fortune II (MP) | no | unsure | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
 Jedi Outcast (MP)     | no | unsure | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
 Jedi Academy (MP)     | no | unsure | Same status as Jedi Outcast.
