@@ -2,6 +2,7 @@ What's new in the different id Tech 3 engines? (And how they relate to Spearmint
 
 Lines that start with...
 * Just a bullet, does not apply to Spearmint.
+* IOQ3: feature exists in ioquake3 and Spearmint.
 * SPEARMINT: feature exists in Spearmint.
 * NOTSPEARMINT: feature decided not to be supported in Spearmint.
 * TURTLEARENA: feature exists in Turtle Arena, but not Spearmint. (This means I'll probably merge it into Spearmint at some point.)
@@ -548,8 +549,8 @@ WolfET does not have bots enabled in released version. Bot code might be broke, 
 == Elite Force Multiplayer (engine recreation) ==
 Engine created by Thilo is free software, game logic is under a SDK license.
 
-* MP3 support
 * IOQ3: Add MDR model format.
+* SPEARMINT: MP3 support.
 * SPEARMINT: Adds depthfunc disable to [[shaders]].
 * SPEARMINT: Add new wave types noise and random to [[shaders]].
 * SPEARMINT: Adds a entity renderer flag for forcing alpha, so any model can be made transparent (RF_FORCE_ENT_ALPHA)
@@ -592,8 +593,8 @@ Major things
 
 Other notable things
 * Extra playerState_t sent for vehicle player is riding
-* mp3 support
 * Removed SVF_CLIENTMASK, replaced with int broadcastClients[2] in entityShared_t ?
+* SPEARMINT: MP3 support
 
 New server flags (Note: removed SVF_CLIENTMASK, replaced with int broadcastClients[2]
 ```
