@@ -33,6 +33,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Support for FAKK/Alice .ftx (fakk texture) images.
   * Spearmint 0.2+: Support for [DDS images](https://en.wikipedia.org/wiki/DirectDraw_Surface), uncompressed and DXTn. Used by Elite Force 2.
   * Spearmint 0.2+: Support for RTCW's MDS and ET's MDM/MDX models.
+  * Spearmint 0.6+: Support for playing MP3 audio files. Used by several id Tech 3 games.
   * Partial support for SoF2/JK2/JA BSP levels. (Missing light styles support.)
   * Partial support for FAKK/Alice BSP levels. (Missing lighting system support.)
   * Partial support for Elite Force 2 BSP levels. (Missing lighting system support.)
