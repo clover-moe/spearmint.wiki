@@ -38,8 +38,9 @@ Many games have the game code (aka mod code) released. However, most cannot be p
 Tremulous, World of Padman, Smokin' Guns, Q3Rally, OpenArena, RTCW, and Wolf: ET use compatible licenses (GPLv2+ or GPLv3+) and can be ported. The engine doesn't support all the needed features for all games yet though.
 
 ### Playable games
-* Quake 3, Team Arena. See [mint-arena](https://github.com/zturtleman/mint-arena).
-* Turtle Arena. See [TA](https://github.com/Turtle-Arena/turtle-arena-code)
+* Quake 3 and Team Arena (retail and demo versions). See [mint-arena](https://github.com/zturtleman/mint-arena).
+* Turtle Arena. See [turtle-arena-code](https://github.com/Turtle-Arena/turtle-arena-code).
+* OpenArena 0.8.8 (using Quake 3 code; without additional OpenArena gametypes and features). See mint-arena.
 
 ### Semi-usable
 You're probably not going to have much fun playing it, but it _sort of_ works.
