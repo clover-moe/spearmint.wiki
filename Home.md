@@ -63,7 +63,7 @@ Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
 Q3Rally (Standalone)  | yes | none | Complete
 Turtle Arena          | yes | none | Complete
 Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
-World of Padman       | yes | client, botlib | Missing Ogg Theora playback for intro video and botlib aas debugging changes. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
+World of Padman       | yes | client | Missing Ogg Theora playback for intro video. Missing botlib aas debugging changes but that is now in the mod code. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
 [Return to Castle Wolfenstien (SP)](https://github.com/zturtleman/spearmint/wiki/RTCW-SP) | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
 [Return to Castle Wolfenstien (MP)](https://github.com/zturtleman/spearmint/wiki/RTCW-MP) | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support, some new system calls
 [Wolfenstien: Enemy Territory](https://github.com/zturtleman/spearmint/wiki/EnemyTerritory) | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support, some new system calls
