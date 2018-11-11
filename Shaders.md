@@ -176,7 +176,7 @@ Usage: `fogParms ( <red> <green> <blue> ) <depthForOpaque> [fog type]`
 
 red/green/blue should be in range of 0.0 to 1.0.
 
-Fog type can be "exp" (used by Q3, RTCW, etc) or "linear" (used by ET). If fog type isn't specified, the type set by r_defaultFogParmsType is used. The Spearmint ET patch data sets r_defaultFogParmsType to linear, allowing fogParms to act the same as in ET.
+Spearmint Extension: Fog type can be "exp" (used by Q3, RTCW, etc) or "linear" (used by ET). If fog type isn't specified, the type set by r_defaultFogParmsType is used. The Spearmint ET patch data sets r_defaultFogParmsType to linear, allowing fogParms to act the same as in ET.
 
 Note: In Wolfenstein Enemy Territory, fogParms was changed from exponential fog to linear fog. Spearmint allows specifying fog type plus a cvar for legacy fogParms.
 
