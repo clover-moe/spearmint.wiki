@@ -73,7 +73,7 @@ Smokin' Guns          | no | need to fully review the code | Not started
 Soldier of Fortune II (MP) | no | unsure | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
 Jedi Outcast (MP)     | no | unsure | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
 Jedi Academy (MP)     | no | unsure | Same status as Jedi Outcast.
-Heavy Metal: F.A.K.K.2 (FAKK) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
-American McGee's Alice | no | unsure | Added a few shader related things. (Same BSP format as FAKK.) Low priority.
-Star Trek: Elite Force 2 (EF2) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
-Medal of Honor: Allied Assault | no | unsure | Added partial BSP format support. Low priority.
+[Heavy Metal: F.A.K.K.2 (FAKK)](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
+[American McGee's Alice](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things. (Same BSP format as FAKK.) Low priority.
+[Medal of Honor: Allied Assault](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added partial BSP format support. Low priority.
+[Star Trek: Elite Force 2 (EF2)](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
