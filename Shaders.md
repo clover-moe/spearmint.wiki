@@ -627,12 +627,8 @@ Alternate name for `rgbGen const`.
 ### rgbGen fromEntity (Origin: FAKK)
 Alternate name for `rgbGen entity`.
 
-This is what Spearmint does, I'm not sure this is what FAKK does.
-
 ### rgbGen fromClient (Origin: FAKK)
 Alternate name for `rgbGen vertex`.
-
-This is what Spearmint does, I'm not sure this is what FAKK does.
 
 ### alphaGen constant (Origin: FAKK)
 Alternate name for `alphaGen const`.
@@ -640,12 +636,8 @@ Alternate name for `alphaGen const`.
 ### alphaGen fromEntity (Origin: FAKK)
 Alternate name for `alphaGen entity`.
 
-This is what Spearmint does, I'm not sure this is what FAKK does.
-
 ### alphaGen fromClient (Origin: FAKK)
 Alternate name for `alphaGen vertex`.
-
-This is what Spearmint does, I'm not sure this is what FAKK does.
 
 ### alphaGen skyAlpha (Origin: FAKK)
 Use refdef_t::skyAlpha for alpha. CGame typically uses "skyalpha" in worldspawn for refdef_t::skyAlpha or set by scripting, allowing dynamically changing the alpha of one of the sky layers.
