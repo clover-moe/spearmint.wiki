@@ -38,7 +38,7 @@ You can force 32 bit or 64 bit using `make ARCH=x86` or `make ARCH=x86_64`.
 
 Alternatively it may be possible to compile using *MSYS* instead of Cygwin, though I have not tested it for a long time. Compiling would be the same as using Cygwin.
 
-Binaries will be in `build/release-mingw-x86/` or `build/release-mingw-x86_64/`.
+Binaries will be in `build/release-mingw32-x86/` or `build/release-mingw32-x86_64/`.
 
 ## Setup a game to run
 ### Quake 3
