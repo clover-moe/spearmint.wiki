@@ -26,7 +26,7 @@ If you're running macOS 10.6.x and have the macOS 10.5 developer SDKs for PPC, x
   * The App Bundle will be in `build/release-darwin-universal/`
 
 ### Windows
-For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake3 Cygwin guide](http://wiki.ioquake3.org/Building_ioquake3_on_Windows_-_cygwin).
+For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake3 Cygwin guide](https://web.archive.org/web/20180926232807/http://wiki.ioquake3.org/Building_ioquake3_on_Windows_-_cygwin).
 
   * Install Cygwin with packages as described in the guide.
   * Open Cygwin terminal
