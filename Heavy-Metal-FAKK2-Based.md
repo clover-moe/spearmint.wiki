@@ -50,8 +50,27 @@ Things that were in the FAKK/Alice engine but I moved to mod code:
 * Basic Tiki parser for displaying level decoration models (needs to be rewritten and expanded for items, NPC, etc)
   * https://github.com/zturtleman/mint-metal/blob/master/code/cgame/cg_spawn.c#L254
 * Missing NPC, level, menu, and sound scripting support and probably other scripting systems I've forgotten about.
+* Missing NPC level path finding (binary `maps/<map>.pth` files).
 
 ### Scripting
+FAKK/Alice have most of the game logic in text files which should make it easier to reimplement the game. Though it's quite a lot to deal with.
+
+There is Tiki (text: `models/*.tik`, binary cache?: `models/*.cik`) which defines level entities. Including rendering settings and optionally what NPC statemap (ai/*.st) file to use.
+
+There are NPC scripts (or state system?) (`ai/*.st`) that define states that run some action and switch between states based on things happening. The state system (`*.st`) is also used for the player character's legs and torso animation (`global/julie*.st` in FAKK, and `global/alice*.st` in Alice).
+
+There are level scripts (`maps/*.scr`) which starts threads at goto labels (`name:`) and the threads use `goto` statements / labels to control flow and there are various `wait [...]` and `waitFor [...]` commands to suspend the thread(?). There are no C-like code other than assignment (`<var> = <value>`). Instead "if statements" are done like `<varname> ifequal <value> <code to run>`. It's also possible to start a thread defined in another source file (using `thread filename::threadname`). There is a reference to `/Quake 2 Engine/Sin/Base Sin Data/global/baseai.scr` in FAKK's `global/baseai.scr` so the script system is probably the same or at least based on the one in [SiN](https://en.wikipedia.org/wiki/SiN).
+
+There are level sound scripts (`maps/*.snd`) that list a bunch of sound entities to spawn.
+
+There are `<map>.cfg` (looks like level script format?) in root that set players weapons and health. (Is this part of main game or a developer tool?)
+
+There are menu/UI definitions in `ui/*.urc` (Uber resource?). It's not the same format as Team Arena `*.menu` files but it's similar in concept.
+
+There are also sound properties defined in `global/sound0.txt`, such as volume and max distance.
+
+(I make no claims this is _all_ of the types of scripts / text definition files.)
+
 I don't remember if I've checked for scripting system differences from FAKK and Alice.
 
 ## Metal of Honor: Allied Assault
@@ -81,7 +100,17 @@ _m1l1 in Spearmint + mint-metal + Quake 3 sarge player model._
 * Video: Missing .mpg? Unzipped "video/RenSizzlefeb.mpg" exists but it's an ad for Command and Conquer: Renegade. I don't know if game actually plays it.
 
 ### Scripting
-I haven't checked for scripting system differences from FAKK.
+Tiki is used but I haven't checked for differences.
+
+Like in FAKK and Alice, the state system (`*.st`) is used for the player character's legs and torso animation (`global/mike*.st`).
+
+The level scripts (`maps/*.scr`) are based on the FAKK system but extended with C-like `if else`, `switch`, and `while` statements and probably other changes. The NPC scripts (`anim/*.scr`, `global/*.scr`) seems to use the same script system as MoHAA level scripting.
+
+Menu definitions (`ui/*.urc`) are used but I haven't checked for differences.
+
+New UberSound system(?) in `ubersound/uberdialog.scr` and `ubersound/ubersound.scr`. Defines sound alias for a filename with additional parameters. It seems expanded on FAKK's `global/sound0.txt`. MoHAA has `global/sound0.txt` only has a few sounds set as `localsound` but has nice documentation.
+
+(Incomplete review of all scripting / text definition files.)
 
 ## Elite Force 2
 ![Elite Force 2 screenshot](https://i.imgur.com/Jz2GmRb.png)
@@ -105,4 +134,14 @@ _dm_trophonius in Spearmint + mint-metal + Quake 3 sarge player model. Yes, I ch
   * Same as FAKK
 
 ### Scripting
-Tiki format has been extended from FAKK. Moved "path &lt;path&gt;" from Tiki setup section to "animations &lt;path&gt; {" which is likely not valid in FAKK. There are other new Tiki keywords. (Tiki hasn't been extensively checked.) Otherwise I haven't checked for scripting system differences from FAKK.
+Tiki format has been extended from FAKK. Moved "path &lt;path&gt;" from Tiki setup section to "animations &lt;path&gt; {" which is likely not valid in FAKK. There are other new Tiki keywords. It hasn't been extensively checked.
+
+The NPC scripts (`ai/*.st`) looks like the same format as FAKK. It hasn't been extensively checked. Like all the other games, the state system (*.st) is also used for the player character's legs and torso animation (`global/munro*.st`).
+
+The level scripts (`maps/<map>.scr`) are completely different; using a C-like function based scripts.
+
+Menu definitions (`ui/*.urc`) are used but I haven't checked for differences.
+
+FAKK sound0 script is now `global/sound1.txt`. (Maybe the number is sound script version?) MoHAA UberSound sound definition files are not present.
+
+(Incomplete review of all scripting / text definition files.)
