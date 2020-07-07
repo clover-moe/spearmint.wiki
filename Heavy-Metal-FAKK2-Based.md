@@ -67,7 +67,7 @@ There are `<map>.cfg` (looks like level script format?) in root that set players
 
 There are menu/UI definitions in `ui/*.urc` (Uber resource?). It's not the same format as Team Arena `*.menu` files but it's similar in concept.
 
-There are also sound properties defined in `global/sound0.txt`, such as volume and max distance.
+There are also sound properties defined in `global/sound0.txt`, such as volume and max distance, and sound aliases defined in `global/global0.scr`.
 
 (I make no claims this is _all_ of the types of scripts / text definition files.)
 
@@ -108,7 +108,7 @@ The level scripts (`maps/*.scr`) are based on the FAKK system but extended with 
 
 Menu definitions (`ui/*.urc`) are used but I haven't checked for differences.
 
-New UberSound system(?) in `ubersound/uberdialog.scr` and `ubersound/ubersound.scr`. Defines sound alias for a filename with additional parameters. It seems expanded on FAKK's `global/sound0.txt`. MoHAA has `global/sound0.txt` only has a few sounds set as `localsound` but has nice documentation.
+New UberSound system(?) in `ubersound/uberdialog.scr` and `ubersound/ubersound.scr`. Defines sound alias for a filename with additional parameters. It seems expanded on and combined FAKK's `global/sound0.txt` and `global/global0.scr`. MoHAA's `global/sound0.txt` only has a few sounds set as `localsound` but has nice documentation.
 
 (Incomplete review of all scripting / text definition files.)
 
@@ -142,6 +142,6 @@ The level scripts (`maps/<map>.scr`) are completely different; using a C-like fu
 
 Menu definitions (`ui/*.urc`) are used but I haven't checked for differences.
 
-FAKK sound0 script is now `global/sound1.txt`. (Maybe the number is sound script version?) MoHAA UberSound sound definition files are not present.
+FAKK sound0 script is now `global/sound1.txt`. (Maybe the number is sound script version?) `global/global0.scr` has sound aliases like FAKK. MoHAA UberSound sound definition files are not present.
 
 (Incomplete review of all scripting / text definition files.)
