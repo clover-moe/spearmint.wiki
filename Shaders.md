@@ -745,10 +745,10 @@ Spearmint uses software fogging that is not applied on a per-stage basis. So if 
 
 Waveform is random values between min and max. It's a discontinuous function.
 
-Noise keyword is recognized by Quake III, but is unusable (or only usable some places?). It's fixed in Spearmint using code from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
+Noise keyword is recognized by Quake III, but is unusable (or only usable some places?). It's fixed in Spearmint using code from Thilo Schulz' [ioEF engine](http://thilo.tjps.eu/efport-progress/).
 
 ### Random (Origin: Elite Force)
 
 Waveform will be either on or off, randomly, each frame. It's a discontinuous function.
 
-Added from [Thilo's ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/).
+Added from Thilo Schulz' [ioEF engine](http://thilo.tjps.eu/efport-progress/).

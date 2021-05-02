@@ -1,4 +1,4 @@
-Elite Force Multiplayer Engine notes (based on Thilo's [ioquake3 Elite Force MP patch](http://thilo.kickchat.com/efport-progress/)).
+Elite Force Multiplayer Engine notes (based on Thilo Schulz' [ioEF engine](http://thilo.tjps.eu/efport-progress/)).
 
 The EF MP game logic / UI code currently is only available under an EULA that cannot be used with Spearmint which is GPLv3+ (with additional terms from RTCW/ET).
 
