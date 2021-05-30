@@ -61,14 +61,14 @@ Game | All Needed Features | Lacking Areas | Status
 Quake III Arena       | yes | none | Complete (inherited from ioquake3)
 Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
 [[OpenArena]] 0.8.8   | yes | none | Complete (based on Debian ioq3 patches)
-Q3Rally (Standalone)  | yes | none | Complete
+Q3Rally 0.3           | yes | none | Complete
 Turtle Arena          | yes | none | Complete
-Tremulous             | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
-World of Padman       | yes | client | Missing Ogg Theora playback for intro video. Missing botlib aas debugging changes but that is now in the mod code. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
+Tremulous 1.1         | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
+World of Padman 1.6   | yes | client | Missing Ogg Theora playback for intro video. Missing botlib aas debugging changes but that is now in the mod code. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
 [Return to Castle Wolfenstien (SP)](https://github.com/zturtleman/spearmint/wiki/RTCW-SP) | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
 [Return to Castle Wolfenstien (MP)](https://github.com/zturtleman/spearmint/wiki/RTCW-MP) | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support, some new system calls
 [Wolfenstien: Enemy Territory](https://github.com/zturtleman/spearmint/wiki/EnemyTerritory) | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support, some new system calls
-Smokin' Guns          | no | need to fully review the code | Not started
+Smokin' Guns 1.1      | no | need to fully review the code | Not started
 [Elite Force (MP)](https://github.com/zturtleman/spearmint/wiki/EliteForce) | no  | renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
 Soldier of Fortune II (MP) | no | unsure | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
 Jedi Outcast (MP)     | no | unsure | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
