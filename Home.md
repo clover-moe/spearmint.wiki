@@ -12,6 +12,9 @@
 
 Also see [[Features Overview|Features]].
 
+## Discussion
+* [Discord (Clover.moe Community)](https://discord.gg/7J2pjGD)
+
 ## Documentation
 * [[Compiling and running|Compiling]]
 * [[Gamepad Controls]]
