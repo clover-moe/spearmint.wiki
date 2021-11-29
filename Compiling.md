@@ -36,7 +36,7 @@ For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake
 
 You can force 32 bit or 64 bit using `make ARCH=x86` or `make ARCH=x86_64`.
 
-Alternatively it may be possible to compile using *MSYS* instead of Cygwin, though I have not tested it for a long time. Compiling would be the same as using Cygwin.
+Alternatively it should be possible to compile using MSYS2 instead of Cygwin (both using mingw-w64 compiler toolchain), though I have not tested it. Compiling would be the same as using Cygwin.
 
 Binaries will be in `build/release-mingw32-x86/` or `build/release-mingw32-x86_64/`.
 
