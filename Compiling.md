@@ -69,7 +69,9 @@ To start the game run the following command, adjust for your architecture (x86 o
   * `./spearmint/build/release-linux-x86/spearmint_x86 +set fs_cdpath "./spearmint-patch-data" +set fs_basepath "./mint-arena/build/release-linux-x86"`
 * macOS:
   * `./spearmint/build/release-darwin-x86/spearmint_x86 +set fs_cdpath "./spearmint-patch-data" +set fs_basepath "./mint-arena/build/release-darwin-x86"`
-* Windows
+* Window (Cygwin shell)
+  * `cygstart spearmint/build/release-mingw32-x86/spearmint_x86.exe +set fs_cdpath "spearmint-patch-data" +set fs_basepath "mint-arena/build/release-mingw32-x86"`
+* Windows (MSYS2 shell, Command Prompt)
   * `spearmint/build/release-mingw32-x86/spearmint_x86.exe +set fs_cdpath "spearmint-patch-data" +set fs_basepath "mint-arena/build/release-mingw32-x86"`
 
 It's probably helpful to put this into a `.sh` (shell script) or `.bat` (batch) file.
