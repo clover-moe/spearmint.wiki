@@ -11,7 +11,10 @@ FAKK and Alice game data are similar enough that I treat them as the same engine
 ### Spearmint Engine
 
 * Level BSP
-  * Supports FAKK's "FAKK 12" / Alice's "FAKK 42" (same formats). Missing new lighting system.
+  * Supports FAKK's "FAKK 12" / Alice's "FAKK 42" (same formats).
+  * Supports per-curve collision subdivisions (Quake 3 uses a constant value for all maps).
+  * Missing new lighting system.
+  * Missing dynamic level of detail for triangle meshes.
   * https://github.com/zturtleman/spearmint/blob/master/code/qcommon/bsp_fakk.c
 * Shaders
   * Supports general syntax changes and many new keywords (see [[Shaders]]).
