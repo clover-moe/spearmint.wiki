@@ -329,7 +329,7 @@ Supported by Spearmint 0.2+. In Spearmint 0.1 it's ignored without warning.
 ### hitLocation (Origin: SoF2)
 UNIMPLEMENTED. Keyword is ignored.
 
-Usage: `hitMaterial <image>`
+Usage: `hitLocation <image>`
 
 Image is suppose to be a paletted image with specific indexes meaning different locations.
 
