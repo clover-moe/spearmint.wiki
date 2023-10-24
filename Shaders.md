@@ -168,7 +168,7 @@ Usage: `noFog`
 
 Also see `fog on` stage directive.
 
-### fogParms (Origin: Q3A, changed by WolfET, extended by Spearmint)
+### fogParms (Origin: Q3, changed by WolfET, extended by Spearmint)
 
 Fog volume using exponential or linear fog.
 
@@ -600,7 +600,7 @@ Spearmint only supports two decimal places of precision for the reference value 
 
 `alphaTest` was added in Spearmint 0.5. Spearmint 0.4 and earlier versions will not load shaders with this keyword.
 
-### rgbGen lightingDiffuse (Origin: Q3A, extended by FAKK)
+### rgbGen lightingDiffuse (Origin: Q3, extended by FAKK)
 
 In Q3A, `rgbGen lightingDiffuse` can only be used on entity models, not the world itself (models end up solid black or white). In Spearmint, lightingDiffuse uses correct diffuse color gen for world (exactVertex) and 2D (vertex) too.
 
@@ -741,11 +741,11 @@ Spearmint uses software fogging that is not applied on a per-stage basis. So if 
 
 ## Waveform Types
 
-### Noise (Origin: Elite Force)
+### Noise (Origin: Q3, extended by Elite Force)
 
 Waveform is random values between min and max. It's a discontinuous function.
 
-Noise keyword is recognized by Quake III, but is unusable (or only usable some places?). It's fixed in Spearmint using code from Thilo Schulz' [ioEF engine](http://thilo.tjps.eu/efport-progress/).
+Noise keyword is recognized by Quake 3 but is only usable by "rgbGen wave". Other waveforms (e.g., deformVertexes wave) cause the game to error and drop to the menu. It's fixed in Spearmint using code from Thilo Schulz' [ioEF engine](http://thilo.tjps.eu/efport-progress/).
 
 ### Random (Origin: Elite Force)
 
