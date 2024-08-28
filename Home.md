@@ -13,7 +13,7 @@
 Also see [[Features Overview|Features]].
 
 ## Discussion
-* [Discord (Clover.moe Community)](https://discord.gg/7J2pjGD)
+For discussion / technical support, see [clover.moe/open-source](https://clover.moe/open-source).
 
 ## Documentation
 * [[Compiling and running|Compiling]]
