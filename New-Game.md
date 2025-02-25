@@ -6,7 +6,7 @@ There is essentially no difference between a game and a mod. A game can choose t
 
 Each game or mod has a separate "fs_game" directory. Usually the game directory name is all lowercase without spaces. For example, Quake 3's is baseq3. To create a new game or mod simply create a new directory and add data files in a zip file with the file extension changed to .pk3.
 
-The engine will load the game logic code from the game directory when it is loaded using `spearmint_x86.exe +set fs_game baseq3` or selecting it in the mods menu. The game logic is written in the C programming language (based on ANSI/C89 standard) and compiled to cross-platform QVM (Quake Virtual Machine) bytecode. See [mint-arena](https://github.com/zturtleman/mint-arena) for Spearmint's Quake 3 game logic code.
+The engine will load the game logic code from the game directory when it is loaded using `spearmint_x86.exe +set fs_game baseq3` or selecting it in the mods menu. The game logic is written in the C programming language (based on ANSI/C89 standard) and compiled to cross-platform QVM (Quake Virtual Machine) bytecode. See [mint-arena](https://github.com/clover-moe/mint-arena) for Spearmint's Quake 3 game logic code.
 
 The Spearmint engine and Quake 3 game code are licensed under the GPL General Public License version 3 (with additional changes by ZeniMax). If you modify them you will be required to give the source code to anyone that has the binaries. If distributing the binaries to the public online, for convince for all parties involved it would be best to create a source code repository online on GitHub or some other website.
 
@@ -58,7 +58,7 @@ com_gamename cannot have spaces (it would cause dpmaster not to show your game s
 
 For standalone games (i.e., not a mod) it is probably most convenient for users if you include the engine in your game download. This isn't a requirement, having the user download Spearmint separate would work fine.
 
-If you include the engine, you can include a file named [spearmint-gamelist.txt](https://github.com/zturtleman/spearmint-patch-data/blob/master/spearmint-gamelist.txt) to automatically load your game. Only include it if bundling the engine, otherwise it will overwrite Spearmint Quake 3's file when extracted.
+If you include the engine, you can include a file named [spearmint-gamelist.txt](https://github.com/clover-moe/spearmint-patch-data/blob/master/spearmint-gamelist.txt) to automatically load your game. Only include it if bundling the engine, otherwise it will overwrite Spearmint Quake 3's file when extracted.
 
 If not including the engine, you may want to have a Windows `.bat` file or Unix shell script to auto load your game using `spearmint_x86.exe +set fs_game jumpland` or similar. Otherwise the user will need to have Spearmint Quake 3 installed to choose to load your game through the menu. This would ideally be solved in the future by loading a game launcher if Quake 3 is not installed.
 
@@ -74,7 +74,7 @@ macOS requires additional changes to `make-macosx-app.sh` for customizing the Ap
 
 The Windows EXE icon is located at `misc/quake3.ico`.
 
-The default loaded game `BASEGAME` is in engine's [Makefile](https://github.com/zturtleman/spearmint/blob/master/Makefile) and [code/qcommon/qcommon.h](https://github.com/zturtleman/spearmint/blob/master/code/qcommon/qcommon.h). Changing it does not break network compatibility.
+The default loaded game `BASEGAME` is in engine's [Makefile](https://github.com/clover-moe/spearmint/blob/master/Makefile) and [code/qcommon/qcommon.h](https://github.com/clover-moe/spearmint/blob/master/code/qcommon/qcommon.h). Changing it does not break network compatibility.
 
 It would be useful to leave `PRODUCT_NAME` and `PRODUCT_VERSION` (in both `Makefile` and `code/qcommon/qcommon.h`) as they are, to show what version of Spearmint this is based on.
 
@@ -93,7 +93,7 @@ Change `PRODUCT_NAME` (in `code/qcommon/qcommon.h`) from `Spearmint` to `Jump La
 If you have not already renamed the engine client and server, please do so; This can be done by changing `CLIENT` and `SERVER` in `Makefile`.
 
 ### Files and Network
-In the engine source files [Makefile](https://github.com/zturtleman/spearmint/blob/master/Makefile) and [code/qcommon/qcommon.h](https://github.com/zturtleman/spearmint/blob/master/code/qcommon/qcommon.h) there are options that correspond to the command line options / mint-game.settings cvarDefaults already discussed.
+In the engine source files [Makefile](https://github.com/clover-moe/spearmint/blob/master/Makefile) and [code/qcommon/qcommon.h](https://github.com/clover-moe/spearmint/blob/master/code/qcommon/qcommon.h) there are options that correspond to the command line options / mint-game.settings cvarDefaults already discussed.
 
 While it's possible to set these on a per-game directory basis, if your engine is incompatible with Spearmint it would be best to change the defaults.
 

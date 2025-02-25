@@ -5,7 +5,7 @@ Spearmint only contains the engine code. You'll need game data and spearmint-com
 Install git and libSDL2 development / runtime packages for your distro.
 
   * Open a terminal
-  * Get the source using `git clone https://github.com/zturtleman/spearmint.git`
+  * Get the source using `git clone https://github.com/clover-moe/spearmint.git`
   * Change to directory where the Spearmint source code is, `cd spearmint`
   * Run `make`
 
@@ -15,7 +15,7 @@ Binaries will be in `build/release-linux-*/`.
 Install git.
 
   * Open Terminal.app
-  * Get the source with `git clone https://github.com/zturtleman/spearmint.git`
+  * Get the source with `git clone https://github.com/clover-moe/spearmint.git`
   * Change to directory where the Spearmint source code is, `cd spearmint`
   * Run `./make-macosx.sh x86_64` to create a app bundle compatible with macOS 10.7 or later.
   * The App Bundle will be in `build/release-darwin-x86_64/`
@@ -30,7 +30,7 @@ For a detailed guide for installing/setting up Cygwin and mingw-w64 see [ioquake
 
   * Install Cygwin with packages as described in the guide.
   * Open Cygwin terminal
-  * Get the source using `git clone https://github.com/zturtleman/spearmint.git`
+  * Get the source using `git clone https://github.com/clover-moe/spearmint.git`
   * Change to directory where the Spearmint source code is, `cd spearmint`
   * Run `make` to compile the engine for your Windows version (32 or 64 bit)
 
@@ -49,13 +49,13 @@ If you want to use the data from a Spearmint release, copy the newly built engin
 #### Get the game code
 If you still have a terminal open from compiling Spearmint run `cd ..` to move to the parent directory. Otherwise open a terminal now.
 
-  * Get the [Spearmint Quake 3](https://github.com/zturtleman/mint-arena) source using `git clone https://github.com/zturtleman/mint-arena.git`
+  * Get the [Spearmint Quake 3](https://github.com/clover-moe/mint-arena) source using `git clone https://github.com/clover-moe/mint-arena.git`
   * Change to directory where the mint-arena source code is, `cd mint-arena`
   * Run `make` to compile the game code.
 
 #### Get the Spearmint patch data
   * Run `cd ..` to move to the parent directory
-  * Get the [Spearmint patch data](https://github.com/zturtleman/spearmint-patch-data) using `git clone https://github.com/zturtleman/spearmint-patch-data.git`
+  * Get the [Spearmint patch data](https://github.com/clover-moe/spearmint-patch-data) using `git clone https://github.com/clover-moe/spearmint-patch-data.git`
 
 #### Copy the Q3 data
 Copy your Quake III Arena `baseq3/pak[0-8].pk3` and (optionally) Team Arena `missionpack/pak[0-3].pk3` into `speamint-patch-data/baseq3` and `missionpack`.

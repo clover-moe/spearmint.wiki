@@ -3,7 +3,7 @@
 ## Major Features
   * Four player splitscreen
   * Moved a lot of code from server and client to Game and CGame VMs;
-    * including [console](https://github.com/zturtleman/mint-arena/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/zturtleman/mint-arena/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/zturtleman/mint-arena/tree/master/code/game).
+    * including [console](https://github.com/clover-moe/mint-arena/blob/master/code/cgame/cg_console.c), chat input overlay, [usercmd_t creation](https://github.com/clover-moe/mint-arena/blob/master/code/cgame/cg_input.c), and a lot of [bot AI code](https://github.com/clover-moe/mint-arena/tree/master/code/game).
   * Allow games to modify `entityState_t` and `playerState_t` without changing the engine.
   * Extended API for [[Game|Game API]] and [[CGame/UI|CGame API]], includes some of the features from;
     * RTCW, WolfET, Tremulous, Turtle Arena, and World of Padman
@@ -41,21 +41,21 @@ Many games have the game code (aka mod code) released. However, most cannot be p
 Tremulous, World of Padman, Smokin' Guns, Q3Rally, OpenArena, RTCW, and Wolf: ET use compatible licenses (GPLv2+ or GPLv3+) and can be ported. The engine doesn't support all the needed features for all games yet though.
 
 ### Playable games
-* Quake 3 and Team Arena (retail and demo versions). See [mint-arena](https://github.com/zturtleman/mint-arena).
+* Quake 3 and Team Arena (retail and demo versions). See [mint-arena](https://github.com/clover-moe/mint-arena).
 * Turtle Arena. See [turtle-arena-code](https://github.com/Turtle-Arena/turtle-arena-code).
 * OpenArena 0.8.8 (using Quake 3 code; without additional OpenArena gametypes and features). See mint-arena.
 
 ### Semi-usable
 You're probably not going to have much fun playing it, but it _sort of_ works.
 
-* Elite Force. See [mint-voyager](https://github.com/zturtleman/mint-voyager).
+* Elite Force. See [mint-voyager](https://github.com/clover-moe/mint-voyager).
 
 ### Map testing
 Lightly modified Q3 code for testing map and shader compatibility.
 
-* RTCW and ET maps are tested using [mint-arena](https://github.com/zturtleman/mint-arena).
-* SoF2, JK2, JA. See [mint-helix](https://github.com/zturtleman/mint-helix).
-* FAKK, Alice, EF2. See [mint-metal](https://github.com/zturtleman/mint-metal).
+* RTCW and ET maps are tested using [mint-arena](https://github.com/clover-moe/mint-arena).
+* SoF2, JK2, JA. See [mint-helix](https://github.com/clover-moe/mint-helix).
+* FAKK, Alice, EF2. See [mint-metal](https://github.com/clover-moe/mint-metal).
 
 ## Engine Feature Support
 
@@ -67,16 +67,16 @@ Quake III: Team Arena | yes | none | Complete (inherited from ioquake3)
 Q3Rally 0.3           | yes | none | Complete
 Turtle Arena          | yes | none | Complete
 Tremulous 1.1         | yes | game, ui | Missing system traps for getting news (ui) and sending game stats to master server (game)
-World of Padman 1.6   | yes | client | Missing Ogg Theora playback for intro video. Missing botlib aas debugging changes but that is now in the mod code. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/zturtleman/spearmint/issues/183)</s>, <s>[#184](https://github.com/zturtleman/spearmint/issues/184)</s>, and <s>[#185](https://github.com/zturtleman/spearmint/issues/185)</s>.
-[Return to Castle Wolfenstien (SP)](https://github.com/zturtleman/spearmint/wiki/RTCW-SP) | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
-[Return to Castle Wolfenstien (MP)](https://github.com/zturtleman/spearmint/wiki/RTCW-MP) | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support, some new system calls
-[Wolfenstien: Enemy Territory](https://github.com/zturtleman/spearmint/wiki/EnemyTerritory) | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support, some new system calls
+World of Padman 1.6   | yes | client | Missing Ogg Theora playback for intro video. Missing botlib aas debugging changes but that is now in the mod code. Added WoP VM API calls for getting VoIP info. Related issues <s>[#183](https://github.com/clover-moe/spearmint/issues/183)</s>, <s>[#184](https://github.com/clover-moe/spearmint/issues/184)</s>, and <s>[#185](https://github.com/clover-moe/spearmint/issues/185)</s>.
+[Return to Castle Wolfenstien (SP)](https://github.com/clover-moe/spearmint/wiki/RTCW-SP) | no | renderer, cgame/ui, game, server, botlib | On hold until RTCW MP and ET support are done.
+[Return to Castle Wolfenstien (MP)](https://github.com/clover-moe/spearmint/wiki/RTCW-MP) | no | renderer, cgame/ui, game, server | Added most shader keywords, MDC and MDS model support, some new system calls
+[Wolfenstien: Enemy Territory](https://github.com/clover-moe/spearmint/wiki/EnemyTerritory) | no | renderer, cgame/ui, game, server | Added ET shader keywords, foliage, MDX/MDM support, some new system calls
 Smokin' Guns 1.1      | no | need to fully review the code | Not started
-[Elite Force (MP)](https://github.com/zturtleman/spearmint/wiki/EliteForce) | no  | renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing rendering primitives [#168](https://github.com/zturtleman/spearmint/issues/168).
+[Elite Force (MP)](https://github.com/clover-moe/spearmint/wiki/EliteForce) | no  | renderer | Added new shader keywords and made it possible to register LIGHTMAP_NONE shaders in cgame. Missing rendering primitives [#168](https://github.com/clover-moe/spearmint/issues/168).
 Soldier of Fortune II (MP) | no | unsure | Added a few shader related things and partial BSP support (missing lightstyles). Full support is a low priority right now.
 Jedi Outcast (MP)     | no | unsure | Full support for JK2/JKA is a low priority right now. Added some shader keywords.
 Jedi Academy (MP)     | no | unsure | Same status as Jedi Outcast.
-[Heavy Metal: F.A.K.K.2 (FAKK)](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
-[American McGee's Alice](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things. (Same BSP format as FAKK.) Low priority.
-[Medal of Honor: Allied Assault](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added partial BSP format support. Low priority.
-[Star Trek: Elite Force 2 (EF2)](https://github.com/zturtleman/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
+[Heavy Metal: F.A.K.K.2 (FAKK)](https://github.com/clover-moe/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things and partial BSP support. Low priority.
+[American McGee's Alice](https://github.com/clover-moe/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things. (Same BSP format as FAKK.) Low priority.
+[Medal of Honor: Allied Assault](https://github.com/clover-moe/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added partial BSP format support. Low priority.
+[Star Trek: Elite Force 2 (EF2)](https://github.com/clover-moe/spearmint/wiki/Heavy-Metal-FAKK2-Based) | no | unsure | Added a few shader related things and partial BSP support. Low priority.

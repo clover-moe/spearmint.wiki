@@ -1,2 +1,2 @@
 ## Porting Notes
-OpenArena's `sv_dorestart` cvar in the engine has been replaced with a VM Call (`GAME_MAP_RESTART`). See `GCF_DO_RESTART` cvar table flag and `G_MapRestart` function in mint-arena [g_main.c](https://github.com/zturtleman/mint-arena/blob/master/code/game/g_main.c).
+OpenArena's `sv_dorestart` cvar in the engine has been replaced with a VM Call (`GAME_MAP_RESTART`). See `GCF_DO_RESTART` cvar table flag and `G_MapRestart` function in mint-arena [g_main.c](https://github.com/clover-moe/mint-arena/blob/master/code/game/g_main.c).

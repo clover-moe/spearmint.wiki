@@ -151,4 +151,4 @@ if ( minLight ) {
 
 Applying the changes to cgame probably won’t exactly be straightforward. Putting it all into one function that we call for every single refEntity would be a pain. It would either need a list of booleans or a new list of bit flags to pass to function. Instead should probably add special case code where it’s actually used, which will be a lot more flexible long term.
 
-Adding support for *RF_FULLBRIGHT* that had 11 lines of code turned into [228 lines changed](https://github.com/zturtleman/spearmint/compare/cca0f3c4e6c6...db286d54d7ee).
+Adding support for *RF_FULLBRIGHT* that had 11 lines of code turned into [228 lines changed](https://github.com/clover-moe/spearmint/compare/cca0f3c4e6c6...db286d54d7ee).

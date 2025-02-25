@@ -1,3 +1,3 @@
 In the future this page will document the Game API functions, structures, and enums. (It may primarily focus on new things and changes compared to quake3.)
 
-For now see [code/game/g_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/g_public.h), [code/game/g_syscalls.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/g_syscalls.h), and bottom of [code/game/bg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/bg_public.h).
+For now see [code/game/g_public.h](https://github.com/clover-moe/mint-arena/tree/master/code/game/g_public.h), [code/game/g_syscalls.h](https://github.com/clover-moe/mint-arena/tree/master/code/game/g_syscalls.h), and bottom of [code/game/bg_public.h](https://github.com/clover-moe/mint-arena/tree/master/code/game/bg_public.h).

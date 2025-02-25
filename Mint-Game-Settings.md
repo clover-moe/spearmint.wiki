@@ -1,6 +1,6 @@
 **mint-game.settings** (formerly gameconfig.txt and PAKSUMS) is a new file loaded by Spearmint's server/client. It allows configuring settings that were previously hard coded in the engine and/or are needed before Game/CGame VM are loaded.
 
-For full examples of mint-game.settings see [spearmint-patch-data](https://github.com/zturtleman/spearmint-patch-data).
+For full examples of mint-game.settings see [spearmint-patch-data](https://github.com/clover-moe/spearmint-patch-data).
 
 # Distributing mint-game.settings
 mint-game.settings should be put in a pk3 by itself and distributed with a game or game-port compatibility patch. If it's used in an addon (which I would advise against), it doesn't need to be in a pk3 by itself.

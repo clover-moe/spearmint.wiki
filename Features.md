@@ -6,7 +6,7 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Bullet marks on doors and moving platforms.
   * Gibs and bullet shells ride moving platforms.
   * Improved Bot AI.
-  * Improved [gamepad support](https://github.com/zturtleman/spearmint/wiki/Gamepad-Controls).
+  * Improved [gamepad support](https://github.com/clover-moe/spearmint/wiki/Gamepad-Controls).
   * Aspect correct wide screen FOV and HUD in Q3A. **
   * In multiplayer with gibs disabled, bodies no longer become invisible when gibbed. **
   * Improved third person view (crosshair, no award/team sprites over ones own head, etc). **
@@ -62,4 +62,4 @@ Incomplete overview of features in Spearmint, features from vanilla quake3 and i
   * Change shader on a specific map surface (reverse of above, requires `cm_betterSurfaceNums`), you'll likely need to make maps specifically with this in mind after you come up with a reason to do this.
     * TODO: cache surface numbers so only need calculate once (not all surface numbers are correct though) and/or support saving them when compiling map using q3map2 (all surface numbers will be correct!).
 
-  * Capsule collision for players if `g_playerCapsule` cvar is `1` (set before spawning). See [issue](https://github.com/zturtleman/spearmint/issues/6) for info about bugs.
+  * Capsule collision for players if `g_playerCapsule` cvar is `1` (set before spawning). See [issue](https://github.com/clover-moe/spearmint/issues/6) for info about bugs.

@@ -5,8 +5,8 @@ Roadmap subject to change. The original target for Spearmint 1.0 was June 2013, 
 The plan is to be compatible with Spearmint 1.0 mods forever. This probably won't happen, but I want to try.
 
 ## Future Compatible
-- Done: Allow extending most structures that are part of rendering VM API (refEntity_t, refdef_t, etc) [issue 161](https://github.com/zturtleman/spearmint/issues/161)
-- Done: Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/zturtleman/spearmint/issues/98)
+- Done: Allow extending most structures that are part of rendering VM API (refEntity_t, refdef_t, etc) [issue 161](https://github.com/clover-moe/spearmint/issues/161)
+- Done: Ignore unknown extra shader arguments for known keywords [issue 98](https://github.com/clover-moe/spearmint/issues/98)
 - Done?: Plan for adding more collision types. capsule qboolean in entity should be an int and whatnot.
 
 ## Support More Engine Features (VM API calls, shaders, ...)
@@ -15,7 +15,7 @@ Spearmint 1.0 may only have partial support for features from some of the listed
 - Done: Quake 3, Team Arena
 - Done: Turtle Arena
 - Basically done: Tremulous (missing two system calls for get news and send game stats)
-- Almost done: Elite Force (see [issue 168](https://github.com/zturtleman/spearmint/issues/168).)
+- Almost done: Elite Force (see [issue 168](https://github.com/clover-moe/spearmint/issues/168).)
 - Partial: RTCW-MP
 - Partial: WolfET
 
@@ -36,7 +36,7 @@ I need to review these more to find all the changes...
 
 Allow changing window icon/title and proper networking with varying BASEGAME.
 
-- Done: Get base game(s) from [mint-game.settings](https://github.com/zturtleman/spearmint/wiki/Mint-Game-Settings) in fs_game directory.
+- Done: Get base game(s) from [mint-game.settings](https://github.com/clover-moe/spearmint/wiki/Mint-Game-Settings) in fs_game directory.
 - Done: Add support for games to set window title. (description.txt in fs_game directory is used.)
 - Done: Load window icon from windowicon32.png (Windows) or windowicon.png (GNU/Linux, OS X, other platforms) from game search paths.
 

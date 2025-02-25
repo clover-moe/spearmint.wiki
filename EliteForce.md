@@ -5,7 +5,7 @@ The EF MP game logic / UI code currently is only available under an EULA that ca
 ## Missing from Spearmint Engine
 
 * Quite a few new refEntity_t types (RT_*), see tr_surface.c in iostvef patch.
-  * Planning to add support for putting these in cgame if possible. See [issue 168](https://github.com/zturtleman/spearmint/issues/168).
+  * Planning to add support for putting these in cgame if possible. See [issue 168](https://github.com/clover-moe/spearmint/issues/168).
 
 ## Porting Notes
 
@@ -175,7 +175,7 @@ Changes that don't seem to be present in Elite Force and were not included in Sp
 +#define	MAX_PATCH_PLANES	8192
 ```
 
-* MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities (EF MP has 1024 entities max). B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so it won't work correct in cgame. To use more than 256 you'd probably need to modified game/cgame VMs. I increased MAX_SUBMODELS to 1024 (same as q3map2) and fixed cgame/network issues in Spearmint ([see here](https://github.com/zturtleman/spearmint/commit/d1c612ee3623a6b25050f0c913a713184f7cf859)).
+* MAX_SUBMODELS was increased from 256 to 8192. A) submodels are attached to entities, it doesn't make sense to allows 8 submodels per-entities (EF MP has 1024 entities max). B) q3/ef-mp cgame doesn't range check trap_CM_NumInlineModels() in CG_RegisterGraphics leading to buffer overflow if more than 256. C) modelindex only networks 8 bits (0 to 255), so it won't work correct in cgame. To use more than 256 you'd probably need to modified game/cgame VMs. I increased MAX_SUBMODELS to 1024 (same as q3map2) and fixed cgame/network issues in Spearmint ([see here](https://github.com/clover-moe/spearmint/commit/d1c612ee3623a6b25050f0c913a713184f7cf859)).
   * All the EF SP/MP maps load with MAX_SUBMODELS as 1024 in Spearmint. I suppose user EF maps could have more, though it would probably need modified q3map and game/cgame VMs.
   * Sounds like the max submodels was 256 in EF. I'm unsure if post is about SP or MP or both. http://www.ritualistic.com/forums/showthread.php?t=10908
   * q3map2 limits to 1024 (MAX_MAP_MODELS 0x400).

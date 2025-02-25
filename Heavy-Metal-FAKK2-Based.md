@@ -1,4 +1,4 @@
-Page for tracking support for game data for games based on Ritual's Heavy Metal F.A.K.K.2 / Ubertools. Aside from basic Tiki (.tik) parsing in [mint-metal](https://github.com/zturtleman/mint-metal/blob/master/code/cgame/cg_spawn.c#L254), there is no support for the various scripting systems.
+Page for tracking support for game data for games based on Ritual's Heavy Metal F.A.K.K.2 / Ubertools. Aside from basic Tiki (.tik) parsing in [mint-metal](https://github.com/clover-moe/mint-metal/blob/master/code/cgame/cg_spawn.c#L254), there is no support for the various scripting systems.
 
 "Supports" and "missing" refer to whether a feature is implemented in Spearmint.
 
@@ -15,7 +15,7 @@ FAKK and Alice game data are similar enough that I treat them as the same engine
   * Supports per-curve collision subdivisions (Quake 3 uses a constant value for all maps).
   * Missing new lighting system.
   * Missing dynamic level of detail for triangle meshes.
-  * https://github.com/zturtleman/spearmint/blob/master/code/qcommon/bsp_fakk.c
+  * https://github.com/clover-moe/spearmint/blob/master/code/qcommon/bsp_fakk.c
 * Shaders
   * Supports general syntax changes and many new keywords (see [[Shaders]]).
   * Missing stage keywords "rgbGen global", "alphaGen global", "alphaGen dot", "alphaGen oneMinusDot", "tcMod macro".
@@ -49,9 +49,9 @@ I'm not sure what else is needed at the engine level to be able to reimplement F
 Things that were in the FAKK/Alice engine but I moved to mod code:
 
 * Support for .ritualfont files (ASCII font glyph definition for accompanying image)
-  * https://github.com/zturtleman/mint-metal/blob/master/code/cgame/cg_ritualfont.c
+  * https://github.com/clover-moe/mint-metal/blob/master/code/cgame/cg_ritualfont.c
 * Basic Tiki parser for displaying level decoration models (needs to be rewritten and expanded for items, NPC, etc)
-  * https://github.com/zturtleman/mint-metal/blob/master/code/cgame/cg_spawn.c#L254
+  * https://github.com/clover-moe/mint-metal/blob/master/code/cgame/cg_spawn.c#L254
 * Missing NPC, level, menu, and sound scripting support and probably other scripting systems I've forgotten about.
 * Missing NPC level path finding (binary `maps/<map>.pth` files).
 

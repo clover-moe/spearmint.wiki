@@ -1,6 +1,6 @@
 In the future this page will document the CGame/UI API functions, structures, and enums. (It may primarily focus on new things and changes compared to quake3.)
 
-For now see [code/cgame/cg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_public.h), [code/cgame/cg_syscalls.h](https://github.com/zturtleman/mint-arena/tree/master/code/cgame/cg_syscalls.h), bottom of [code/game/bg_public.h](https://github.com/zturtleman/mint-arena/tree/master/code/game/bg_public.h), and [code/renderercommon/tr_types.h](https://github.com/zturtleman/mint-arena/tree/master/code/renderercommon/tr_types.h).
+For now see [code/cgame/cg_public.h](https://github.com/clover-moe/mint-arena/tree/master/code/cgame/cg_public.h), [code/cgame/cg_syscalls.h](https://github.com/clover-moe/mint-arena/tree/master/code/cgame/cg_syscalls.h), bottom of [code/game/bg_public.h](https://github.com/clover-moe/mint-arena/tree/master/code/game/bg_public.h), and [code/renderercommon/tr_types.h](https://github.com/clover-moe/mint-arena/tree/master/code/renderercommon/tr_types.h).
 
 ## Streaming Sounds
 A streaming sound API has been added (based on RTCW/ET, with a new queuing system). It is essentially the music background track code. It's good for long files that only play one at a time (music) and that only play once (cinematic dialog).
@@ -22,7 +22,7 @@ trap_S_StartStreamingSound( 0, -1, "music/sonic1.wav", 1.0f );
 trap_S_QueueStreamingSound( 0, "music/sonic1.wav", 1.0f );
 ```
 
-You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks. Also see [another example](https://github.com/zturtleman/mint-arena/compare/master...example/music-playlist_stream-queue).
+You can monitor the play count so that the queued track can be changed or cleared. This allows having a seemless playlist of music with many tracks. Also see [another example](https://github.com/clover-moe/mint-arena/compare/master...example/music-playlist_stream-queue).
 ```c
 // global variables
 int backgroundTrack;
@@ -77,7 +77,7 @@ trap_S_SetStreamVolume( 0, 0.5f );
 ## Porting Notes
 ### refEntity_t shaderTime
 
-shaderTime in refEntity_t has been changed from a `float` to an `int`. No longer convert milliseconds to seconds when sending time to engine. This was changed to fix time precision loss in the renderer at long uptimes. API change commits for [engine](https://github.com/zturtleman/spearmint/commit/056a68f5232b75625749b57b87481ef4d612cd5e) and [cgame](https://github.com/zturtleman/mint-arena/commit/22378002cd5a8d29216c0eaa41e676d25c0e6d90). Time precision loss in the renderer was fixed in this [engine commit](https://github.com/zturtleman/spearmint/commit/5e59986d91fa6e3f87f0823e54e81a28343b1857) (3 years after the API change).
+shaderTime in refEntity_t has been changed from a `float` to an `int`. No longer convert milliseconds to seconds when sending time to engine. This was changed to fix time precision loss in the renderer at long uptimes. API change commits for [engine](https://github.com/clover-moe/spearmint/commit/056a68f5232b75625749b57b87481ef4d612cd5e) and [cgame](https://github.com/clover-moe/mint-arena/commit/22378002cd5a8d29216c0eaa41e676d25c0e6d90). Time precision loss in the renderer was fixed in this [engine commit](https://github.com/clover-moe/spearmint/commit/5e59986d91fa6e3f87f0823e54e81a28343b1857) (3 years after the API change).
 
 Old method of setting it:
 
@@ -91,7 +91,7 @@ New method of setting it:
 
 Like in RTCW, customShader can be used on brush models (func_static, etc).
 
-Spearmint 0.2 (see [engine commit](https://github.com/zturtleman/spearmint/commit/d6c9a94d56eee5d275c733b2b28d5a317963809d)) made it so that if customSkin and customShader are used; the surface will only be rendered if skin does not disable it using "nodraw" shader. This makes it so that if a player model has meshes hidden for some skins, they will only have quad damage effect if the skin has them enabled. Using customSkin 0 will use the customShader on all surfaces.
+Spearmint 0.2 (see [engine commit](https://github.com/clover-moe/spearmint/commit/d6c9a94d56eee5d275c733b2b28d5a317963809d)) made it so that if customSkin and customShader are used; the surface will only be rendered if skin does not disable it using "nodraw" shader. This makes it so that if a player model has meshes hidden for some skins, they will only have quad damage effect if the skin has them enabled. Using customSkin 0 will use the customShader on all surfaces.
 
 ### Ambient Light
 
@@ -99,4 +99,4 @@ In Quake 3, ambient light is added to every model that is drawn. In RTCW there i
 
 ### Cinematic Drawing
 
-trap_CIN_PlayCinematic and trap_CIN_SetExtents in Spearmint expect x, y, width, and height to be in window coords (like all other draw system calls), Q3/RTCW/ET/EF (and all other id Tech 3 games?) expect virtual 640x480 coords. Changed in this [engine commit](https://github.com/zturtleman/spearmint/commit/62f36a684d8293bb046c94719716d6c34db6ff79).
+trap_CIN_PlayCinematic and trap_CIN_SetExtents in Spearmint expect x, y, width, and height to be in window coords (like all other draw system calls), Q3/RTCW/ET/EF (and all other id Tech 3 games?) expect virtual 640x480 coords. Changed in this [engine commit](https://github.com/clover-moe/spearmint/commit/62f36a684d8293bb046c94719716d6c34db6ff79).
